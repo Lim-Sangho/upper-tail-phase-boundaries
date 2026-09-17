@@ -1,0 +1,357 @@
+\section{The local boundary}\label{sec:local-boundary}
+
+In this section we determine, for every graph $H$ with $\Delta(H)\ge2$, the
+largest value of $p$ at which the constant graphon can be improved by feasible
+graphons whose edge density is arbitrarily close to $r$.  The answer is
+explicit and depends on $H$ only through its degree sequence.  We then show
+that a discrepancy between this local boundary and the phase boundary forces a
+second, nonconstant, minimizer on the phase boundary.
+
+Recall the tangent-line remainder $C_d(u,r)=u^d-r^d-dr^{d-1}(u-r)$
+from~\eqref{eq:tangent-remainder}; it is nonnegative for $u,r\in[0,1]$, it
+vanishes identically when $d=1$, and for $d\ge2$ it vanishes only at $u=r$.
+For $r\in(0,1)$ and $u\in[0,1]$, define
+\begin{equation}\label{eq:DH-definition}
+  \DHr(u):=\frac1m\sum_{v\in V(H)}r^{1-d_v}\,C_{d_v}(u,r).
+\end{equation}
+If $\Delta(H)\ge2$, then $\DHr(u)>0$ for every $u\neq r$, and we define
+\begin{equation}\label{eq:kstar-definition}
+  \kstar(r):=\inf_{u\in[0,1]\setminus\{r\}}\frac{2J_r(u)}{\DHr(u)},
+  \qquad
+  \lo\bigl(p_H^*(r)\bigr):=\lo(r)-\kstar(r).
+\end{equation}
+Both $J_r$ and $\DHr$ vanish to second order at $u=r$, with
+$J_r''(r)=1/(r(1-r))$ and
+$\DHr''(r)=\frac1{mr}\sum_vd_v(d_v-1)$, so the quotient in
+\eqref{eq:kstar-definition} extends continuously to $u=r$ and is bounded
+away from zero and infinity on $[0,1]$.  Hence $0<\kstar(r)<\infty$.  We call
+the curve $p=p_H^*(r)$ the \emph{local boundary}.  To compare it with the phase
+boundary, we introduce the local version of~\eqref{eq:kappa-definition}:
+\begin{equation}\label{eq:kloc-definition}
+  \kloc(r):=\lim_{\eta\downarrow0}\,\inf\left\{
+    \frac{I_r(W)}{r-e(W)}:
+    W\in\W_0,\ t(H,W)\ge r^m,\ 0<r-e(W)\le\eta
+  \right\}.
+\end{equation}
+The infimum is nondecreasing as $\eta$ decreases, so the limit exists in
+$[0,\infty]$, and clearly $\kH(r)\le\kloc(r)$.
+
+The main result of this section is the following.
+
+\begin{theorem}[Local boundary]\label{thm:local-boundary}
+Let $H$ be a graph with $\Delta(H)\ge2$.  For every $r\in(0,1)$,
+\[
+  \kloc(r)=\kstar(r).
+\]
+Consequently, $\kH(r)\le\kstar(r)$ and $p_H(r)\ge p_H^*(r)$.
+\end{theorem}
+
+In terms of the constant graphon, Theorem~\ref{thm:local-boundary} says that
+$p^*_H(r)$ is exactly the threshold below which graphons with edge density
+close to $r$ can beat $W\equiv r$; see Corollary~\ref{cor:local-optimality}.
+
+\subsection{Bipodal perturbations with a vanishing block}
+\label{sec:small-block}
+
+The upper bound $\kloc(r)\le\kstar(r)$ is witnessed by the following bipodal
+graphons.  Fix $u\in[0,1]$.  For $\eps\in(0,1)$ and $s\in[0,1]$, let
+$S_\eps:=[0,\eps]$ and define
+\begin{equation}\label{eq:small-block-graphon}
+  W_{\eps,s}^{(u)}(x,y):=
+  \begin{cases}
+    u, & (x,y)\in(S_\eps\times S_\eps^c)\cup(S_\eps^c\times S_\eps),\\
+    s, & \text{otherwise}.
+  \end{cases}
+\end{equation}
+This is a bipodal graphon whose first block $S_\eps$ has size $\eps$, whose
+two within-block densities both equal $s$, and whose cross-block density is
+$u$.
+
+\begin{lemma}[Expansion for a vanishing block]\label{lem:small-block-expansion}
+Let $H$ be a graph with $\Delta(H)\ge2$, let $r\in(0,1)$, and fix $u\in[0,1]$.
+There exist $\eps_0>0$ and a real-analytic function
+$s:(-\eps_0,\eps_0)\to(0,1)$ with $s(0)=r$ such that the graphons
+$W_\eps:=W_{\eps,s(\eps)}^{(u)}$, $0<\eps<\eps_0$, satisfy $t(H,W_\eps)=r^m$ and
+\begin{equation}\label{eq:small-block-expansion}
+  e(W_\eps)=r-\eps\,\DHr(u)+O_{H,r,u}(\eps^2),
+  \qquad
+  I_r(W_\eps)=2\eps J_r(u)+O_{H,r,u}(\eps^2)
+  \qquad(\eps\downarrow0).
+\end{equation}
+In particular, if $u\ne r$, then $e(W_\eps)<r$ for all sufficiently small
+$\eps>0$ and
+\[
+  \lim_{\eps\downarrow0}\frac{I_r(W_\eps)}{r-e(W_\eps)}=\frac{2J_r(u)}{\DHr(u)}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $A\subseteq V(H)$, let $c_H(A)$ be the number of edges of $H$ with exactly
+one endpoint in $A$.  Splitting the integral defining $t(H,W^{(u)}_{\eps,s})$
+according to the set $A$ of vertices whose variables lie in $S_\eps$ gives
+\[
+  F(\eps,s):=t\bigl(H,W^{(u)}_{\eps,s}\bigr)
+  =\sum_{A\subseteq V(H)}\eps^{|A|}(1-\eps)^{N-|A|}u^{c_H(A)}s^{m-c_H(A)}.
+\]
+The right-hand side is a polynomial in $(\eps,s)$, which we use to extend $F$
+to a neighborhood of $(0,r)$.  We have $F(0,s)=s^m$ and
+$\partial_sF(0,r)=mr^{m-1}>0$, so the analytic implicit function theorem
+yields $\eps_0>0$ and an analytic function $s(\eps)$ with $s(0)=r$ and
+$F(\eps,s(\eps))=r^m$; shrinking $\eps_0$, we may assume $s(\eps)\in(0,1)$.
+Only the sets $A$ with $|A|\le1$ contribute to $\partial_\eps F(0,r)$:
+the empty set contributes $-Nr^m$ and $A=\{v\}$ contributes
+$u^{d_v}r^{m-d_v}$.  Differentiating $F(\eps,s(\eps))=r^m$ at $\eps=0$ gives
+\[
+  s'(0)=-\frac{\partial_\eps F(0,r)}{\partial_sF(0,r)}
+  =\frac1{mr^{m-1}}\sum_{v\in V(H)}\bigl(r^m-u^{d_v}r^{m-d_v}\bigr).
+\]
+The cross-block region has area $2\eps(1-\eps)$, so
+\[
+  e(W_\eps)=2\eps(1-\eps)u+\bigl(1-2\eps(1-\eps)\bigr)s(\eps)
+  =r+\eps\bigl(2(u-r)+s'(0)\bigr)+O(\eps^2).
+\]
+Using $\sum_vd_v=2m$, one checks directly from~\eqref{eq:DH-definition} that
+\[
+  \DHr(u)=\frac1{mr^{m-1}}\sum_{v\in V(H)}\bigl(u^{d_v}r^{m-d_v}-r^m\bigr)
+  -2(u-r)=-2(u-r)-s'(0),
+\]
+which proves the first expansion in~\eqref{eq:small-block-expansion}.  For the
+second, $J_r(r)=J_r'(r)=0$ and $s(\eps)-r=O(\eps)$ give
+$J_r(s(\eps))=O(\eps^2)$, and therefore
+\[
+  I_r(W_\eps)=2\eps(1-\eps)J_r(u)+\bigl(1-2\eps(1-\eps)\bigr)J_r(s(\eps))
+  =2\eps J_r(u)+O(\eps^2).
+\]
+The final assertion follows because $\DHr(u)>0$ for $u\ne r$.
+\end{proof}
+
+\begin{rmk}\label{rmk:krrs-limit}
+For a $d$-regular graph $H$, one has $\DHr(u)=\frac2d r^{1-d}C_d(u,r)$, so
+that $2J_r(u)/\DHr(u)=dr^{d-1}J_r(u)/C_d(u,r)$.  Kenyon, Radin, Ren, and
+Sadun~\cite{kenyon2014entropy} studied the graphons of maximal entropy with
+edge density $\eps$ and $H$-density slightly above $\eps^m$.  For $d$-regular
+$H$ and $\eps\ne(d-1)/d$, these maximizers are bipodal, and as the $H$-density
+decreases to $\eps^m$, their smaller block vanishes and their cross-block
+density converges to the maximizer $\zeta_d(\eps)$ over $z\in(0,1)$ of
+\[
+  \psi_d(\eps,z):=-\frac{J_\eps(z)}{C_d(z,\eps)};
+\]
+in the notation of~\cite{kenyon2014entropy,LimImKimNamYangBipodal}, where the
+entropy density is $S_0(z)=-\frac12(z\log z+(1-z)\log(1-z))$, the numerator
+$-J_\eps(z)$ equals $2\bigl(S_0(z)-S_0(\eps)-S_0'(\eps)(z-\eps)\bigr)$.  Hence
+$\zeta_d(r)$ is exactly the minimizer of $2J_r(u)/\DHr(u)$.  The companion
+paper~\cite{LimImKimNamYangBipodal} showed that, near the phase boundary and
+away from $r=(d-1)/d$, the upper-tail optimizers are such entropy maximizers,
+with edge density slightly below $r$ and $H$-density $r^m$, and that their
+cross-block density tends to $\zeta_d(r)$ at the boundary.  Thus, for regular
+graphs, the optimal cross-block density $u$ in
+Lemma~\ref{lem:small-block-expansion} is the limiting cross-block density of
+the actual optimizers.
+\end{rmk}
+
+\subsection{Expansion of the homomorphism density near a constant}
+
+The lower bound $\kloc(r)\ge\kstar(r)$ rests on the fact that, to first order
+in the edge-density deficit, the homomorphism density of a nearly constant
+graphon depends only on its degree function.
+
+\begin{lemma}[First-order expansion]\label{lem:first-order-expansion}
+Let $r\in(0,1)$, and let $(W_j)$ be graphons such that
+$a_j:=r-e(W_j)\to0$ with $a_j>0$ and $I_r(W_j)=O(a_j)$.  Then
+\begin{equation}\label{eq:first-order-expansion}
+  t(H,W_j)-r^m
+  =mr^{m-1}\left(\int_0^1\DHr\bigl(d_{W_j}(x)\bigr)\dd x-a_j\right)+o(a_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $U_j:=W_j-r$ and $f_j:=d_{W_j}-r$, so that $|U_j|\le1$,
+$f_j(x)=\int_0^1U_j(x,y)\dd y$, and $\int_0^1f_j=-a_j$.  Since
+$J_r(z)\ge2(z-r)^2$, we have
+\begin{equation}\label{eq:L2-smallness}
+  \|f_j\|_2^2\le\|U_j\|_2^2\le\tfrac12I_r(W_j)=O(a_j).
+\end{equation}
+Expanding each factor $W_j=r+U_j$ in the definition of $t(H,W_j)$ gives
+\[
+  t(H,W_j)-r^m=\sum_{\emptyset\ne F\subseteq E(H)}r^{m-|F|}\,t_F(U_j),
+  \qquad
+  t_F(U_j):=\int\prod_{ab\in F}U_j(x_a,x_b)\prod_{a\in V(F)}\dd x_a,
+\]
+where $V(F)$ is the set of endpoints of edges in $F$.
+
+We first collect the edge sets $F$ that form a star, including single edges.
+The single edges contribute $mr^{m-1}\int U_j=-mr^{m-1}a_j$.  A star with
+$k\ge2$ edges centered at $v$ contributes
+$r^{m-k}\int_0^1f_j(x)^k\dd x$, and there are $\binom{d_v}{k}$ such stars.
+Summing over $v$ and $k\ge2$ gives
+\[
+  \sum_{v\in V(H)}r^{m-d_v}\int_0^1
+  \Bigl((r+f_j)^{d_v}-r^{d_v}-d_vr^{d_v-1}f_j\Bigr)\dd x
+  =\sum_{v\in V(H)}r^{m-d_v}\int_0^1C_{d_v}\bigl(d_{W_j}(x),r\bigr)\dd x,
+\]
+which equals $mr^{m-1}\int_0^1\DHr(d_{W_j})$ by~\eqref{eq:DH-definition}.
+Thus the stars produce exactly the main term of~\eqref{eq:first-order-expansion}.
+
+It remains to show that every other edge set contributes $o(a_j)$.  If $F$
+has at least two connected components, then $t_F(U_j)$ is the product of the
+corresponding integrals over the components.  Each factor is $O(a_j)$: a single
+edge gives $-a_j$, a star with $k\ge2$ edges gives
+$|\int f_j^k|\le\|f_j\|_2^2$, and a connected non-star gives $O(a_j^{3/2})$ by
+the next paragraph.  Hence such $F$ contribute $O(a_j^2)$.
+
+Finally, suppose that $F$ is connected but not a star.  Then $F$ contains a
+triangle or a path with three edges.  Since $|U_j|\le1$, deleting edges can
+only increase the integral of $\prod|U_j|$, so $|t_F(U_j)|$ is at most
+$t_{K_3}(|U_j|)$ or $t_{P_4}(|U_j|)$.  Let $T_j$ be the integral operator with
+kernel $|U_j|$, so that $\|T_j\|_\opn\le\|T_j\|_\HS=\|U_j\|_2$.  Writing
+$g_j:=T_j\mathbf 1$, we have $\|g_j\|_2\le\|U_j\|_2$ and, by the
+Cauchy--Schwarz inequality,
+\[
+  t_{P_4}(|U_j|)=\langle g_j,T_jg_j\rangle\le\|T_j\|_\opn\|g_j\|_2^2
+  \le\|U_j\|_2^3.
+\]
+If $(\lambda_i)$ are the eigenvalues of $T_j$, then
+$t_{K_3}(|U_j|)=\sum_i\lambda_i^3\le\|T_j\|_\opn\sum_i\lambda_i^2\le\|U_j\|_2^3$.
+By~\eqref{eq:L2-smallness}, both bounds are $O(a_j^{3/2})=o(a_j)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:local-boundary}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-boundary}]
+\emph{Upper bound.}  Let $u\ne r$.  The graphons $W_\eps$ of
+Lemma~\ref{lem:small-block-expansion} are feasible, satisfy $e(W_\eps)<r$ and
+$e(W_\eps)\to r$, and their cost ratios converge to $2J_r(u)/\DHr(u)$.  Hence
+the infimum in~\eqref{eq:kloc-definition} is at most $2J_r(u)/\DHr(u)$ for
+every $\eta>0$.  Taking the infimum over $u$ gives $\kloc(r)\le\kstar(r)$.
+
+\emph{Lower bound.}  Suppose, for contradiction, that $\kloc(r)<\kstar(r)$.
+Then there are $\gamma>0$ and feasible graphons $W_j$ with
+$a_j:=r-e(W_j)\in(0,1/j]$ and
+\begin{equation}\label{eq:contradiction-ratio}
+  I_r(W_j)\le\bigl(\kstar(r)-\gamma\bigr)a_j.
+\end{equation}
+In particular $I_r(W_j)=O(a_j)$.  By the definition of $\kstar(r)$,
+\begin{equation}\label{eq:pointwise-kstar}
+  2J_r(x)\ge\kstar(r)\,\DHr(x)\qquad(0\le x\le1),
+\end{equation}
+where the case $x=r$ is trivial.  Applying
+Lemma~\ref{lem:mutual-information-identity}, then~\eqref{eq:pointwise-kstar}
+with $x=d_{W_j}(y)$, we obtain
+\[
+  I_r(W_j)\ge2\int_0^1J_r\bigl(d_{W_j}\bigr)-J_r(r-a_j)
+  \ge\kstar(r)\int_0^1\DHr\bigl(d_{W_j}\bigr)-O(a_j^2),
+\]
+because $J_r(r-a_j)=O(a_j^2)$.  Feasibility and
+Lemma~\ref{lem:first-order-expansion} give
+$\int_0^1\DHr(d_{W_j})\ge a_j-o(a_j)$.  Hence
+$I_r(W_j)\ge\kstar(r)a_j-o(a_j)$, which contradicts
+\eqref{eq:contradiction-ratio} for large $j$.  Therefore
+$\kloc(r)\ge\kstar(r)$.
+
+Finally, $\kH(r)\le\kloc(r)=\kstar(r)$, and since $\lo$ is increasing, this is
+equivalent to $p_H(r)\ge p^*_H(r)$.
+\end{proof}
+
+\begin{cor}[Local optimality of the constant graphon]\label{cor:local-optimality}
+Let $H$ be a graph with $\Delta(H)\ge2$ and let $0<p<r<1$.
+\begin{enumerate}[label=(\alph*)]
+  \item If $p>p^*_H(r)$, there is $\eta>0$ such that every feasible graphon $W$
+  with $0<r-e(W)\le\eta$ satisfies $I_p(W)>J_p(r)$.
+  \item If $p<p^*_H(r)$, then for every $\eta>0$ there is a feasible bipodal
+  graphon $W$ with $0<r-e(W)\le\eta$ and $I_p(W)<J_p(r)$.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+Put $\mu:=\lo(r)-\lo(p)>0$.  (a) Since $\mu<\kstar(r)=\kloc(r)$, there is
+$\eta>0$ such that every feasible $W$ with $0<r-e(W)\le\eta$ satisfies
+$I_r(W)/(r-e(W))>\mu$, and~\eqref{eq:cost-ratio-form} gives $I_p(W)>J_p(r)$.
+(b) Since $\mu>\kstar(r)$, there is $u\ne r$ with $2J_r(u)/\DHr(u)<\mu$.  The
+graphons $W_\eps$ of Lemma~\ref{lem:small-block-expansion} are feasible and
+bipodal, satisfy $0<r-e(W_\eps)\le\eta$ for small $\eps>0$, and have cost ratio
+less than $\mu$ for small $\eps$; by~\eqref{eq:cost-ratio-form},
+$I_p(W_\eps)<J_p(r)$.
+\end{proof}
+
+\subsection{When the two boundaries differ}\label{sec:gap}
+
+Theorem~\ref{thm:local-boundary} leaves open whether $\kH(r)=\kstar(r)$.  The
+following result shows that equality is exactly what one expects when the
+symmetry-breaking optimizers converge to the constant graphon at the phase
+boundary, and that strict inequality forces coexistence of two different
+minimizers on the boundary.
+
+\begin{theorem}[Coexistence on the boundary]\label{thm:coexistence}
+Let $H$ be a graph with $\Delta(H)\ge2$, let $r\in(0,1)$, and suppose that
+$\kH(r)<\kstar(r)$.  Then the following hold.
+\begin{enumerate}[label=(\alph*)]
+  \item There is a feasible graphon $W_0$ with $e(W_0)<r$ that attains the
+  infimum in~\eqref{eq:kappa-definition}.  At $p=p_H(r)$, both $W\equiv r$ and
+  $W_0$ are minimizers of~\eqref{eq:graphon-variational-problem}, and they
+  are distinct up to relabeling.
+  \item There are $c>0$ and $p_0\in(0,p_H(r))$ such that every minimizer $W$
+  at every $p\in(p_0,p_H(r))$ satisfies $e(W)\le r-c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\kappa:=\kH(r)$ and $\kappa^*:=\kstar(r)$.  By the definition of
+$\kloc(r)=\kappa^*$, there is $\eta>0$ such that every feasible $W$ with
+$0<r-e(W)\le\eta$ satisfies
+\begin{equation}\label{eq:gap-eta}
+  \frac{I_r(W)}{r-e(W)}>\frac{\kappa+\kappa^*}2.
+\end{equation}
+
+(a) Choose feasible graphons $W_j$ with $e(W_j)<r$ and
+$I_r(W_j)/(r-e(W_j))\to\kappa$.  By~\eqref{eq:gap-eta}, we have
+$r-e(W_j)>\eta$ for large $j$.  By compactness, after passing to a
+subsequence and relabeling, $W_j\to W_0$ in cut distance.  Then $W_0$ is
+feasible and $e(W_0)=\lim e(W_j)\le r-\eta$.  Lower semicontinuity of $I_r$
+gives
+\[
+  I_r(W_0)\le\liminf_{j\to\infty}I_r(W_j)
+  =\liminf_{j\to\infty}\frac{I_r(W_j)}{r-e(W_j)}\bigl(r-e(W_j)\bigr)
+  =\kappa\bigl(r-e(W_0)\bigr),
+\]
+so $W_0$ attains the infimum.  By
+Proposition~\ref{prop:phase-characterization}(c), both $W\equiv r$ and $W_0$
+are minimizers at $p=p_H(r)$.  They have different edge densities, so they are
+not equivalent up to relabeling.
+
+(b) Choose $p_0$ with $\lo(r)-\lo(p_0)=(\kappa+\kappa^*)/2$; then
+$p_0<p_H(r)$ because $\kappa<(\kappa+\kappa^*)/2$.  Let $p\in(p_0,p_H(r))$ and
+let $W$ be a minimizer at $p$.  By
+Proposition~\ref{prop:phase-characterization}(b), $e(W)<r$ and
+$I_p(W)<J_p(r)$, so~\eqref{eq:cost-ratio-form} gives
+\[
+  \frac{I_r(W)}{r-e(W)}<\lo(r)-\lo(p)<\frac{\kappa+\kappa^*}2.
+\]
+By~\eqref{eq:gap-eta}, $r-e(W)>\eta$.  Thus (b) holds with $c=\eta$.
+\end{proof}
+
+The contrapositive of Theorem~\ref{thm:coexistence} is a convenient
+criterion for the equality $\kH(r)=\kstar(r)$.
+
+\begin{cor}[Uniqueness on the boundary]\label{cor:uniqueness-implies-equality}
+Let $H$ be a graph with $\Delta(H)\ge2$ and let $r\in(0,1)$.  If
+$W\equiv r$ is the unique minimizer of~\eqref{eq:graphon-variational-problem}
+at $p=p_H(r)$, then $\kH(r)=\kstar(r)$.  Moreover, in that case, if
+$p_j\uparrow p_H(r)$ and $W_j\in\W_H(p_j,r)$, then $\delta_\cut(W_j,r)\to0$.
+\end{cor}
+
+\begin{proof}
+The first statement is the contrapositive of
+Theorem~\ref{thm:coexistence}(a).  For the second, every subsequence of
+$(W_j)$ has a further subsequence converging in cut distance, by compactness,
+and by Lemma~\ref{lem:limits-of-minimizers} its limit is a minimizer at
+$p=p_H(r)$, hence equal to $W\equiv r$.  Therefore the whole sequence
+converges to $W\equiv r$.
+\end{proof}
+
+Thus, when $\kH(r)=\kstar(r)$ and the constant graphon is the unique
+minimizer on the boundary, the symmetry-breaking optimizers approach the
+constant graphon continuously.  When $\kH(r)<\kstar(r)$, the optimizers just
+inside the symmetry-breaking phase stay a definite distance away from the
+constant graphon, and the transition is not detected by any family of
+graphons converging to $W\equiv r$.  Section~\ref{sec:stars} shows that both
+situations occur.

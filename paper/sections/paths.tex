@@ -1,0 +1,255 @@
+\section{Paths}\label{sec:paths}
+
+Let $P_k$ denote the path with $k\ge3$ vertices and $k-1$ edges.  Its degree
+sequence consists of two vertices of degree one and $k-2$ vertices of degree
+two, so $\Delta(P_k)=2$ and $\delta(P_k)=1$.  Paths therefore do not
+satisfy~\eqref{eq:degree-condition}, and the first path $P_3=K_{1,2}$ does not
+satisfy the degree-moment inequality either (see
+Proposition~\ref{prop:stars-fail-degree-moment}).  Nevertheless, the phase
+boundary of every path can be found in closed form, and the constant graphon
+is always the unique minimizer on it.
+
+\begin{theorem}[Phase boundary for paths]\label{thm:paths}
+Let $k\ge3$ and $r\in(0,1)$.  Then $\kappa_{P_k}(r)=\kappa^*_{P_k}(r)$, and the
+phase boundary is given by
+\begin{equation}\label{eq:path-boundary}
+  \lo\bigl(p_{P_k}(r)\bigr)
+  =\frac{k-2+2r}{(k-2)(1-2r)}\,\lo(r)\quad(r\ne\tfrac12),
+  \qquad
+  \lo\bigl(p_{P_k}(\tfrac12)\bigr)=-\frac{2(k-1)}{k-2}.
+\end{equation}
+Moreover, $W\equiv r$ is the unique minimizer
+of~\eqref{eq:graphon-variational-problem} at $p=p_{P_k}(r)$.
+\end{theorem}
+
+Since $(k-2+2r)/(k-2)>1$ and $\lo(r)/(1-2r)<0$, we have
+$p_{P_k}(r)<p_C(r)$ for every cycle $C$, where $\lo(p_C(r))=\lo(r)/(1-2r)$ is
+the boundary of the $2$-regular graphs, and $p_{P_k}(r)\to p_C(r)$ as
+$k\to\infty$.  In particular, the sufficient
+condition of Remark~\ref{rmk:lz-sufficient}, which for paths is the
+$2$-regular condition, is not sharp.
+
+\subsection{The local boundary of a path}
+
+For $P_k$, the degree-one vertices do not contribute to~\eqref{eq:DH-definition},
+and the $k-2$ vertices of degree two contribute $r^{-1}(u-r)^2$ each.  Hence
+\begin{equation}\label{eq:path-DH}
+  D_{P_k,r}(u)=\frac{k-2}{(k-1)r}\,(u-r)^2.
+\end{equation}
+The local boundary is therefore determined by the following inequality for
+the binary relative entropy.
+
+\begin{lemma}[A quadratic lower bound]\label{lem:entropy-quadratic}
+Let $r\in(0,1)$ and $u\in[0,1]\setminus\{r\}$.  Then
+\begin{equation}\label{eq:entropy-quadratic}
+  \frac{J_r(u)}{(u-r)^2}\ge\frac{\lo(r)}{2r-1},
+\end{equation}
+where the right-hand side is interpreted as $2$ when $r=1/2$.  If $r\ne1/2$,
+equality holds if and only if $u=1-r$.  If $r=1/2$, the inequality is strict.
+\end{lemma}
+
+\begin{proof}
+Let $g(z):=z\log z+(1-z)\log(1-z)$, so that $g'=\lo$ and
+$J_r(u)=g(u)-g(r)-\lo(r)(u-r)$.  Suppose first that $r\ne1/2$, and substitute
+$a:=2r-1$, $z:=2u-1$, $A:=\arctanh a$, and $\bar g(z):=g((1+z)/2)$; note that
+$\lo(r)=2A$ and that $\bar g$ is even.  Inequality~\eqref{eq:entropy-quadratic}
+becomes $\Gamma(z)\ge0$, where
+\[
+  \Gamma(z):=\bar g(z)-\bar g(a)-A(z-a)-\frac A{2a}(z-a)^2.
+\]
+Since $\bar g'(z)=\arctanh z$,
+\[
+  \Gamma'(z)=\arctanh z-\frac Aa\,z
+  =z\left(\frac{\arctanh z}z-\frac{\arctanh a}a\right).
+\]
+The function $z\mapsto\arctanh(z)/z$ is even and strictly increasing in $|z|$.
+Hence $\Gamma$ is decreasing on $(-1,-|a|)$ and on $(0,|a|)$, and increasing on
+$(-|a|,0)$ and on $(|a|,1)$, so its minimum over $[-1,1]$ is attained exactly
+at $z=\pm a$.  Finally $\Gamma(a)=0$, and $\Gamma(-a)=0$ because $\bar g$ is
+even.  Returning to $u$, the zeros $z=\pm a$ correspond to $u=r$ and $u=1-r$.
+
+For $r=1/2$, the claim is $\bar g(z)-\bar g(0)>z^2/2$ for $z\ne0$, which
+follows by integrating $\bar g'(z)=\arctanh z>z$ for $z>0$ and using evenness.
+\end{proof}
+
+\begin{prop}[Local boundary of a path]\label{prop:path-local-boundary}
+For $k\ge3$ and $r\in(0,1)$,
+\[
+  \kappa^*_{P_k}(r)=\frac{2(k-1)r}{k-2}\cdot\frac{\lo(r)}{2r-1}
+  \quad(r\ne\tfrac12),
+  \qquad
+  \kappa^*_{P_k}(\tfrac12)=\frac{2(k-1)}{k-2}.
+\]
+For $r\ne1/2$, the infimum in~\eqref{eq:kstar-definition} is attained exactly
+at $u=1-r$.  Consequently, $p^*_{P_k}(r)$ is given by the right-hand side
+of~\eqref{eq:path-boundary}.
+\end{prop}
+
+\begin{proof}
+By~\eqref{eq:path-DH},
+$2J_r(u)/D_{P_k,r}(u)=\frac{2(k-1)r}{k-2}\cdot J_r(u)/(u-r)^2$, and
+Lemma~\ref{lem:entropy-quadratic} gives the value of the infimum and the
+equality case.  The formula for $p_{P_k}^*(r)$ follows from
+$\lo(r)-\frac{2(k-1)r}{(k-2)(2r-1)}\lo(r)=\frac{k-2+2r}{(k-2)(1-2r)}\lo(r)$.
+\end{proof}
+
+By Theorem~\ref{thm:local-boundary}, it remains to show that
+$\kappa_{P_k}(r)\ge\kappa^*_{P_k}(r)$ and that no nonconstant minimizer exists
+on the boundary.  By Proposition~\ref{prop:phase-characterization}(c), both
+statements follow from the strict inequality
+\begin{equation}\label{eq:path-strict-target}
+  I_r(W)>\kappa^*_{P_k}(r)\bigl(r-e(W)\bigr)
+  \qquad\text{for every feasible $W$ with $e(W)<r$.}
+\end{equation}
+We prove~\eqref{eq:path-strict-target} separately for $k=3$ and for $k\ge4$.
+
+\subsection{The path with three vertices}
+
+For $P_3$, the homomorphism density is the second moment of the degree
+function: $t(P_3,W)=\int_0^1d_W(x)^2\dd x$.  We use the representation
+$g(z)=\psi(z(1-z))$, where
+\[
+  \psi(a):=g\left(\frac{1+\sqrt{1-4a}}2\right)
+  \qquad(0\le a\le\tfrac14)
+\]
+and $g(z)=z\log z+(1-z)\log(1-z)$ as in the proof of
+Lemma~\ref{lem:entropy-quadratic}; the identity holds because $g(z)=g(1-z)$.
+
+\begin{lemma}\label{lem:eta-convex}
+The function $\psi$ is decreasing and convex on $[0,1/4]$, and
+$2\psi''(a)\ge1/a$ for $0<a<1/4$.
+\end{lemma}
+
+\begin{proof}
+Put $z:=\sqrt{1-4a}\in(0,1)$.  Direct differentiation gives
+\[
+  \psi'(a)=\frac1z\log\frac{1-z}{1+z}<0,
+  \qquad
+  \psi''(a)=\frac{z-(1-z^2)\arctanh z}{az^3}.
+\]
+The power series of $\arctanh$ gives
+$z-(1-z^2)\arctanh z=\frac23z^3+\frac2{15}z^5+\frac2{35}z^7+\cdots\ge\frac12z^3$,
+and hence $\psi''(a)\ge1/(2a)$.
+\end{proof}
+
+\begin{prop}\label{prop:P3-strict}
+Inequality~\eqref{eq:path-strict-target} holds for $k=3$.
+\end{prop}
+
+\begin{proof}
+Let $W$ be feasible with $s:=e(W)<r$, and let $X:=d_W(Z)$ with $Z$ uniform on
+$[0,1]$.  Then $\EE X=s$ and $\EE X^2=t(P_3,W)\ge r^2$; since $0\le X\le1$,
+also $s\ge\EE X^2\ge r^2$.  By~\eqref{eq:degree-function-bound} and the
+identity $J_r(z)=g(z)-g(r)-\lo(r)(z-r)$,
+\begin{equation}\label{eq:P3-step1}
+  I_r(W)\ge2\EE J_r(X)-J_r(s)
+  =2\EE g(X)-g(s)-g(r)+\lo(r)(r-s).
+\end{equation}
+Since $Y:=X(1-X)$ satisfies $\EE Y=s-\EE X^2\le s-r^2$ and $\psi$ is convex and
+decreasing, Jensen's inequality gives
+$\EE g(X)=\EE\psi(Y)\ge\psi(\EE Y)\ge\psi(s-r^2)$.  Consider
+$F(\sigma):=2\psi(\sigma-r^2)-g(\sigma)$ for $r^2\le\sigma\le r$.  By
+Lemma~\ref{lem:eta-convex}, for $r^2<\sigma<r$,
+\[
+  F''(\sigma)\ge\frac1{\sigma-r^2}-\frac1{\sigma(1-\sigma)}>0,
+\]
+where the last inequality is equivalent to $\sigma<r$.  Moreover $F(r)=g(r)$,
+and $\psi'(r(1-r))=\lo(r)/(1-2r)$ (for $r\ne1/2$; both sides are continuous in
+$r$) gives
+\[
+  F'(r)=\frac{2\lo(r)}{1-2r}-\lo(r)=\lo(r)-\kappa^*_{P_3}(r),
+\]
+by Proposition~\ref{prop:path-local-boundary} with $k=3$.  Strict convexity
+therefore gives $F(s)>g(r)-(\lo(r)-\kappa^*_{P_3}(r))(r-s)$ for $s<r$.
+Inserting this into~\eqref{eq:P3-step1} yields
+$I_r(W)>\kappa^*_{P_3}(r)(r-s)$.
+\end{proof}
+
+\subsection{Longer paths}
+
+For $k\ge4$, the path $P_k$ satisfies the degree-moment inequality.  The proof
+uses the spectral representation $t(P_k,U)=\langle\mathbf 1,T^{k-1}\mathbf1\rangle$,
+where $T$ is the integral operator with kernel $U$, together with the following
+inequality, whose proof is given in Appendix~\ref{app:paths}.
+
+\begin{lemma}[Spectral inequality]\label{lem:spectral-path}
+Let $L\ge3$, let $T$ be a self-adjoint Hilbert--Schmidt operator on
+$L^2[0,1]$, and let $\phi$ be a unit vector.  Put
+$\mu_1:=\langle\phi,T\phi\rangle$ and $\mu_L:=\langle\phi,T^L\phi\rangle$.  If
+$\mu_1\ge0$ and $\mu_L>0$, then $\rho:=\mu_L^{1/L}$ satisfies
+\begin{equation}\label{eq:spectral-path}
+  (L+1)\rho^2\le(L-1)\|T\|_\HS^2+2\mu_1\rho.
+\end{equation}
+\end{lemma}
+
+\begin{prop}[Degree-moment inequality for paths]\label{prop:path-degree-moment}
+For $k\ge4$, every kernel $U$ with $t(P_k,U)=1$ satisfies
+$2M_1(U)+(k-2)M_2(U)\ge k$.  Thus $P_k$ satisfies the degree-moment inequality.
+\end{prop}
+
+\begin{proof}
+Let $T$ be the integral operator with kernel $U$ and $\phi:=\mathbf1$.  Then
+$\mu_1=M_1(U)\ge0$, $\mu_{k-1}=t(P_k,U)=1$, and $\|T\|_\HS^2=M_2(U)$.
+Lemma~\ref{lem:spectral-path} with $L=k-1$ and $\rho=1$ gives
+$k\le(k-2)M_2(U)+2M_1(U)$.  This is~\eqref{eq:degree-moment}, since the
+average of the moments in~\eqref{eq:degree-moment} is
+$\frac1k\bigl(2M_1(U)+(k-2)M_2(U)\bigr)$.
+\end{proof}
+
+The same spectral inequality also gives a quantitative lower bound on the
+distance from a feasible graphon to the constant graphon, which we use for
+uniqueness.
+
+\begin{lemma}[Quadratic deviation]\label{lem:path-L2}
+Let $k\ge4$ and $r\in(0,1)$, and let $W$ be a graphon with
+$t(P_k,W)\ge r^{k-1}$ and $s:=e(W)<r$.  Then
+\[
+  \int_{[0,1]^2}\bigl(W(x,y)-r\bigr)^2\dd x\dd y\ge\frac{2(k-1)r}{k-2}\,(r-s).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $T$ be the integral operator with kernel $W$, let $\phi=\mathbf1$ and
+$L=k-1$, so that $\mu_1=s$ and $\rho=t(P_k,W)^{1/L}\ge r$.
+By~\eqref{eq:spectral-path},
+$\|T\|_\HS^2\ge\bigl((L+1)\rho^2-2s\rho\bigr)/(L-1)$.  The right-hand side is
+increasing in $\rho$ for $\rho\ge r>s$, so
+$\|T\|_\HS^2\ge\bigl((L+1)r^2-2sr\bigr)/(L-1)$.  Since
+$\int(W-r)^2=\|T\|_\HS^2-2rs+r^2$, this gives the claim.
+\end{proof}
+
+\begin{prop}\label{prop:long-path-strict}
+Inequality~\eqref{eq:path-strict-target} holds for $k\ge4$.
+\end{prop}
+
+\begin{proof}
+Let $W$ be feasible with $s:=e(W)<r$, and write $c_r:=\lo(r)/(2r-1)$, with
+$c_{1/2}:=2$.  Lemmas~\ref{lem:entropy-quadratic} and~\ref{lem:path-L2} give
+\[
+  I_r(W)\ge c_r\int_{[0,1]^2}(W-r)^2
+  \ge c_r\frac{2(k-1)r}{k-2}(r-s)=\kappa^*_{P_k}(r)(r-s).
+\]
+Suppose that equality holds.  Then equality holds in
+Lemma~\ref{lem:entropy-quadratic} almost everywhere.  If $r=1/2$, this forces
+$W\equiv1/2$, contradicting $s<r$.  If $r<1/2$, it forces
+$W\in\{r,1-r\}$ almost everywhere, so $W\ge r$ and $s\ge r$, a contradiction.
+If $r>1/2$, it forces $W\le r$ almost everywhere with $W<r$ on a set of
+positive measure, and then
+\[
+  t(P_k,W)\le r^{k-2}\int_{[0,1]^2}W(x_1,x_2)\dd x_1\dd x_2=r^{k-2}s<r^{k-1},
+\]
+contradicting feasibility.  Hence the inequality is strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:paths}]
+By Propositions~\ref{prop:P3-strict} and~\ref{prop:long-path-strict},
+inequality~\eqref{eq:path-strict-target} holds for every $k\ge3$.  It gives
+$\kappa_{P_k}(r)\ge\kappa^*_{P_k}(r)$, and together with
+Theorem~\ref{thm:local-boundary} this proves
+$\kappa_{P_k}(r)=\kappa^*_{P_k}(r)$.  Proposition~\ref{prop:path-local-boundary}
+gives~\eqref{eq:path-boundary}.  Finally, by
+Proposition~\ref{prop:phase-characterization}(c), a minimizer at
+$p=p_{P_k}(r)$ other than $W\equiv r$ would have $e(W)<r$ and
+$I_r(W)=\kappa_{P_k}(r)(r-e(W))$, which~\eqref{eq:path-strict-target}
+excludes.
+\end{proof}

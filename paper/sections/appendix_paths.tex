@@ -1,0 +1,190 @@
+\section{Proof of the spectral inequality for paths}\label{app:paths}
+
+In this appendix we prove Lemma~\ref{lem:spectral-path}.  The main step is the
+following finite-dimensional inequality.
+
+\begin{lemma}\label{lem:finite-path}
+Let $L\ge3$, and let $x_1,\dots,x_n\in\RR$ and $a_1,\dots,a_n\ge0$ satisfy
+\[
+  \sum_{i=1}^na_i\le1,
+  \qquad
+  \sum_{i=1}^na_ix_i\ge0,
+  \qquad
+  \sum_{i=1}^na_ix_i^L=1.
+\]
+Then
+\begin{equation}\label{eq:finite-path}
+  (L-1)\sum_{i=1}^nx_i^2+2\sum_{i=1}^na_ix_i\ge L+1.
+\end{equation}
+\end{lemma}
+
+For even $L$, the proof reduces to the case of two points.
+
+\begin{lemma}[Two points]\label{lem:two-point}
+Let $L\ge4$ be even.  If $a,b,U,V\ge0$ satisfy $a+b\le1$, $aU\ge bV$, and
+$aU^L+bV^L\ge1$, then
+\[
+  (L-1)(U^2+V^2)+2(aU-bV)\ge L+1.
+\]
+\end{lemma}
+
+\begin{proof}
+Replacing $(U,V)$ by $(U,V)/(aU^L+bV^L)^{1/L}$ preserves $aU\ge bV$ and does not
+increase the left-hand side, because $aU-bV\ge0$; so we may assume
+$aU^L+bV^L=1$.  We use the inequality
+\begin{equation}\label{eq:two-point-auxiliary}
+  \frac{UV}{U+V}\bigl(U^{L-1}+V^{L-1}\bigr)
+  \le\left(\frac{L-1}{L+1}(U^2+V^2)\right)^{L/2}
+  \qquad(U,V>0).
+\end{equation}
+Both sides are homogeneous of degree $L$, so we may assume $U^2+V^2=1$.  Then
+$UV/(U+V)\le1/(2\sqrt2)$ and $U^{L-1}+V^{L-1}\le U^2+V^2=1$, while
+$((L-1)/(L+1))^{L/2}$ is increasing in $L\ge3$ (as follows from
+$\log\frac{1+x}{1-x}\le\frac{2x}{1-x^2}$ with $x=1/L$) and equals $1/(2\sqrt2)$
+at $L=3$.
+
+If $V=0$, then $U=a^{-1/L}\ge1$, and the claim follows from
+$(L-1)U^2+2U^{1-L}\ge L+1$ for $U\ge1$.  Otherwise put $t:=V/U>0$,
+$c:=a+bt^L$, and $d:=a-bt\ge0$.  Then $U=c^{-1/L}$, the left-hand side of the
+claim equals
+\begin{equation}\label{eq:two-point-objective}
+  (L-1)(1+t^2)c^{-2/L}+2dc^{-1/L},
+\end{equation}
+and $a+b=\bigl(c(1+t)+d(t^L-1)\bigr)/(t^L+t)\le1$.  Put
+$c_0:=(t+t^L)/(1+t)$.  Applying~\eqref{eq:two-point-auxiliary} to
+$U_0:=c_0^{-1/L}$ and $V_0:=tU_0$, for which its left-hand side equals one, gives
+$(L-1)(1+t^2)c_0^{-2/L}\ge L+1$.
+
+If $t\ge1$, then $d(t^L-1)\ge0$ and the mass constraint gives $c\le c_0$, so
+\eqref{eq:two-point-objective} is at least $(L-1)(1+t^2)c_0^{-2/L}\ge L+1$.  The
+same argument applies if $t<1$ and $c\le c_0$.  Suppose finally that $t<1$ and
+$c_0\le c\le1$.  The mass constraint gives $d\ge1-\mathcal Ay$, where
+$y:=1-c\in[0,\mathcal A^{-1}]$ and $\mathcal A:=(1+t)/(1-t^L)$.  Using
+$(1-y)^{-2/L}\ge1+\frac{2y}L+\frac{L+2}{L^2}y^2$ and
+$(1-y)^{-1/L}\ge1+\frac yL$, it suffices to show that
+\[
+  P(y):=(L-1)t^2+C_1y+C_2y^2\ge0,
+  \qquad
+  C_1:=2\Bigl(1+\frac{L-1}Lt^2-\mathcal A\Bigr),
+  \qquad
+  C_2:=\frac{(L-1)(L+2)}{L^2}(1+t^2)-\frac{2\mathcal A}L.
+\]
+Put $q:=\mathcal A^{-1}=(1-t^L)/(1+t)$, $\sigma:=\mathcal Ay\in[0,1]$,
+\[
+  R:=1-\Bigl(1+\frac{L-1}Lt^2\Bigr)q,
+  \qquad
+  K:=\frac{(L-1)(L+2)}{L^2}(1+t^2)q^2-\frac{2q}L,
+\]
+so that $P=(L-1)t^2-2R\sigma+K\sigma^2$.  Since $L$ is even,
+$q=(1-t)(1+t^2+\dots+t^{L-2})\ge(1-t)(1+t^2)$.
+
+\emph{The endpoints.}  At $\sigma=0$, $P\ge0$.  At $\sigma=1$,
+\[
+  \frac{P}{L-1}=-\frac2{L-1}+\frac{2q}L(1+t^2)+t^2+\frac{L+2}{L^2}(1+t^2)q^2
+  \ge-\frac2{L-1}+t^2+\frac2L(1-t)(1+t^2)^2+\frac{L+2}{L^2}(1-t)^2(1+t^2)^3.
+\]
+For $L\ge6$, dropping the factors $(1+t^2)^j\ge1$ and minimizing the resulting
+quadratic in $1-t$ gives the lower bound
+$\frac{(L-5)(L+1)}{(L-1)(L^2+L+2)}\ge0$.  For $L=4$, using
+$(1+t^2)^2\ge1+2t^2$ and $(1+t^2)^3\ge1+3t^2$, twenty-four times the lower
+bound equals
+\[
+  27t^4-78t^3+84t^2-30t+5
+  =5(1-t)^6+9t^2(1-t)^4+58t^3(1-t)^3+72t^4(1-t)^2+36t^5(1-t)+8t^6\ge0.
+\]
+
+\emph{Interior minima.}  We have $R>0$, because
+$(1+t)R=t\bigl(1-\frac{L-1}Lt+t^{L-1}+\frac{L-1}Lt^{L+1}\bigr)$, and
+$R\le1-q=(t+t^L)/(1+t)\le t$.  If $K\le0$, or if $K>0$ and $R\ge K$, then $P$
+is minimized at an endpoint.  It therefore suffices to show that
+$R^2\le(L-1)t^2K$ whenever $0<R<K$.
+
+Let $L\ge6$, and put $B:=1+\frac{L-1}Lt^2$ and $\bar q:=\frac{L-2}{(L-1)B}$, so
+that $1-B\bar q=\frac1{L-1}$.  Regarding $K=K(q)$ as a quadratic in $q$ and
+writing $z:=t^2$, one has
+\[
+  L^2(L-1)B^2\Bigl(K(\bar q)-\frac1{L-1}\Bigr)
+  =(L+2)(L-2)^2(1+z)-2L(L-2)\Bigl(1+\frac{L-1}Lz\Bigr)
+  -L^2\Bigl(1+\frac{L-1}Lz\Bigr)^2.
+\]
+The right-hand side is concave in $z\in[0,1]$ and equals $L^2(L-5)+8$ at $z=0$
+and $2L^2(L-6)+6L+11$ at $z=1$, so $K(\bar q)\ge\frac1{L-1}>0$.  In
+particular $K(q)$ is increasing for $q\ge\bar q$.  If $K>R$ but
+$K<\frac1{L-1}$, then $R<\frac1{L-1}=1-B\bar q$, hence $q>\bar q$ and
+$K(q)\ge K(\bar q)\ge\frac1{L-1}$, a contradiction.  Thus $K\ge\frac1{L-1}$, and
+$R^2\le t^2\le(L-1)t^2K$.
+
+Let $L=4$.  Then $q=(1-t)(1+t^2)$ and $K=\frac98(1+t^2)q^2-\frac q2$.  With
+$h:=1-2t+3t^2$ and $D:=1-3t+5t^2-3t^3+4t^4$, one has $-K'(t)=\frac94qD-\frac h2$.
+On $[0,1/2]$ we have $q\ge5/8$, $h\le1$, and $D\ge1-3t+4t^2\ge7/16$, so
+$-K'(t)\ge59/512>0$ and $K$ is decreasing there.  Moreover,
+\[
+  K-R=\frac98(1-t)^2(1+t^2)^3+(1-t)(1+t^2)\Bigl(\frac12+\frac34t^2\Bigr)-1.
+\]
+Both positive terms are decreasing on $[1/2,1]$ (for the second, its
+derivative is $-\frac14(15t^4-12t^3+15t^2-10t+2)$, and with $w:=2t-1$ one has
+$16(15t^4-12t^3+15t^2-10t+2)=3+28w+78w^2+36w^3+15w^4>0$), and $K-R=-43/2048$ at
+$t=1/2$.  Hence $R<K$ forces $t<1/2$.  If $t\le1/4$, then
+$K\ge K(1/4)=189057/524288>1/3$ and $R\le t$, so $R^2<3t^2K$.  If
+$1/4\le t<1/2$, then $K\ge K(1/2)=485/2048>15/64$, and
+$R/t\le(1-q)/t=(1+t^3)/(1+t)\le13/16$, the last function being decreasing on
+$[1/4,1/2]$.  Hence $R^2/t^2\le169/256<180/256=3\cdot\frac{15}{64}<3K$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:finite-path}]
+Split the indices by the sign of $x_i$, and put
+\[
+  \alpha_\pm:=\sum_{\pm x_i>0}a_i,\qquad
+  \sigma_\pm^2:=\sum_{\pm x_i>0}x_i^2,\qquad
+  \pi_\pm:=\sum_{\pm x_i>0}a_i|x_i|.
+\]
+Then $\pi_+\ge\pi_-$ and $\alpha_++\alpha_-\le1$, and the Cauchy--Schwarz inequality gives
+$\pi_+\le\alpha_+\sigma_+$ and $\pi_-\le\alpha_-\sigma_-$.  Since $|x_i|\le\sigma_+$ when $x_i>0$ and $|x_i|\le\sigma_-$ when $x_i<0$,
+\begin{equation}\label{eq:sign-groups}
+  \sum_{x_i>0}a_ix_i^L\le \pi_+\sigma_+^{L-1},
+  \qquad
+  \sum_{x_i<0}a_i|x_i|^L\le \pi_-\sigma_-^{L-1}.
+\end{equation}
+The left-hand side of~\eqref{eq:finite-path} equals $(L-1)(\sigma_+^2+\sigma_-^2)+2(\pi_+-\pi_-)$.
+
+Suppose first that $L$ is odd.  Then $\pi_+\sigma_+^{L-1}\ge1$, so $\sigma_+\ge\alpha_+^{-1/L}\ge1$
+and $\pi_+\ge \sigma_+^{1-L}$.  Completing the square gives
+$(L-1)\sigma_-^2-2\pi_-\ge(L-1)\sigma_-^2-2\alpha_- \sigma_-\ge-\alpha_-^2/(L-1)$.  Since
+$\sigma_+\mapsto(L-1)\sigma_+^2+2\sigma_+^{1-L}$ is increasing for $\sigma_+\ge1$ and $\alpha_-\le1-\alpha_+$,
+\[
+  (L-1)(\sigma_+^2+\sigma_-^2)+2(\pi_+-\pi_-)\ge\varphi(\alpha_+)-\frac{(1-\alpha_+)^2}{L-1},
+  \qquad
+  \varphi(\alpha_+):=(L-1)\alpha_+^{-2/L}+2\alpha_+^{(L-1)/L}.
+\]
+We have $\varphi(1)=L+1$, $\varphi'(1)=0$, and
+\[
+  \varphi''(\alpha_+)=\frac{2(L-1)}{L^2}\alpha_+^{-2-2/L}\bigl(L+2-\alpha_+^{(L+1)/L}\bigr)
+  \ge2\Bigl(1-\frac1{L^2}\Bigr)
+  \qquad(0<\alpha_+\le1),
+\]
+so $\varphi(\alpha_+)\ge L+1+(1-L^{-2})(1-\alpha_+)^2$.  Since
+$1-L^{-2}\ge1/(L-1)$ for $L\ge3$, the claim follows.
+
+Suppose now that $L$ is even.  By~\eqref{eq:sign-groups},
+$\pi_+\sigma_+^{L-1}+\pi_-\sigma_-^{L-1}\ge1$.  Omitting an empty sign class if necessary, apply
+Lemma~\ref{lem:two-point} to $a:=\pi_+/\sigma_+$, $b:=\pi_-/\sigma_-$, $U:=\sigma_+$, and $V:=\sigma_-$.  These
+satisfy $a+b\le\alpha_++\alpha_-\le1$, $aU=\pi_+\ge\pi_-=bV$, and
+$aU^L+bV^L=\pi_+\sigma_+^{L-1}+\pi_-\sigma_-^{L-1}\ge1$, and the lemma gives
+$(L-1)(\sigma_+^2+\sigma_-^2)+2(\pi_+-\pi_-)\ge L+1$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:spectral-path}]
+Suppose first that $\mu_1>0$.  Let $(\lambda_i)$ be the nonzero eigenvalues of
+$T$, with orthonormal eigenvectors $(e_i)$, and put $a_i:=|\langle\phi,e_i\rangle|^2$,
+so that $\sum_ia_i\le1$, $\mu_1=\sum_i\lambda_ia_i$,
+$\mu_L=\sum_i\lambda_i^La_i$, and $\|T\|_\HS^2=\sum_i\lambda_i^2$.  Let $T_n$ be
+the operator obtained by keeping the first $n$ eigenvalues.  For all large $n$,
+$\langle\phi,T_n\phi\rangle>0$ and $\rho_n:=\langle\phi,T_n^L\phi\rangle^{1/L}>0$.
+Applying Lemma~\ref{lem:finite-path} to $x_i:=\lambda_i/\rho_n$ ($i\le n$) and
+multiplying by $\rho_n^2$ gives
+$(L+1)\rho_n^2\le(L-1)\|T_n\|_\HS^2+2\langle\phi,T_n\phi\rangle\rho_n$.
+Letting $n\to\infty$ proves~\eqref{eq:spectral-path}.  If $\mu_1=0$, apply this
+case to $T+\eps\,\phi\otimes\phi$, for which $\langle\phi,(T+\eps\phi\otimes\phi)\phi\rangle=\eps>0$
+and the $L$th moment remains positive for small $\eps>0$, and let
+$\eps\downarrow0$.
+\end{proof}

@@ -1,0 +1,332 @@
+\section{Stars}\label{sec:stars}
+
+Let $K_{1,k}$ be the star with $k\ge2$ leaves.  Its center has degree $k$ and
+its leaves have degree one, so $\Delta(K_{1,k})=k$ and $\delta(K_{1,k})=1$.  Its
+homomorphism density is the $k$th moment of the degree function,
+\[
+  t(K_{1,k},W)=\int_0^1d_W(x)^k\dd x.
+\]
+Stars show that the degree-moment inequality is not necessary for the equality
+$\kH=\kstar$, and that this equality can fail.  Write
+\[
+  r_k:=\frac{k-1}k.
+\]
+
+\begin{theorem}[Stars]\label{thm:stars}
+Let $k\ge2$ and $H=K_{1,k}$.
+\begin{enumerate}[label=(\alph*)]
+  \item For every $r\in(0,1)$, the local boundary is given
+  by~\eqref{eq:star-kstar} below.
+  \item The star $K_{1,k}$ does not satisfy the degree-moment inequality.
+  \item If $k\in\{2,3,4\}$, then $\kH(r)=\kstar(r)$ for every $r\in(0,1)$, and
+  $W\equiv r$ is the unique minimizer at $p=p_H(r)$.
+  \item If $k\ge15$, there is $\eta_k>0$ such that $\kH(r)<\kstar(r)$ for every
+  $r\in(r_k-\eta_k,r_k)$.  For each such $r$, the problem
+  \eqref{eq:graphon-variational-problem} at $p=p_H(r)$ has a minimizer $W$
+  with $e(W)<r$, in addition to $W\equiv r$.
+\end{enumerate}
+\end{theorem}
+
+Part~(c) for $k=2$ is Theorem~\ref{thm:paths} with $k=3$, since
+$K_{1,2}=P_3$.  The second statement in part~(d) follows from the first and
+Theorem~\ref{thm:coexistence}.  The cases $5\le k\le14$ remain open.
+
+\subsection{The local boundary of a star}
+
+For $K_{1,k}$, only the center contributes to~\eqref{eq:DH-definition}, and
+\begin{equation}\label{eq:star-DH}
+  D_{K_{1,k},r}(u)=\frac{C_k(u,r)}{kr^{k-1}},
+  \qquad
+  C_k(u,r)=u^k-kr^{k-1}u+(k-1)r^k.
+\end{equation}
+The function $x\mapsto x^{k-1}(1-x)$ vanishes at $0$ and $1$, is strictly
+increasing on $[0,r_k]$, and is strictly decreasing on $[r_k,1]$.  Hence, for
+$r\ne r_k$, there is a unique $q_{k,r}\in(0,1)\setminus\{r\}$ with
+\begin{equation}\label{eq:star-partner}
+  q_{k,r}^{k-1}(1-q_{k,r})=r^{k-1}(1-r),
+\end{equation}
+and we set $q_{k,r_k}:=r_k$.  Define
+\begin{equation}\label{eq:star-lambda}
+  \lambda_{k,r}:=\frac{\log(q_{k,r}/r)}{q_{k,r}^{k-1}-r^{k-1}}
+  \quad(r\ne r_k),
+  \qquad
+  \lambda_{k,r_k}:=\frac1{(k-1)r_k^{k-1}}.
+\end{equation}
+
+\begin{lemma}[Polynomial lower bound]\label{lem:star-polynomial-bound}
+Let $k\ge2$ and $r\in(0,1)$.  For every $x\in[0,1]$,
+\[
+  J_r(x)\ge\lambda_{k,r}\,C_k(x,r).
+\]
+If $r\ne r_k$, equality holds exactly for $x\in\{r,q_{k,r}\}$; if $r=r_k$,
+equality holds only for $x=r$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $r\ne r_k$, and write $q:=q_{k,r}$ and $\Lambda:=\log(q/r)$.
+By~\eqref{eq:star-partner}, $\log\frac{1-q}{1-r}=-(k-1)\Lambda$, and therefore
+\[
+  J_r(q)=\bigl(kq-(k-1)\bigr)\Lambda,
+  \qquad
+  J_r'(q)=k\Lambda,
+\]
+while, again by~\eqref{eq:star-partner},
+\[
+  C_k(q,r)=\bigl(kq-(k-1)\bigr)\bigl(q^{k-1}-r^{k-1}\bigr),
+  \qquad
+  \partial_xC_k(q,r)=k\bigl(q^{k-1}-r^{k-1}\bigr).
+\]
+Thus $Z(x):=J_r(x)-\lambda_{k,r}C_k(x,r)$ has double zeros at $r$ and at $q$.
+Its second derivative is
+\[
+  Z''(x)=\frac{1-k(k-1)\lambda_{k,r}\,x^{k-1}(1-x)}{x(1-x)}.
+\]
+Let $a:=\min(r,q)$, $b:=\max(r,q)$, and $t:=b/a>1$.  From
+\eqref{eq:star-partner} one obtains $a=(t^{k-1}-1)/(t^k-1)$ and $b=ta$, and
+with $v:=a^{k-1}(1-a)=b^{k-1}(1-b)$ and $t=e^{2w}$,
+\[
+  k(k-1)\lambda_{k,r}v
+  =\frac{k(k-1)t^{k-1}(t-1)\log t}{(t^{k-1}-1)(t^k-1)}
+  =\frac{k(k-1)\,w\sinh w}{\sinh((k-1)w)\sinh(kw)}<1,
+\]
+because $\sinh((k-1)w)\ge(k-1)\sinh w$, $\sinh(kw)>k\sinh w$, and
+$\sinh w>w$.  Since $x^{k-1}(1-x)$ is unimodal with maximum at $r_k\in(a,b)$,
+the sign pattern of $Z''$ on $(0,1)$ is $+,-,+$; it cannot be nonnegative
+throughout, because $Z'$ vanishes at the two points $a<b$.  The inequality
+$k(k-1)\lambda_{k,r}v<1$ shows that $a$ and $b$ lie in the two intervals where
+$Z''>0$.  Consequently $Z'<0$ on $(0,a)$ and $Z'>0$ on $(b,1)$, so $Z>0$ on
+$[0,a)\cup(b,1]$.  On $(a,b)$, the derivative $Z'$ increases from $0$, then
+decreases, then increases back to $0$; hence it has exactly one zero in
+$(a,b)$, and $Z$ first increases and then decreases, so $Z>0$ on $(a,b)$.
+
+If $r=r_k$, then $k(k-1)\lambda_{k,r}x^{k-1}(1-x)\le
+k(k-1)\lambda_{k,r}r^{k-1}(1-r)=1$, so $Z$ is convex with $Z(r)=Z'(r)=0$.
+Equality $Z''(x)=0$ occurs only at $x=r$, so $r$ is the only zero of $Z$.
+\end{proof}
+
+\begin{prop}[Local boundary of a star]\label{prop:star-local}
+For every $k\ge2$ and $r\in(0,1)$,
+\begin{equation}\label{eq:star-kstar}
+  \kappa^*_{K_{1,k}}(r)=2kr^{k-1}\lambda_{k,r}
+  =\frac{2kr^{k-1}\log(q_{k,r}/r)}{q_{k,r}^{k-1}-r^{k-1}}
+  \quad(r\ne r_k),
+  \qquad
+  \kappa^*_{K_{1,k}}(r_k)=\frac{2k}{k-1}.
+\end{equation}
+For $r\ne r_k$, the infimum in~\eqref{eq:kstar-definition} is attained exactly
+at $u=q_{k,r}$.
+\end{prop}
+
+\begin{proof}
+By~\eqref{eq:star-DH}, $2J_r(u)/D_{K_{1,k},r}(u)=2kr^{k-1}J_r(u)/C_k(u,r)$.
+Lemma~\ref{lem:star-polynomial-bound} shows that this quotient is at least
+$2kr^{k-1}\lambda_{k,r}$, with equality at $u=q_{k,r}$ when $r\ne r_k$; when
+$r=r_k$, the quotient tends to $2kr^{k-1}\lambda_{k,r}$ as $u\to r$.
+\end{proof}
+
+For $k=2$ we have $q_{2,r}=1-r$ and $\lambda_{2,r}=\lo(r)/(2r-1)$, and
+\eqref{eq:star-kstar} agrees with Proposition~\ref{prop:path-local-boundary}
+for $P_3$.
+
+\subsection{Failure of the degree-moment inequality}
+
+\begin{prop}\label{prop:stars-fail-degree-moment}
+For every $k\ge2$, the star $K_{1,k}$ does not satisfy the degree-moment
+inequality.
+\end{prop}
+
+\begin{proof}
+For $K_{1,k}$, the implication~\eqref{eq:degree-moment} reads
+$t(K_{1,k},U)=1\Rightarrow M_k(U)+kM_1(U)\ge k+1$.  Let $A\subseteq[0,1]$ have
+measure $a\in(0,1)$, put $b:=1-a$ and $\tau:=ab(a^{k-1}+b^{k-1})$, and let
+$U_a:=\tau^{-1/k}\bigl(\mathbf 1_{A\times A^c}+\mathbf 1_{A^c\times A}\bigr)$.  The
+degree function of $U_a$ equals $\tau^{-1/k}b$ on $A$ and $\tau^{-1/k}a$ on
+$A^c$, so $t(K_{1,k},U_a)=\tau^{-1}(ab^k+ba^k)=1$.  On the other hand,
+$M_k(U_a)=2ab/\tau=2/(a^{k-1}+b^{k-1})\to2$ and
+$M_1(U_a)=2ab\,\tau^{-1/k}\to0$ as $a\downarrow0$.  Hence
+$M_k(U_a)+kM_1(U_a)<k+1$ for small $a$.
+\end{proof}
+
+\subsection{Stars with three and four leaves}
+
+By Proposition~\ref{prop:phase-characterization}(c) and
+Theorem~\ref{thm:local-boundary}, part~(c) of Theorem~\ref{thm:stars} follows
+from the following strict inequality, exactly as in the proof of
+Theorem~\ref{thm:paths}.
+
+\begin{prop}\label{prop:star-strict}
+Let $k\in\{3,4\}$ and $r\in(0,1)$.  Every graphon $W$ with
+$t(K_{1,k},W)\ge r^k$ and $e(W)<r$ satisfies
+\begin{equation}\label{eq:star-strict}
+  I_r(W)>\kappa^*_{K_{1,k}}(r)\bigl(r-e(W)\bigr).
+\end{equation}
+\end{prop}
+
+In Section~\ref{sec:degree-moment}, the degree-moment inequality allowed us
+to prove the non-strict analogue of~\eqref{eq:star-strict} by integrating a
+pointwise inequality in the values of $W$.  For stars, we
+instead work with the degree function, and we must account for the entropy
+that $W$ carries beyond its degree function.  The proof combines three
+ingredients.  First, we may assume that the constraint is active.
+
+\begin{lemma}[Active constraint]\label{lem:star-active}
+Let $k\ge2$, $r\in(0,1)$, and $c>0$.  If $I_r(W)>c(r-e(W))$ for every graphon
+$W$ with $e(W)<r$ and $t(K_{1,k},W)=r^k$, then the same inequality holds for
+every graphon $W$ with $e(W)<r$ and $t(K_{1,k},W)\ge r^k$.
+\end{lemma}
+
+\begin{proof}
+Let $W$ satisfy $s:=e(W)<r$ and $t(K_{1,k},W)\ge r^k$, and put
+$W_\theta:=r+\theta(W-r)$ for $\theta\in[0,1]$.  The function
+$\theta\mapsto t(K_{1,k},W_\theta)=\int_0^1(r+\theta(d_W-r))^k$ is continuous,
+equals $r^k$ at $\theta=0$, has derivative $kr^{k-1}(s-r)<0$ there, and is at
+least $r^k$ at $\theta=1$.  Hence there is $\theta_0\in(0,1]$ with
+$t(K_{1,k},W_{\theta_0})=r^k$.  Since $J_r$ is convex with $J_r(r)=0$, we have
+$I_r(W_{\theta_0})\le\theta_0I_r(W)$, while $r-e(W_{\theta_0})=\theta_0(r-s)$.
+Applying the hypothesis to $W_{\theta_0}$ gives
+$\theta_0I_r(W)\ge I_r(W_{\theta_0})>c\,\theta_0(r-s)$.
+\end{proof}
+
+Second, Lemma~\ref{lem:mutual-information-identity} splits $I_r(W)$ into a part
+that depends only on the law of the degree $X:=d_W(Z_1)$ and a conditional mutual
+information.  The next lemma bounds the latter from below in terms of the
+variance of $X$.
+
+\begin{lemma}[Mutual information and variance]\label{lem:mutual-information-variance}
+In the setting of Lemma~\ref{lem:mutual-information-identity},
+\[
+  I(Z_1;Z_2\mid \xi)\ge\frac{8\Var(X)^2}{9s(1-s)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Y:=d_W(Z_2)$, an independent copy of $X$.  Conditionally on $\xi=e$, the
+joint density of $(Z_1,Z_2)$ is $\mathbb P(\xi=e\mid Z_1,Z_2)/\mathbb P(\xi=e)$ and its
+marginals are $\mathbb P(\xi=e\mid Z_1)/\mathbb P(\xi=e)$ and
+$\mathbb P(\xi=e\mid Z_2)/\mathbb P(\xi=e)$.  Hence
+\[
+  I(Z_1;Z_2\mid \xi)=\EE\sum_{e\in\{0,1\}}\omega_e\log\frac{\omega_e}{\pi_e},
+\]
+where $\omega_1:=W(Z_1,Z_2)$, $\omega_0:=1-W(Z_1,Z_2)$, $\pi_1:=XY/s$, and
+$\pi_0:=(1-X)(1-Y)/(1-s)$.
+For fixed $\pi_0,\pi_1>0$, the minimum of
+$\sum_e\omega_e\log(\omega_e/\pi_e)$ over probability vectors
+$(\omega_0,\omega_1)$ is $-\log(\pi_0+\pi_1)$.  Since
+$\pi_0+\pi_1=1+T$ with $T:=(X-s)(Y-s)/(s(1-s))$ and $\EE T=0$, we obtain
+$I(Z_1;Z_2\mid \xi)\ge\EE\bigl(T-\log(1+T)\bigr)$.  Let $m_s:=\min(s,1-s)$ and
+$A_s:=(1-m_s)/m_s$, so that $T\le A_s$.  From the identity
+$t-\log(1+t)=t^2\int_0^1\frac u{1+ut}\dd u$ for $t>-1$, we get
+$t-\log(1+t)\ge\frac{A_s-\log(1+A_s)}{A_s^2}\,t^2$ for $-1<t\le A_s$.  The
+function $F(A):=A-\log(1+A)-\frac{8A^2}{9(A+2)}$ satisfies $F(0)=0$ and
+$F'(A)=\frac{A(A-2)^2}{9(A+1)(A+2)^2}\ge0$, so
+$\frac{A-\log(1+A)}{A^2}\ge\frac8{9(A+2)}$.  Finally
+$\frac1{A_s+2}=\frac{m_s}{1+m_s}\ge m_s(1-m_s)=s(1-s)$.  Combining,
+\[
+  I(Z_1;Z_2\mid \xi)\ge\frac89s(1-s)\,\EE T^2=\frac{8\Var(X)^2}{9s(1-s)}.
+\]
+\end{proof}
+
+Third, we need the minimal value of $\EE J_r(X)$ over random variables
+$X\in[0,1]$ with prescribed mean $s$ and prescribed $k$th moment $r^k$.  This
+minimum is attained by a law supported on two points, and it can be computed
+from Lemma~\ref{lem:star-polynomial-bound} applied at a different reference
+density.  Combining the three ingredients reduces~\eqref{eq:star-strict} to the
+convexity of an explicit function of one variable.  The computations are
+specific to $k=3$ and $k=4$, and we give them in
+Appendix~\ref{app:stars}, where Proposition~\ref{prop:star-strict} is proved.
+
+\subsection{Stars with many leaves}
+
+We now prove part~(d) of Theorem~\ref{thm:stars}.  Fix $k\ge15$.  We
+parametrize target densities slightly below $r_k$ by a variable $h>0$:
+\begin{equation}\label{eq:large-star-parameters}
+  \omega:=e^h,
+  \qquad
+  r=r(h):=\frac{\omega^{k-1}-1}{\omega^k-1},
+  \qquad
+  q:=\omega r,
+  \qquad
+  \bar u:=\frac{r\omega^{2k}}{1-r+r\omega^{2k}}.
+\end{equation}
+One checks that $q^{k-1}(1-q)=r^{k-1}(1-r)$ and $r<r_k<q$, so $q=q_{k,r}$;
+moreover $\lo(q)-\lo(r)=kh$, $\lo(\bar u)-\lo(r)=2kh$, and
+$\kappa^*_{K_{1,k}}(r)=2kh/(\omega^{k-1}-1)$ by~\eqref{eq:star-kstar}.  As
+$h\downarrow0$, we have $r(h)=r_k-\frac{k-1}{2k}h+O_k(h^2)$.
+
+For $\eps\in(0,1)$, let $A\subseteq[0,1]$ have measure $\eps$, let
+$B:=[0,1]\setminus A$, and define
+\[
+  d_A:=q+\eps(\bar u-q),
+  \qquad
+  d_B:=\left(\frac{r^k-\eps d_A^k}{1-\eps}\right)^{1/k},
+  \qquad
+  z:=\frac{d_B-\eps q}{1-\eps}.
+\]
+For sufficiently small $\eps>0$, these numbers lie in $(0,1)$, and we define
+the bipodal graphon
+\begin{equation}\label{eq:large-star-graphon}
+  W_\eps:=\bar u\,\mathbf 1_{A\times A}
+  +q\,\bigl(\mathbf 1_{A\times B}+\mathbf 1_{B\times A}\bigr)
+  +z\,\mathbf 1_{B\times B}.
+\end{equation}
+Its degree function equals $d_A$ on $A$ and $d_B$ on $B$, so
+$t(K_{1,k},W_\eps)=\eps d_A^k+(1-\eps)d_B^k=r^k$.  To first order in $\eps$,
+this is the perturbation of Lemma~\ref{lem:small-block-expansion} with the
+optimal cross-block density $q=q_{k,r}$; the density $\bar u$ on the small block
+enters only at second order.
+
+\begin{lemma}\label{lem:large-star-expansion}
+For each fixed $h>0$, as $\eps\downarrow0$,
+\[
+  I_r(W_\eps)-\kappa^*_{K_{1,k}}(r)\bigl(r-e(W_\eps)\bigr)
+  =K_k(h)\,\eps^2+O_{k,h}(\eps^3),
+  \qquad
+  r-e(W_\eps)=D_{K_{1,k},r}(q)\,\eps+O_{k,h}(\eps^2),
+\]
+where $K_k$ is the explicit function given in~\eqref{eq:Kk-explicit}.  The
+function $K_k$ extends analytically to a neighborhood of $h=0$, and
+\begin{equation}\label{eq:Kk-taylor}
+  K_k(h)=\frac{(k-1)^2(15-k)}{24}h^4
+  +\frac{(k-1)^2(k^2-27k+52)}{48}h^5+O_k(h^6).
+\end{equation}
+\end{lemma}
+
+The proof, a direct but lengthy expansion, is given in
+Appendix~\ref{app:large-stars}.  For $k\ge16$ the coefficient of $h^4$ is
+negative, and for $k=15$ it vanishes while the coefficient of $h^5$ equals
+$-1568/3$.  In both cases $K_k(h)<0$ for all sufficiently small $h>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stars}(d)]
+Fix $k\ge15$ and choose $h_k>0$ such that $K_k(h)<0$ for $0<h<h_k$ and such
+that $h\mapsto r(h)$ is strictly decreasing on $[0,h_k]$; this is possible
+because $r'(0)=-(k-1)/(2k)<0$.  Put $\eta_k:=r_k-r(h_k)$.  Every
+$r\in(r_k-\eta_k,r_k)$ equals $r(h)$ for some $h\in(0,h_k)$.  Since
+$D_{K_{1,k},r}(q)>0$, Lemma~\ref{lem:large-star-expansion} shows that, for all
+sufficiently small $\eps>0$, the graphon $W_\eps$ is feasible, satisfies
+$e(W_\eps)<r$, and
+\[
+  \frac{I_r(W_\eps)}{r-e(W_\eps)}<\kappa^*_{K_{1,k}}(r).
+\]
+Hence $\kappa_{K_{1,k}}(r)<\kappa^*_{K_{1,k}}(r)$.  The existence of a second
+minimizer on the boundary follows from Theorem~\ref{thm:coexistence}(a).
+\end{proof}
+
+\begin{rmk}\label{rmk:large-star-mechanism}
+The graphons $W_\eps$ satisfy $e(W_\eps)\to r$, and their cost ratios converge
+to $\kappa^*_{K_{1,k}}(r)$ from below, in agreement with
+Theorem~\ref{thm:local-boundary}; the point is that, for fixed small $\eps$,
+the second-order term in $\eps$ is negative.  By
+Theorem~\ref{thm:coexistence}, however, the minimizers just inside the
+symmetry-breaking phase are not of this nearly constant form: their edge
+densities stay bounded away from $r$.  By the companion
+paper~\cite{LimImKimNamYangMultipodal}, these minimizers, as well as the
+nonconstant minimizer on the boundary, are multipodal with ordered blocks; the
+graphons $W_\eps$ themselves are ordered, since $\bar u>q>z$ for small $\eps$.
+We do not know whether the minimizers are bipodal.
+
+The gap occurs just below $r_k=(k-1)/k$, where the two solutions
+of~\eqref{eq:star-partner} merge.  For $d$-regular graphs, the analogous
+density $(d-1)/d$, at which the two points where the tangent line of
+$x\mapsto J_{p}(x^{1/d})$ touches the graph merge, is the exceptional density
+studied in~\cite{LimImKimNamYangBipodal}.
+\end{rmk}

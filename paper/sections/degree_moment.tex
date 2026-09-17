@@ -1,0 +1,278 @@
+\section{A degree-moment inequality}\label{sec:degree-moment}
+
+Theorem~\ref{thm:local-boundary} shows that $p_H(r)\ge p^*_H(r)$ for every
+$r$.  In this section we identify a condition on
+$H$ under which the two boundaries coincide for every target density, and a
+second condition under which the constant graphon is moreover the unique
+minimizer on the boundary.  We then show that regular graphs satisfy both
+conditions and that the resulting boundary is the Lubetzky--Zhao boundary.
+
+\subsection{The inequality and the equality of the boundaries}
+
+\begin{defn}[Degree-moment inequality]\label{def:degree-moment}
+We say that $H$ satisfies the \emph{degree-moment inequality} if every kernel
+$U$ satisfies
+\begin{equation}\label{eq:degree-moment}
+  t(H,U)=1
+  \quad\Longrightarrow\quad
+  \frac1N\sum_{v\in V(H)}M_{d_v}(U)\ge1.
+\end{equation}
+\end{defn}
+
+The right-hand side averages, over the vertices of $H$, the moment of $U$ whose
+order is the degree of the vertex.  For a $d$-regular graph it reduces to
+$M_d(U)\ge1$, which is the generalized H\"older
+inequality~\eqref{eq:finner-regular-bound}; see
+Section~\ref{sec:regular-graphs}.  For a nonregular graph it is a genuinely
+stronger statement than~\eqref{eq:finner-regular-bound}, and it may fail:
+Proposition~\ref{prop:stars-fail-degree-moment} shows that no star satisfies
+it.  The hypothesis $t(H,U)=1$ may be replaced by $t(H,U)\ge1$: if
+$t(H,U)=c\ge1$, then $t(H,c^{-1/m}U)=1$, and
+$M_{d}(U)\ge M_d(c^{-1/m}U)$ for every $d$.
+
+The next lemma is the form in which the inequality is usually verified.  It
+allows us to prove~\eqref{eq:degree-moment} by bounding $t(H,U)$ from above
+in terms of the moments of $U$.
+
+\begin{lemma}[Scaling]\label{lem:scaling}
+Suppose that every kernel $U$ with $\frac1N\sum_vM_{d_v}(U)\le1$ satisfies
+$t(H,U)\le1$.  Then $H$ satisfies the degree-moment inequality.
+\end{lemma}
+
+\begin{proof}
+Suppose that $t(H,U)=1$ but that the average $\frac1N\sum_vM_{d_v}(U)$ is
+less than one.  By continuity, there is $c>1$ such that
+$\frac1N\sum_vc^{d_v}M_{d_v}(U)\le1$.  The hypothesis applied to $cU$ gives
+$t(H,cU)\le1$, whereas $t(H,cU)=c^m>1$.
+\end{proof}
+
+To use the inequality at a target density $r$, we introduce the
+\emph{degree polynomial}
+\begin{equation}\label{eq:degree-polynomial}
+  \piH(u):=\frac1N\sum_{v\in V(H)}\left(\frac ur\right)^{d_v},
+  \qquad u\in[0,1].
+\end{equation}
+It is strictly increasing, $\piH(r)=1$, and $\piH'(r)=2m/(Nr)$.  The next two
+lemmas relate it to feasibility and to the function $\DHr$ of
+Section~\ref{sec:local-boundary}.
+
+\begin{lemma}[Feasibility and the degree polynomial]\label{lem:degree-moment-density}
+Suppose that $H$ satisfies the degree-moment inequality and let $r\in(0,1)$.
+Every graphon $W$ with $t(H,W)\ge r^m$ satisfies
+\[
+  \int_{[0,1]^2}\piH\bigl(W(x,y)\bigr)\dd x\dd y\ge1.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $q:=t(H,W)^{1/m}\ge r$ and $U:=W/q$.  Then $t(H,U)=1$, so
+\eqref{eq:degree-moment} gives $\frac1N\sum_vq^{-d_v}M_{d_v}(W)\ge1$.  Since
+$r\le q$, we have $r^{-d_v}\ge q^{-d_v}$, and the left-hand side of the claimed
+inequality is $\frac1N\sum_vr^{-d_v}M_{d_v}(W)\ge1$.
+\end{proof}
+
+\begin{lemma}[Degree polynomial identity]\label{lem:degree-polynomial-identity}
+For every $r\in(0,1)$ and $u\in[0,1]$,
+\begin{equation}\label{eq:DH-pi-identity}
+  \DHr(u)=2\left(\frac{\piH(u)-1}{\piH'(r)}-(u-r)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:DH-definition} and~\eqref{eq:tangent-remainder},
+\[
+  \DHr(u)=\frac rm\sum_{v\in V(H)}
+  \left(\Bigl(\frac ur\Bigr)^{d_v}-1-d_v\frac{u-r}r\right)
+  =\frac{rN}m\bigl(\piH(u)-1\bigr)-2(u-r),
+\]
+using $\sum_vd_v=2m$.  Since $rN/m=2/\piH'(r)$, this is~\eqref{eq:DH-pi-identity}.
+\end{proof}
+
+\begin{theorem}[Equality of the boundaries]\label{thm:degree-moment-equality}
+Let $H$ be a graph with $\Delta(H)\ge2$ that satisfies the degree-moment
+inequality.  Then $\kH(r)=\kstar(r)$, equivalently $p_H(r)=p^*_H(r)$, for every
+$r\in(0,1)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:local-boundary}, it suffices to show that
+$\kH(r)\ge\kstar(r)$.  Put $\kappa:=\kstar(r)$ and consider the function
+\begin{equation}\label{eq:gap-function}
+  Z_{H,r}(u):=J_r(u)-\frac\kappa2\,\DHr(u)\qquad(0\le u\le1).
+\end{equation}
+It is nonnegative by the definition of $\kstar(r)$.  Let $W$ be feasible with
+$e(W)<r$.  Integrating~\eqref{eq:DH-pi-identity} at $u=W(x,y)$ gives
+\begin{equation}\label{eq:boundary-decomposition}
+  I_r(W)-\kappa\bigl(r-e(W)\bigr)
+  =\int_{[0,1]^2}Z_{H,r}\bigl(W(x,y)\bigr)\dd x\dd y
+  +\frac{\kappa}{\piH'(r)}\left(\int_{[0,1]^2}\piH\bigl(W(x,y)\bigr)\dd x\dd y-1\right).
+\end{equation}
+Both terms on the right are nonnegative, the second by
+Lemma~\ref{lem:degree-moment-density}.  Hence
+$I_r(W)\ge\kappa(r-e(W))$, and taking the infimum over $W$ gives
+$\kH(r)\ge\kappa$.
+\end{proof}
+
+\subsection{Uniqueness on the boundary}
+
+The decomposition~\eqref{eq:boundary-decomposition} also describes the
+minimizers on the phase boundary.  By
+Proposition~\ref{prop:phase-characterization}(c), a nonconstant minimizer at
+$p=p_H(r)$ satisfies $e(W)<r$ and makes the left-hand side
+of~\eqref{eq:boundary-decomposition} vanish.  Both terms on the right must
+then vanish: $W$ takes values in the zero set of $Z_{H,r}$, and the integral of
+$\piH(W)$ equals one.  The following criterion exploits this.
+
+\begin{prop}[One-sided zero set]\label{prop:one-sided-zeros}
+Let $H$ be a graph with $\Delta(H)\ge2$ that satisfies the degree-moment
+inequality, and let $r\in(0,1)$.  Suppose that the zero set of $Z_{H,r}$,
+with the point $r$ removed, is contained either in $[0,r)$ or in $(r,1]$.  Then
+$W\equiv r$ is the unique minimizer of~\eqref{eq:graphon-variational-problem}
+at $p=p_H(r)$.
+\end{prop}
+
+\begin{proof}
+Let $W$ be a minimizer at $p=p_H(r)$ other than $W\equiv r$.  By the
+discussion above, $Z_{H,r}(W)=0$ almost everywhere and
+$\int\piH(W)=1=\piH(r)$.  Suppose that the zeros of $Z_{H,r}$ other than $r$
+lie in $(r,1]$.  Then $W\ge r$ almost everywhere, and since $\piH$ is strictly
+increasing, $\piH(W)\ge\piH(r)$ with strict inequality where $W\ne r$.  The
+equality $\int\piH(W)=\piH(r)$ forces $W=r$ almost everywhere, a
+contradiction.  The other case is identical.
+\end{proof}
+
+The zero set of $Z_{H,r}$ always contains $r$.  The next lemma shows that, when
+the degrees of $H$ vary by at most a factor of two, it contains at most one
+other point, so that Proposition~\ref{prop:one-sided-zeros} applies.
+
+\begin{lemma}[At most two zeros]\label{lem:at-most-two-zeros}
+Let $H$ be a graph with $2\le\delta(H)\le\Delta(H)\le2\delta(H)$, let
+$r\in(0,1)$, and let $\kappa>0$.  If the function
+$Z(u):=J_r(u)-\frac\kappa2\DHr(u)$ is nonnegative on $[0,1]$, then it has at
+most two zeros in $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:DH-pi-identity}, $Z(u)=J_r(u)-\nu\bigl(\piH(u)-1\bigr)+\kappa(u-r)$
+with $\nu:=\kappa/\piH'(r)>0$.  Hence
+\[
+  Z''(u)=\frac1{u(1-u)}-\nu\,\piH''(u)\qquad(0<u<1),
+\]
+and $Z''(u)=0$ if and only if $\Psi(u)=1/\nu$, where
+$\Psi(u):=u(1-u)\piH''(u)$.  We first show that $\Psi$ is strictly increasing
+and then strictly decreasing on $(0,1)$.  Write
+$\piH(u)=\sum_{k=\delta}^{\Delta}a_ku^k$ with $\delta:=\delta(H)$,
+$\Delta:=\Delta(H)$, $a_k\ge0$, and $a_\delta,a_\Delta>0$.  Then
+$\Psi(u)=(1-u)P(u)$ with $P(u)=\sum_{j=\delta-1}^{\Delta-1}c_ju^j$ and
+$c_j:=(j+1)ja_{j+1}\ge0$.  For $0<u<1$, consider the probability weights
+$\pi_j(u):=c_ju^j/P(u)$ on $\{\delta-1,\dots,\Delta-1\}$, and let
+$\bar\jmath(u)$ and $\sigma^2(u)$ be their mean and variance.  Put
+$x:=u/(1-u)$.  Logarithmic differentiation gives
+\[
+  \frac{u\Psi'(u)}{\Psi(u)}=\bar\jmath(u)-x=:f(x),
+  \qquad
+  f'(x)=\frac{\sigma^2(u)}{x(1+x)}-1,
+\]
+where we used $\frac{\dd}{\dd\log u}\bar\jmath=\sigma^2$ and
+$\frac{\dd\log u}{\dd x}=\frac1{x(1+x)}$.  If $x<\delta-1$, then
+$f(x)>0$, and if $x>\Delta-1$, then $f(x)<0$.  If
+$\delta-1\le x\le\Delta-1$, then
+\[
+  \sigma^2(u)\le\frac{(\Delta-\delta)^2}4\le\frac{\delta^2}4<\delta(\delta-1)
+  \le x(1+x),
+\]
+by the elementary bound on the variance of a distribution supported on an
+interval of length $\Delta-\delta$, the hypothesis $\Delta\le2\delta$, and
+$\delta\ge2$.  Hence $f$ is strictly decreasing on $[\delta-1,\Delta-1]$ and
+has exactly one zero on $(0,\infty)$, which proves the unimodality of $\Psi$.
+A horizontal line meets the graph of a strictly unimodal function at most
+twice, so $Z''$ has at most two zeros in $(0,1)$.
+
+Next, $Z'(u)=\lo(u)-\lo(r)-\nu\piH'(u)+\kappa$ tends to $-\infty$ as
+$u\downarrow0$ and to $+\infty$ as $u\uparrow1$.  If $Z(0)=0$, then $Z$ would be
+negative just to the right of $0$; similarly $Z(1)=0$ is impossible.  So all
+zeros of $Z$ lie in $(0,1)$, and each of them is a local minimum, hence a zero
+of $Z'$.  Suppose that $Z$ has three zeros $u_1<u_2<u_3$.  The function $Z$ is
+real-analytic on $(0,1)$ and not identically zero, so it is positive somewhere
+in $(u_1,u_2)$ and in $(u_2,u_3)$, and it attains an interior maximum in each
+interval.  Thus $Z'$ has at least five distinct zeros, and by Rolle's theorem
+$Z''$ has at least four, a contradiction.
+\end{proof}
+
+\begin{theorem}[Uniqueness on the boundary]\label{thm:degree-moment-uniqueness}
+Let $H$ be a graph that satisfies the degree-moment inequality and
+\begin{equation}\label{eq:degree-condition}
+  2\le\delta(H)\le\Delta(H)\le2\delta(H).
+\end{equation}
+For every $r\in(0,1)$, the constant graphon $W\equiv r$ is the unique minimizer
+of~\eqref{eq:graphon-variational-problem} at $p=p_H(r)$.  Consequently, if
+$p_j\uparrow p_H(r)$ and $W_j\in\W_H(p_j,r)$, then $W_j\to r$ in cut distance.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:at-most-two-zeros} applied with $\kappa=\kstar(r)$, the zero
+set of $Z_{H,r}$ consists of $r$ and at most one other point, so it is
+one-sided in the sense of Proposition~\ref{prop:one-sided-zeros}.  That
+proposition gives uniqueness, and
+Corollary~\ref{cor:uniqueness-implies-equality} gives the convergence.
+\end{proof}
+
+\subsection{Regular graphs and the Lubetzky--Zhao boundary}
+\label{sec:regular-graphs}
+
+\begin{prop}[Regular graphs]\label{prop:regular-degree-moment}
+Every $d$-regular graph $H$ with $d\ge2$ satisfies the degree-moment
+inequality and~\eqref{eq:degree-condition}.  Consequently, for every
+$r\in(0,1)$,
+\begin{equation}\label{eq:regular-boundary}
+  \kH(r)=\kstar(r)=\inf_{u\in[0,1]\setminus\{r\}}\frac{dr^{d-1}J_r(u)}{C_d(u,r)},
+\end{equation}
+and $W\equiv r$ is the unique minimizer at $p=p_H(r)$.
+\end{prop}
+
+\begin{proof}
+The generalized H\"older inequality~\eqref{eq:finner-regular-bound} gives
+$t(H,U)\le M_d(U)^{N/2}$, so $t(H,U)=1$ implies $M_d(U)\ge1$, which
+is~\eqref{eq:degree-moment}.  Condition~\eqref{eq:degree-condition} holds
+because $\delta(H)=\Delta(H)=d\ge2$.  For a $d$-regular graph,
+$\DHr(u)=\frac2dr^{1-d}C_d(u,r)$, which gives the formula
+in~\eqref{eq:regular-boundary}.  The remaining assertions are
+Theorems~\ref{thm:degree-moment-equality}
+and~\ref{thm:degree-moment-uniqueness}.
+\end{proof}
+
+We now check that~\eqref{eq:regular-boundary} is the boundary determined by
+Lubetzky and Zhao.
+
+\begin{prop}[Agreement with the Lubetzky--Zhao criterion]\label{prop:lz-agreement}
+Let $H$ be $d$-regular with $d\ge2$, and let $0<p<r<1$.  The point
+$(r^d,J_p(r))$ lies on the convex minorant of $x\mapsto J_p(x^{1/d})$ on
+$[0,1]$ if and only if $\lo(r)-\lo(p)\le\kstar(r)$, that is, if and only if
+$p\ge p_H(r)$.
+\end{prop}
+
+\begin{proof}
+Put $\varphi(x):=J_p(x^{1/d})$.  Since $\varphi$ is differentiable at
+$r^d\in(0,1)$, the point $(r^d,\varphi(r^d))$ lies on the convex minorant of
+$\varphi$ if and only if the tangent line of $\varphi$ at $r^d$ lies below the
+graph of $\varphi$ on $[0,1]$.  As
+$\varphi'(r^d)=J_p'(r)/(dr^{d-1})=(\lo(r)-\lo(p))/(dr^{d-1})$, and since
+$J_p(u)-J_p(r)=J_r(u)+(\lo(r)-\lo(p))(u-r)$
+by~\eqref{eq:pointwise-change-of-reference}, this tangent condition reads
+\[
+  J_r(u)+\bigl(\lo(r)-\lo(p)\bigr)(u-r)
+  \ge\frac{\lo(r)-\lo(p)}{dr^{d-1}}\bigl(u^d-r^d\bigr)
+  \qquad(0\le u\le1),
+\]
+that is, $dr^{d-1}J_r(u)\ge(\lo(r)-\lo(p))\,C_d(u,r)$ for all $u$.  Since
+$C_d(u,r)>0$ for $u\ne r$, this holds if and only if
+$\lo(r)-\lo(p)\le\kstar(r)$, by~\eqref{eq:regular-boundary}.
+\end{proof}
+
+Thus Proposition~\ref{prop:regular-degree-moment} recovers the theorem of
+Lubetzky and Zhao~\cite{lubetzky2015large}, including the uniqueness of the
+constant minimizer on the boundary, and identifies their boundary with the
+local boundary.  For $d=2$, the minimization in~\eqref{eq:regular-boundary}
+can be carried out explicitly; the minimizer is $u=1-r$ by
+Lemma~\ref{lem:entropy-quadratic} below, and one recovers the formula
+$\lo(p_H(r))=\lo(r)/(1-2r)$ for $r\ne1/2$, with $\lo(p_H(1/2))=-2$.

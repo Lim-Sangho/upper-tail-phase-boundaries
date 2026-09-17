@@ -1,0 +1,442 @@
+\section{Proof of Proposition~\ref{prop:star-strict}}\label{app:stars}
+
+Throughout this appendix, $k\in\{3,4\}$, $r\in(0,1)$, and
+$\kappa_k:=\kappa^*_{K_{1,k}}(r)=2kr^{k-1}\lambda_{k,r}$.  We write
+$g(z):=z\log z+(1-z)\log(1-z)$, so that $g'=\lo$ and
+$J_r(z)=g(z)-g(r)-\lo(r)(z-r)$.
+
+\subsection{Reduction to one variable}\label{app:stars-reduction}
+
+By Lemma~\ref{lem:star-active}, it suffices to prove~\eqref{eq:star-strict}
+for graphons $W$ with $s:=e(W)<r$ and $t(K_{1,k},W)=r^k$.  Let
+$X:=d_W(Z_1)$ as in Lemma~\ref{lem:mutual-information-identity}.  Then
+$0\le X\le1$, $\EE X=s$, and $\EE X^k=r^k$; in particular $s\ge r^k$.  For
+$r^k\le s\le r$, define
+\[
+  \mathcal J_k(s):=\inf\bigl\{\EE J_r(Y):0\le Y\le1,\ \EE Y=s,\ \EE Y^k=r^k\bigr\},
+\]
+and, for $r^k\le s\le r$, let $\alpha=\alpha_k(s)\in[0,s]$ be the unique
+nonnegative solution of
+\begin{equation}\label{eq:alpha-definition}
+  \alpha+\alpha^2=\frac{s-r^3}{1-s}\quad(k=3),
+  \qquad
+  \alpha+\alpha^2+\alpha^3=\frac{s-r^4}{1-s}\quad(k=4).
+\end{equation}
+The right-hand sides lie between $0$ and $s+s^2$, respectively $s+s^2+s^3$,
+because $s^k\le r^k\le s$; hence indeed $0\le\alpha\le s$.
+
+\begin{lemma}[Variance under a moment constraint]\label{lem:star-variance}
+If $0\le Y\le1$, $\EE Y=s$, and $\EE Y^k=r^k$, then
+$\Var(Y)\ge(s-\alpha_k(s))(1-s)$.
+\end{lemma}
+
+\begin{proof}
+For $k=3$, take expectations in $(Y-\alpha)^2(1-Y)\ge0$; for $k=4$, take
+expectations in $(Y-\alpha)^2(1-Y)(Y+2\alpha+1)\ge0$.  In both cases,
+expanding and using~\eqref{eq:alpha-definition} to eliminate $\EE Y^k$ gives
+$\EE Y^2\ge s(1+\alpha)-\alpha$, which is the claim.
+\end{proof}
+
+By Lemmas~\ref{lem:mutual-information-identity},
+\ref{lem:mutual-information-variance}, and~\ref{lem:star-variance},
+\begin{equation}\label{eq:star-reduction}
+  I_r(W)-\kappa_k(r-s)\ge S_k(s)+\mathcal V_k(s),
+\end{equation}
+where
+\[
+  S_k(s):=2\mathcal J_k(s)-J_r(s)-\kappa_k(r-s),
+  \qquad
+  \mathcal V_3(s):=\frac{(s-\alpha_3(s))^2(1-s)}{2s},
+  \qquad
+  \mathcal V_4(s):=\frac{8(s-\alpha_4(s))^2(1-s)}{9s}.
+\]
+(For $k=3$ the weaker constant $1/2$ in place of $8/9$ suffices.)  Put
+$F_k:=S_k+\mathcal V_k$.  We will show that $F_k(r)=F_k'(r)=0$ and that $F_k''>0$ on
+$(r^k,r)$.  Then $F_k(s)>0$ for $r^k\le s<r$, and~\eqref{eq:star-reduction}
+proves~\eqref{eq:star-strict}.  At $s=r$, \eqref{eq:alpha-definition} gives
+$\alpha_k(r)=r$, so $\mathcal V_k(r)=\mathcal V_k'(r)=0$.  It remains to show
+$S_k(r)=S_k'(r)=0$, to compute $S_k''$, and to bound $\mathcal V_k''$ from below.
+
+\subsection{Minimal relative entropy under two moment constraints}
+
+We use the following consequence of Lemma~\ref{lem:star-polynomial-bound}.  If
+$0<a<b<1$ satisfy $a^{k-1}(1-a)=b^{k-1}(1-b)$, then $b=q_{k,a}$, and
+Lemma~\ref{lem:star-polynomial-bound} with reference density $a$ gives
+\begin{equation}\label{eq:star-support-polynomial}
+  g(x)\ge H_{a,b}(x):=g(a)+\lo(a)(x-a)+\Lambda_{a,b}\,C_k(x,a),
+  \qquad
+  \Lambda_{a,b}:=\frac{\log(b/a)}{b^{k-1}-a^{k-1}},
+\end{equation}
+for $x\in[0,1]$, with equality exactly at $x\in\{a,b\}$.  The polynomial
+$H_{a,b}$ has the form $\mathsf A+\mathsf Bx+\Lambda_{a,b}x^k$, so
+$\EE H_{a,b}(Y)=\mathsf A+\mathsf B\,\EE Y+\Lambda_{a,b}\EE Y^k$ depends only on
+the first and $k$th moments.  Consequently, for every $Y$ with $\EE Y=s$ and
+$\EE Y^k=r^k$ and $a\le r\le b$,
+\begin{equation}\label{eq:star-envelope-bound}
+  \EE g(Y)\ge\mathsf A+\mathsf Bs+\Lambda_{a,b}r^k,
+\end{equation}
+with equality exactly for the law on $\{a,b\}$ with $k$th moment $r^k$.  We call
+the mean of that law $s(a,b)$.  As $(a,b)$ runs over the pairs described below,
+$s(a,b)$ runs over $[r^k,r]$, and~\eqref{eq:star-envelope-bound} shows that
+$s\mapsto\min\EE g(Y)$ is the upper envelope of a family of affine functions,
+touching each of them at one point.  Hence it is convex, and its derivative at
+$s=s(a,b)$ is the coefficient $\mathsf B=\mathsf B(a,b)$.  Since
+$\EE J_r(Y)=\EE g(Y)-g(r)-\lo(r)(s-r)$, we obtain
+\begin{equation}\label{eq:J-envelope-derivative}
+  \mathcal J_k'(s)=\mathsf B(a,b)-\lo(r)
+  \qquad\text{at }s=s(a,b).
+\end{equation}
+At $s=r$ the minimizing law is the point mass at $r$, so $\mathcal J_k(r)=0$.
+The corresponding pair is $\{a,b\}=\{r,q_{k,r}\}$, and then
+$\mathsf B=\lo(r)-k r^{k-1}\lambda_{k,r}=\lo(r)-\kappa_k/2$.  Hence
+$S_k(r)=0$ and $S_k'(r)=2(\mathsf B-\lo(r))+\kappa_k=0$.
+
+\subsection{Three leaves}
+
+\emph{Parametrization.}  For $1\le t\le4/3$, put
+\[
+  \Delta_t:=\sqrt{t(4-3t)},
+  \qquad
+  a_t:=\frac{t-\Delta_t}2,
+  \qquad
+  b_t:=\frac{t+\Delta_t}2,
+\]
+so that $a_t+b_t=t$, $a_tb_t=t(t-1)$, and $a_t^2(1-a_t)=b_t^2(1-b_t)$.  The
+interval $[a_t,b_t]$ decreases from $[0,1]$ to $\{2/3\}$ as $t$ increases from
+$1$ to $4/3$.  Let $t_r:=r+q_{3,r}\le4/3$.  For $1\le t\le t_r$, the interval
+$[a_t,b_t]$ contains $r$, and the law on $\{a_t,b_t\}$ with third moment $r^3$
+has mean
+\[
+  s(t):=t(t-1)+\frac{r^3}t,
+  \qquad
+  \varkappa(t):=s'(t)=2t-1-\frac{r^3}{t^2}=3t-2-\frac{s(t)}t>0.
+\]
+Thus $s$ maps $[1,t_r]$ increasingly onto $[r^3,r]$.  The coefficient of $x$ in
+$H_{a_t,b_t}$ is
+\[
+  \mathsf B(t)=\frac12\log\frac t{t-1}
+  -\frac{3(2-t)}{2\Delta_t}\log\frac{t+\Delta_t}{t-\Delta_t},
+\]
+with endpoint values understood by continuity.  By
+\eqref{eq:J-envelope-derivative},
+\begin{equation}\label{eq:K13-S-second}
+  S_3''(s)=\frac{2\mathsf B'(t)}{\varkappa(t)}-\frac1{s(1-s)},
+  \qquad s=s(t).
+\end{equation}
+
+\begin{lemma}\label{lem:K13-B-bound}
+For $1<t<4/3$, we have $2\mathsf B'(t)\ge L_3(t):=\frac2{t-1}+\frac1t$.
+\end{lemma}
+
+\begin{proof}
+Substitute $t=4/(3+z^2)$ with $0<z<1$.  Then
+$\mathsf B=\log\frac2{\sqrt{1-z^2}}-\frac{3(1+z^2)}{2z}\arctanh z$, and a direct
+differentiation gives
+\[
+  2\mathsf B'(t)-L_3(t)
+  =\frac{3(z^2+3)}{8z^3}\Bigl(z(3-z^2)-(1-z^2)(z^2+3)\arctanh z\Bigr).
+\]
+The function $R(z):=\frac{z(3-z^2)}{(1-z^2)(z^2+3)}-\arctanh z$ satisfies
+$R(0)=0$ and $R'(z)=\frac{16z^4}{(1-z^2)^2(z^2+3)^2}\ge0$, so the bracket is
+nonnegative.
+\end{proof}
+
+\begin{lemma}\label{lem:K13-C-curvature}
+For $r^3<s<r$, we have $\mathcal V_3''(s)\ge\dfrac{9s^3}{(1-s)(1+2s)^2}$.
+\end{lemma}
+
+\begin{proof}
+Regard $\mathcal C(s,\alpha):=(s-\alpha)^2(1-s)/(2s)$ as a function of two
+variables.  Differentiating~\eqref{eq:alpha-definition} gives
+\[
+  \alpha'=\frac{1+\alpha+\alpha^2}{(1-s)(1+2\alpha)},
+  \qquad
+  \alpha''=\frac{6\alpha(1+\alpha)(1+\alpha+\alpha^2)}{(1-s)^2(1+2\alpha)^3}.
+\]
+Replacing $\alpha'$ and $\alpha''$ by these expressions in
+$\mathcal C_{ss}+2\alpha'\mathcal C_{s\alpha}+\alpha'^2\mathcal C_{\alpha\alpha}
++\alpha''\mathcal C_\alpha$ defines a function $\mathfrak C(s,\alpha)$ with
+$\mathcal V_3''(s)=\mathfrak C(s,\alpha_3(s))$.  With $u:=(s-\alpha)/(1-\alpha)\in[0,1]$,
+a direct computation gives
+\[
+  \partial_\alpha\mathfrak C(s,\alpha)
+  =-\frac{2(1-\alpha)}{s^3(1-s)(1+2\alpha)^4}
+  \Bigl(A_0(1-u)^3+A_1u(1-u)^2+A_2u^2(1-u)+A_3u^3\Bigr),
+\]
+where
+\begin{align*}
+  A_0&=9\alpha^4(1+\alpha)(1+2\alpha),\qquad
+  A_1=16\alpha^6+27\alpha^5+27\alpha^4+28\alpha^3+27\alpha^2+9\alpha+1,\\
+  A_2&=3(\alpha^2+\alpha+1)(4\alpha^2+7\alpha+1),\qquad
+  A_3=3(\alpha+2)(\alpha^2+\alpha+1).
+\end{align*}
+All $A_i$ are nonnegative, so $\mathfrak C(s,\cdot)$ is nonincreasing, and
+since $\alpha\le s$,
+$\mathcal V_3''(s)\ge\mathfrak C(s,s)=\dfrac{9s^3}{(1-s)(1+2s)^2}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:star-strict} for $k=3$]
+By~\eqref{eq:K13-S-second} and
+Lemmas~\ref{lem:K13-B-bound} and~\ref{lem:K13-C-curvature}, for $s=s(t)$,
+\[
+  F_3''(s)\ge\frac{L_3(t)}{3t-2-s/t}-R_3(s),
+  \qquad
+  R_3(s):=\frac1{s(1-s)}-\frac{9s^3}{(1-s)(1+2s)^2}
+  =\frac{(1+3s)(1+2s+3s^2)}{s(1+2s)^2}.
+\]
+For fixed $t$, the right-hand side $G_t(s)$ is increasing in $s$, since
+$R_3'(s)=-(11s^2+6s+1)/(s^2(1+2s)^3)<0$.  The mean $s=s(t)$ lies in
+$[a_t,b_t]$, so $F_3''(s)\ge G_t(a_t)$.  With $t=4/(3+z^2)$, $0<z<1$, we have
+$a_t=2(1-z)/(3+z^2)$, and a direct computation gives
+\[
+  G_t(a_t)=\frac{N_3(z)}{(3-z)(1-z)(1+z)^2(z^2-4z+7)^2},
+\]
+\[
+  N_3(z)=256z+128z(1-z)^2+192(1-z)^4+24(1-z)^5+8z(1-z)^6+z(1-z)^8>0.
+\]
+Hence $F_3''>0$ on $(r^3,r)$, which completes the proof, as explained in
+Appendix~\ref{app:stars-reduction}.
+\end{proof}
+
+\subsection{Four leaves}
+
+\emph{Parametrization.}  For $t\ge1$, put
+\[
+  a_t:=\frac{t^2+t+1}{(t+1)(t^2+1)},
+  \qquad
+  b_t:=ta_t,
+\]
+so that $a_t^3(1-a_t)=b_t^3(1-b_t)$; $a_t$ decreases and $b_t$ increases in
+$t$.  Let $t_r:=\max(r,q_{4,r})/\min(r,q_{4,r})$.  For $t\ge t_r$, the interval
+$[a_t,b_t]$ contains $r$, and the law on $\{a_t,b_t\}$ with fourth moment $r^4$
+has mean
+\[
+  s(t):=a_tb_t+\frac{r^4}{a_t^2+a_tb_t+b_t^2}
+  =\frac{t(t^2+t+1)^2}{(t+1)^2(t^2+1)^2}
+  +r^4\frac{(t+1)^2(t^2+1)^2}{(t^2+t+1)^3}.
+\]
+One has $s(t_r)=r$ and $s(t)\downarrow r^4$ as $t\to\infty$; indeed, writing
+$\bar s(a,b)$ for the mean of the law on $\{a,b\}$ with fourth moment $r^4$,
+\[
+  \partial_a\bar s=\frac{(b-r)(b+r)(b^2+r^2)(3a^2+2ab+b^2)}{(a+b)^2(a^2+b^2)^2}>0,
+  \qquad
+  \partial_b\bar s=\frac{(a-r)(a+r)(a^2+r^2)(a^2+2ab+3b^2)}{(a+b)^2(a^2+b^2)^2}<0,
+\]
+while $a_t'<0<b_t'$.  The coefficient of $x$ in $H_{a_t,b_t}$ is
+\[
+  \mathsf B(t)=\log\frac{t^2+t+1}{t^3}-\frac{4\log t}{t^3-1}.
+\]
+Put $\varkappa(t):=-s'(t)>0$ and $\beta(t):=-\mathsf B'(t)$.  By
+\eqref{eq:J-envelope-derivative},
+\begin{equation}\label{eq:K14-S-second}
+  S_4''(s)=\frac{2\beta(t)}{\varkappa(t)}-\frac1{s(1-s)},
+  \qquad s=s(t).
+\end{equation}
+
+\begin{lemma}\label{lem:K14-B-bound}
+For $t>1$, we have $\beta(t)\ge L_4(t):=\dfrac{(t-1)(t+3)}{t(t^2+t+1)}$.
+\end{lemma}
+
+\begin{proof}
+Direct differentiation gives
+$\beta(t)-L_4(t)=2\phi_4(t)/\bigl(t(t-1)^2(t^2+t+1)^2\bigr)$ with
+$\phi_4(t):=3t^4-t^3-3t+1-6t^3\log t$.  Since $\phi_4(1)=\phi_4'(1)=0$ and
+$\phi_4''(t)=36t(t-1-\log t)\ge0$, we have $\phi_4\ge0$.
+\end{proof}
+
+\emph{Curvature of $\mathcal V_4$.}  Write $\mathsf M(\alpha):=1+2\alpha+3\alpha^2$.
+Differentiating~\eqref{eq:alpha-definition} gives
+\[
+  \alpha'=\frac{(1+\alpha)(1+\alpha^2)}{(1-s)\mathsf M(\alpha)},
+  \qquad
+  \alpha''=\frac{4\alpha^2(1+\alpha)(1+\alpha^2)(3\alpha^2+4\alpha+3)}
+  {(1-s)^2\mathsf M(\alpha)^3}.
+\]
+Put $a_1:=\alpha'-1=\frac{(s-\alpha)\mathsf M(\alpha)+4\alpha^3}{(1-s)\mathsf M(\alpha)}\ge0$
+and $a_2:=\alpha''\ge0$.
+
+\begin{lemma}\label{lem:K14-ratio}
+For $0\le\alpha\le s<1$,
+\[
+  \frac{a_2}{a_1}\le\frac{(1+s)(1+s^2)(3s^2+4s+3)}{s(1-s)(1+2s+3s^2)^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+A direct computation gives
+\[
+  \partial_\alpha\frac{a_2}{a_1}
+  =\frac{4\alpha\bigl(P_0(\alpha)+(s-\alpha)P_1(\alpha)\bigr)}
+  {(1-s)\mathsf M(\alpha)^3\bigl((s-\alpha)\mathsf M(\alpha)+4\alpha^3\bigr)^2},
+\]
+where
+\begin{align*}
+  P_0(\alpha)&=27\alpha^{10}+63\alpha^9+68\alpha^8+16\alpha^7+6\alpha^5+84\alpha^4
+  +56\alpha^3+\alpha(1-\alpha)(22\alpha^4+22\alpha^3+22\alpha^2+22\alpha+3),\\
+  P_1(\alpha)&=\mathsf M(\alpha)\bigl(9\alpha^7+24\alpha^6+33\alpha^5+22\alpha^4
+  +7\alpha^3+4\alpha^2+15\alpha+6\bigr).
+\end{align*}
+Both are nonnegative for $0\le\alpha\le1$, so $a_2/a_1$ is nondecreasing in
+$\alpha$, and its value at $\alpha=s$ is the right-hand side.
+\end{proof}
+
+\begin{lemma}\label{lem:K14-C-curvature}
+Let $r^4<s<r$.  If $s\le1/2$, then $\mathcal V_4''(s)\ge0$.  If $s\ge1/2$, then
+$\mathcal V_4''(s)\ge\dfrac{64s^3}{81(1-s)}$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal A(s):=8(1-s)/(9s)$ and $\delta:=s-\alpha$, so that
+$\mathcal V_4=\mathcal A\delta^2$ and
+\begin{equation}\label{eq:K14-C-second-raw}
+  \mathcal V_4''=\mathcal A''\delta^2-4\mathcal A'\delta a_1+2\mathcal Aa_1^2
+  -2\mathcal A\delta a_2.
+\end{equation}
+\emph{The case $s\le1/2$.}  By the arithmetic--geometric mean inequality
+applied to $\mathcal A''\delta^2+2\mathcal Aa_1^2$,
+the right-hand side of~\eqref{eq:K14-C-second-raw} is nonnegative whenever
+$a_2/a_1\le2(-\mathcal A'/\mathcal A)+\sqrt{2\mathcal A''/\mathcal A}
+=\frac2{s(1-s)}+\frac2{s\sqrt{1-s}}$.  For $s\le1/2$, this bound is at least
+$3/(s(1-s))$, and
+\[
+  \frac3{s(1-s)}-\frac{(1+s)(1+s^2)(3s^2+4s+3)}{s(1-s)(1+2s+3s^2)^2}
+  =\frac{5+20s+26s^2+20s^3-3s^4}{(1-s)(1+2s+3s^2)^2}>0.
+\]
+Lemma~\ref{lem:K14-ratio} therefore gives $\mathcal V_4''(s)\ge0$.
+
+\emph{The case $s\ge1/2$.}  Let $\mathfrak C(s,\alpha)$ denote the right-hand
+side of~\eqref{eq:K14-C-second-raw}.  A direct computation gives
+\[
+  \mathfrak C(s,\alpha)-\mathfrak C(s,s)
+  =\frac{16(s-\alpha)\,\mathcal P(s,\alpha)}{9s^3(s-1)\mathsf M(\alpha)^3\mathsf M(s)^2},
+  \qquad
+  \mathfrak C(s,s)=\frac{256s^5}{9(1-s)(1+2s+3s^2)^2},
+\]
+for an explicit polynomial $\mathcal P$.  With $x:=2s-1\in[0,1]$ and
+$v:=\alpha/s\in[0,1]$, it has the Bernstein expansion
+\[
+  -\mathcal P\Bigl(\frac{1+x}2,\frac{(1+x)v}2\Bigr)
+  =\sum_{j=0}^7\Gamma_j(x)\binom7jv^j(1-v)^{7-j},
+\]
+where
+{\footnotesize
+\begin{align*}
+\Gamma_0(x)&=\tfrac{1+x}{128}(831+1928x+1923x^2+984x^3+229x^4-7x^6),\\
+\Gamma_1(x)&=\tfrac{1+x}{896}(7447+19653x+22611x^2+13985x^3+4533x^4+495x^5-95x^6-21x^7),\\
+\Gamma_2(x)&=\tfrac{1+x}{10752}(113051+334938x+436170x^2+313162x^3+125352x^4
+ +22014x^5-1786x^6-1314x^7-147x^8),\\
+\Gamma_3(x)&=\tfrac{1+x}{8960}(117097+387723x+569388x^2+470940x^3+227254x^4
+ +55386x^5-148x^6-3892x^7-951x^8-77x^9),\\
+\Gamma_4(x)&=\tfrac{1+x}{71680}(1130337+4194628x+6984003x^2+6687136x^3+3882090x^4
+ +1256136x^5+100262x^6\\
+ &\qquad-88576x^7-38139x^8-6572x^9-441x^{10}),\\
+\Gamma_5(x)&=\tfrac{1+x}{43008}(772823+3254497x+6232313x^2+6994895x^3+4905894x^4
+ +2052234x^5+344786x^6\\
+ &\qquad-122050x^7-92333x^8-25531x^9-3483x^{10}-189x^{11}),\\
+\Gamma_6(x)&=\tfrac{(1+x)(3x^2+10x+11)}{57344}(93727+379876x+689637x^2+702496x^3
+ +404502x^4+99336x^5\\
+ &\qquad-24086x^6-25984x^7-8133x^8-1164x^9-63x^{10}),\\
+\Gamma_7(x)&=\tfrac{(1+x)^4(3x^2+10x+11)^2}{2048}(197+435x+210x^2-26x^3-39x^4-9x^5).
+\end{align*}
+}
+Each $\Gamma_j$ is positive on $[0,1]$: in each bracket, the sum of the
+absolute values of the negative coefficients is smaller than one positive
+coefficient of lower degree (for instance $7<229$ in $\Gamma_0$ and
+$95+21<495$ in $\Gamma_1$), and $x^i\le x^j$ for $i\ge j$.  Hence
+$\mathcal P\le0$ and $\mathcal V_4''(s)=\mathfrak C(s,\alpha_4(s))\ge\mathfrak C(s,s)$.
+Finally, $1+2s+3s^2\le6s$ for $s\ge1/2$ gives
+$\mathfrak C(s,s)\ge64s^3/(81(1-s))$.
+\end{proof}
+
+\emph{The curvature of $S_4$.}  Put
+\begin{align*}
+  P_8(t)&:=t^8+6t^7+12t^6+18t^5+22t^4+18t^3+12t^2+6t+1,\\
+  Q_8(t)&:=t^8+6t^7+21t^6+38t^5+48t^4+38t^3+21t^2+6t+1.
+\end{align*}
+Eliminating $r^4$ between $s(t)$ and $s'(t)$ gives, on the envelope,
+\[
+  \varkappa(t)=\hat\varkappa(t,s):=\frac{(t-1)\bigl(Q_8(t)-sP_8(t)\bigr)}
+  {(t+1)^3(t^2+1)^3(t^2+t+1)},
+\]
+and we put $E_t(s):=2L_4(t)/\hat\varkappa(t,s)$.  By
+\eqref{eq:K14-S-second} and Lemma~\ref{lem:K14-B-bound},
+$S_4''(s)\ge E_t(s)-1/(s(1-s))$ at $s=s(t)$.
+
+\begin{lemma}\label{lem:K14-low}
+If $r^4<s<r$, $s=s(t)$, and $s\le1/2$, then $E_t(s)>1/(s(1-s))$.
+\end{lemma}
+
+\begin{proof}
+For fixed $t$, the function
+$\mathcal H_t(\sigma):=2L_4(t)\sigma(1-\sigma)-\hat\varkappa(t,\sigma)$ is a concave
+quadratic in $\sigma$, and the claim is $\mathcal H_t(s)>0$.  Since $s$ lies in
+$[a_t,b_t]$ and $s\le1/2$, we have $a_t\le1/2$, which is equivalent to
+$R_0(t):=t^3-t^2-t-1\ge0$.  By concavity, it suffices to check
+$\mathcal H_t(a_t)>0$ and $\mathcal H_t(1/2)>0$.  Direct computations give
+\[
+  \mathcal H_t(a_t)=\frac{t^2(t-1)\bigl(R_0(t)(t+5)+4t^2+2t+2\bigr)}
+  {(t+1)^3(t^2+1)^3},
+  \qquad
+  \mathcal H_t\bigl(\tfrac12\bigr)=\frac{(t-1)\bigl(R_0(t)Q_7(t)+272t^2+228t+148\bigr)}
+  {2t(t+1)^3(t^2+1)^3(t^2+t+1)},
+\]
+with $Q_7(t):=t^7+6t^6+16t^5+21t^4+27t^3+38t^2+74t+145$.  Both are positive for
+$t>1$ with $R_0(t)\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:K14-high}
+If $r^4<s<r$, $s=s(t)$, and $s\ge1/2$, then
+$E_t(s)>R_1(s):=\dfrac{81-64s^4}{81s(1-s)}$.
+\end{lemma}
+
+\begin{proof}
+The function $\mathcal L_t:=1/E_t$ is affine in $s$, and we compare it with
+$\mathcal K(s):=1/R_1(s)=81s(1-s)/(81-64s^4)$.  One computes
+$\mathcal K''(s)=486\,\Pi(s)/\bigl((8s^2-9)^3(8s^2+9)^3\bigr)$ with
+$\Pi(s):=4096s^8-8192s^7+20736s^4-17280s^3+2187$.  Writing $s=3/4\pm y$ with
+$0\le y\le1/4$,
+\begin{align*}
+  16\Pi&=12393+171072y^2\pm138240y^3-152064y^4+344064y^6\pm262144y^7+65536y^8\\
+  &>12393-(2160+594+16)>0,
+\end{align*}
+so, since $(8s^2-9)^3<0$ on $[1/2,1]$, the function $\mathcal K$ is strictly
+concave there.  It therefore suffices to check $E_t>R_1$ at the endpoints of
+the interval $[\max(a_t,1/2),b_t]$, which contains $s$.  Direct computations
+give
+\begin{align*}
+  E_t(a_t)-R_1(a_t)&=\frac{N_a(t)}{81t^3(t+1)^2(t^2+1)^2(t^2+t+1)(t^2+2t+3)^2},\\
+  E_t(b_t)-R_1(b_t)&=\frac{N_b(t)}{81t(t+1)^2(t^2+1)^2(t^2+t+1)(3t^2+2t+1)^2},
+\end{align*}
+where
+\begin{align*}
+N_a(t)={}&81t^{16}+648t^{15}+1944t^{14}+3888t^{13}+5896t^{12}+6344t^{11}
++4896t^{10}+3024t^9+3210t^8\\
+&+7320t^7+13560t^6+17424t^5+16464t^4+11288t^3+5584t^2+1776t+333,\\
+N_b(t)={}&9t^{16}+480t^{15}+2344t^{14}+4808t^{13}+6744t^{12}+5760t^{11}
++2544t^{10}+840t^9+3210t^8\\
+&+9504t^7+15912t^6+18008t^5+15616t^4+10368t^3+5184t^2+1944t+405,
+\end{align*}
+both positive.  If $a_t\le1/2$, equivalently $R_0(t)\ge0$, we also need
+\[
+  E_t\bigl(\tfrac12\bigr)-R_1\bigl(\tfrac12\bigr)=\frac{4N_{1/2}(t)}{81tR_8(t)}>0,
+\]
+where $R_8(t):=t^8+6t^7+30t^6+58t^5+74t^4+58t^3+30t^2+6t+1$ and
+\[
+  N_{1/2}(t)=R_0(t)\bigl(81t^7+490t^6+1324t^5+1853t^4+2603t^3+3970t^2+7686t+14865\bigr)
+  +27760t^2+23284t+15108.
+\]
+Since $\mathcal L_t$ is affine and lies strictly below the strictly concave function
+$\mathcal K$ at both endpoints, it lies strictly below $\mathcal K$ on the whole
+interval, which is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:star-strict} for $k=4$]
+If $s\le1/2$, then Lemmas~\ref{lem:K14-C-curvature} and~\ref{lem:K14-low} give
+$F_4''(s)\ge E_t(s)-1/(s(1-s))>0$.  If $s\ge1/2$, then
+Lemmas~\ref{lem:K14-C-curvature} and~\ref{lem:K14-high} give
+\[
+  F_4''(s)\ge E_t(s)-\frac1{s(1-s)}+\frac{64s^3}{81(1-s)}=E_t(s)-R_1(s)>0.
+\]
+Hence $F_4''>0$ on $(r^4,r)$, which completes the proof, as explained in
+Appendix~\ref{app:stars-reduction}.
+\end{proof}

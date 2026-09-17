@@ -1,0 +1,476 @@
+\section{Further families of graphs}\label{sec:families}
+
+In this section we verify the degree-moment inequality for several families
+of nonregular graphs whose degrees vary by at most a factor of two.  By
+Theorems~\ref{thm:degree-moment-equality}
+and~\ref{thm:degree-moment-uniqueness}, each of them has
+$\kH(r)=\kstar(r)$ for every $r\in(0,1)$, and the constant graphon is the
+unique minimizer on its phase boundary.
+
+\begin{theorem}[Families satisfying the degree-moment inequality]
+\label{thm:families}
+Each of the following graphs satisfies the degree-moment inequality
+and~\eqref{eq:degree-condition}.
+\begin{enumerate}[label=(\alph*)]
+  \item The Cartesian product $P_n\square F$, where $n\ge2$ and $F$ is an
+  $(a-1)$-regular graph with $a\ge2$ (Theorem~\ref{thm:ladders}).
+  \item The grid graph $P_n\square P_k$, where $n,k\ge3$
+  (Theorem~\ref{thm:grids}).
+  \item A graph obtained by identifying vertices of $d$-regular graphs along a
+  connected multigraph with $b$ edges, provided that at least $(1+\sqrt5)b$
+  vertices are not identified (Theorem~\ref{thm:identification}).
+  \item A graph obtained by joining $d$-regular graphs by $b$ edges along a
+  connected multigraph, provided that at least $3b$ vertices are not incident
+  to the added edges (Theorem~\ref{thm:edge-joining}).
+  \item The join of a $\rho_1$-regular graph on $n_1$ vertices and a
+  $\rho_2$-regular graph on $n_2$ vertices, provided that $1\le n_2\le\rho_1$
+  and $\rho_1+n_2\le n_1+\rho_2\le2(\rho_1+n_2)$ (Theorem~\ref{thm:joins}).
+\end{enumerate}
+Consequently, for every such $H$ and every $r\in(0,1)$, the phase boundary
+coincides with the local boundary, and $W\equiv r$ is the unique minimizer
+of~\eqref{eq:graphon-variational-problem} at $p=p_H(r)$.
+\end{theorem}
+
+All proofs follow the same pattern.  We first bound $t(H,U)$ from above by an
+explicit function of a few moments of $U$, using the generalized H\"older
+inequality and the convexity inequality of Lemma~\ref{lem:marginal} below.  We
+then show that this function is at most one whenever the average in
+\eqref{eq:degree-moment} is at most one, and conclude with
+Lemma~\ref{lem:scaling}.  The second step is an inequality between real
+numbers; for the longer ones, we give the proofs in
+Appendix~\ref{app:families}.
+
+\subsection{Two lemmas}
+
+For a kernel $U$ and $j\ge1$, we write
+\[
+  d_{U,j}(x):=\int_0^1U(x,y)^j\dd y
+\]
+for the degree function of $U^j$.  The first lemma compares the moments of a
+degree function with the moments of the kernel.
+
+\begin{lemma}[A convexity inequality for degree functions]\label{lem:marginal}
+Let $U$ be a kernel and $1<q\le2$.  Then
+\[
+  \int_0^1d_{U,1}(x)^q\dd x\le\frac12\left(M_q(U)+M_1(U)^q\right).
+\]
+\end{lemma}
+
+\begin{proof}
+For nonnegative bounded functions $f$ on $[0,1]$, define
+$\mathcal E(f):=\int_0^1f^q-(\int_0^1f)^q$.  We claim that $\mathcal E$ is
+convex.  For $f$ bounded away from zero and bounded $h$, the second derivative
+of $t\mapsto\mathcal E(f+th)$ at $t=0$ is
+\[
+  q(q-1)\left(\int f^{q-2}h^2-\Bigl(\int f\Bigr)^{q-2}\Bigl(\int h\Bigr)^2\right),
+\]
+which is nonnegative: by the Cauchy--Schwarz inequality,
+$(\int h)^2\le\int f^{q-2}h^2\cdot\int f^{2-q}$, and by Jensen's inequality for
+the concave function $t\mapsto t^{2-q}$, $\int f^{2-q}\le(\int f)^{2-q}$.  The
+general case follows by approximation.  Now let $U_x:=U(x,\cdot)$.  Since $U$
+is symmetric, the average $\int_0^1U_x\dd x$ is the function $d_{U,1}$, and
+Jensen's inequality for the convex functional $\mathcal E$ gives
+$\int_0^1\mathcal E(U_x)\dd x\ge\mathcal E(d_{U,1})$, that is,
+\[
+  M_q(U)-\int_0^1d_{U,1}^q\ge\int_0^1d_{U,1}^q-M_1(U)^q.
+\]
+This is the claim.
+\end{proof}
+
+The second lemma bounds the homomorphism density of a regular graph when the
+variables of an independent set of vertices are fixed.
+
+\begin{lemma}[Rooted bound for regular graphs]\label{lem:rooted-regular}
+Let $B$ be a $d$-regular graph, let $S\subseteq V(B)$ be an independent set,
+and let $U$ be a kernel.  For $x_S=(x_s)_{s\in S}\in[0,1]^S$, define
+\[
+  \rho_{B,S}(x_S):=\int_{[0,1]^{V(B)\setminus S}}
+  \prod_{ab\in E(B)}U(z_a,z_b)\prod_{a\in V(B)\setminus S}\dd z_a,
+  \qquad z_s=x_s\ (s\in S).
+\]
+Then, for almost every $x_S$,
+\[
+  \rho_{B,S}(x_S)\le M_d(U)^{|V(B)|/2-|S|}\prod_{s\in S}d_{U,d}(x_s).
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:finner} to the variables indexed by $V(B)\setminus S$,
+assigning the exponent $d$ to every edge factor; every such variable lies in
+exactly $d$ edges.  Since $S$ is independent, every edge has at least one
+endpoint outside $S$.  An edge with both endpoints outside $S$ contributes
+$M_d(U)^{1/d}$, and an edge $sa$ with $s\in S$ contributes
+$d_{U,d}(x_s)^{1/d}$.  Each $s\in S$ lies in $d$ edges, and the number of edges
+with no endpoint in $S$ is $d|V(B)|/2-d|S|$.
+\end{proof}
+
+\subsection{Cartesian products with a path}
+
+Let $F$ be an $(a-1)$-regular graph on $n_F$ vertices, with $a\ge2$, and let
+$n\ge2$.  The graph $P_n\square F$ consists of $n$ copies of $F$, the
+\emph{columns}, with a perfect matching joining corresponding vertices of
+consecutive columns.  The vertices of the two end columns have degree $a$ and
+those of the $n-2$ interior columns have degree $a+1$.  Thus
+\eqref{eq:degree-condition} holds, and the degree-moment
+inequality for $P_n\square F$ reads
+\begin{equation}\label{eq:ladder-degree-moment}
+  t(P_n\square F,U)=1
+  \quad\Longrightarrow\quad
+  2M_a(U)+(n-2)M_{a+1}(U)\ge n.
+\end{equation}
+Examples include the products $P_n\square K_c$ with $c\ge2$, the products
+$P_n\square Q_c$ with a hypercube, and the products
+$P_n\square C_{m_1}\square\cdots\square C_{m_j}$ with cycles of lengths
+$m_i\ge3$.
+
+\begin{theorem}\label{thm:ladders}
+For every $n\ge2$ and every $(a-1)$-regular graph $F$ with $a\ge2$, the graph
+$P_n\square F$ satisfies~\eqref{eq:ladder-degree-moment}.
+\end{theorem}
+
+We first treat three columns.
+
+\begin{lemma}\label{lem:ladder-base}
+Every kernel $U$ with $t(P_3\square F,U)=1$ satisfies
+$2M_a(U)+M_{a+1}(U)\ge3$.
+\end{lemma}
+
+\begin{proof}
+Write $A:=M_a(U)$ and $B:=M_{a+1}(U)$.  For a column variable
+$y=(y_v)_{v\in V(F)}$, put $\tau(y):=\prod_{uv\in E(F)}U(y_u,y_v)$ and
+$K(y):=\int\tau(x)\prod_vU(x_v,y_v)\dd x$, so that
+$t(P_3\square F,U)=\int\tau(y)K(y)^2\dd y$.  For fixed $y$, every variable $x_v$
+lies in $a$ factors of $K(y)$, and Lemma~\ref{lem:finner} with all exponents
+equal to $a$ gives
+$K(y)\le A^{n_F(a-1)/(2a)}\prod_vd_{U,a}(y_v)^{1/a}$.  In the remaining
+integral $\int\tau(y)\prod_vd_{U,a}(y_v)^{2/a}\dd y$, we assign the exponent
+$a+1$ to the $a-1$ edge factors at each vertex and the exponent $(a+1)/2$ to
+the factor $d_{U,a}(y_v)^{2/a}$.  Lemma~\ref{lem:finner} gives
+\begin{equation}\label{eq:ladder-base-holder}
+  t(P_3\square F,U)\le
+  \left[A^{\frac{a-1}a}B^{\frac{a-1}{2(a+1)}}
+  \Bigl(\int_0^1d_{U,a}^{\frac{a+1}a}\Bigr)^{\frac2{a+1}}\right]^{n_F}
+  \le\left[A^{\frac{a-1}a}B^{\frac{a-1}{2(a+1)}}
+  \Bigl(\frac{B+A^{\frac{a+1}a}}2\Bigr)^{\frac2{a+1}}\right]^{n_F},
+\end{equation}
+where the second step is Lemma~\ref{lem:marginal} applied to $U^a$ with
+$q=(a+1)/a$.  By Lemma~\ref{lem:ladder-base-scalar} in
+Appendix~\ref{app:families}, the bracket is at most one whenever $2A+B\le3$
+and $B\ge A^{(a+1)/a}$; the last condition always holds by
+Lemma~\ref{lem:moment-log-convexity}.  Lemma~\ref{lem:scaling}, applied to
+$P_3\square F$, completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ladders}]
+For $n=2$, the graph $P_2\square F$ is $a$-regular, and the claim is
+Proposition~\ref{prop:regular-degree-moment}.  Let $n\ge3$ and let $U$ be a
+kernel with $t(P_n\square F,U)=1$.  With $\tau$ as above, put
+$\chi(x,y):=\prod_vU(x_v,y_v)$ and consider the self-adjoint operator
+\[
+  (\mathcal Tf)(x):=\sqrt{\tau(x)}\int\chi(x,y)\sqrt{\tau(y)}\,f(y)\dd y
+  \qquad\text{on }L^2\bigl([0,1]^{V(F)}\bigr).
+\]
+With $\phi:=\sqrt\tau$, we have $t(P_n\square F,U)=\langle\phi,\mathcal T^{n-1}\phi\rangle$
+and $t(P_3\square F,U)=\|\mathcal T\phi\|_2^2$, hence
+\begin{equation}\label{eq:ladder-transfer}
+  t(P_n\square F,U)\le\|\mathcal T\|_\opn^{n-3}\,t(P_3\square F,U).
+\end{equation}
+In the integral $\|\mathcal T\|_\HS^2=\int\tau(x)\tau(y)\chi(x,y)^2\dd x\dd y$, each
+variable lies in $a-1$ edge factors, to which we assign the exponent $a+1$,
+and in one factor $U^2$, to which we assign $(a+1)/2$.
+Lemma~\ref{lem:finner} gives $\|\mathcal T\|_\opn\le\|\mathcal T\|_\HS\le M_{a+1}(U)^{n_F/2}$.
+
+Write $X:=M_a(U)$, $Y:=M_{a+1}(U)$, and
+$s:=t(P_3\square F,U)^{2/(n_F(3a+1))}$; the exponent is chosen so that
+$t(P_3\square F,U)=s^{|E(P_3\square F)|}$.  By~\eqref{eq:ladder-transfer},
+$1\le Y^{n_F(n-3)/2}s^{n_F(3a+1)/2}$, so $s\ge Y^{-\alpha}$ with
+$\alpha:=(n-3)/(3a+1)$.  Lemma~\ref{lem:ladder-base} applied to $U/s$ gives
+$Y+2sX\ge3s^{a+1}$, that is, $2X\ge3s^a-Y/s$.  The right-hand side is
+increasing in $s$, so $2X\ge3Y^{-\alpha a}-Y^{1+\alpha}$, and hence
+\[
+  2X+(n-2)Y-n\ge G(Y):=3Y^{-\alpha a}-Y^{1+\alpha}+(n-2)Y-n.
+\]
+By~\eqref{eq:finner-regular-bound}, $Y\ge1$.  If $Y\ge n/(n-2)$, then
+\eqref{eq:ladder-degree-moment} is immediate, and for
+$1\le Y\le n/(n-2)$, Lemma~\ref{lem:ladder-transfer-scalar} in
+Appendix~\ref{app:families} shows $G(Y)\ge0$.
+\end{proof}
+
+\subsection{Grid graphs}
+
+Let $n,k\ge3$.  The grid graph $P_n\square P_k$ has four vertices of degree
+two, $2(n+k-4)$ vertices of degree three, and $(n-2)(k-2)$ vertices of
+degree four, so~\eqref{eq:degree-condition} holds, and its degree-moment
+inequality reads
+\begin{equation}\label{eq:grid-degree-moment}
+  t(P_n\square P_k,U)=1
+  \quad\Longrightarrow\quad
+  4M_2(U)+2(n+k-4)M_3(U)+(n-2)(k-2)M_4(U)\ge nk.
+\end{equation}
+
+\begin{theorem}\label{thm:grids}
+For all $n,k\ge3$, the grid graph $P_n\square P_k$ satisfies
+\eqref{eq:grid-degree-moment}.
+\end{theorem}
+
+Throughout this subsection we write
+$A:=M_2(U)$, $B:=M_3(U)$, $C:=M_4(U)$,
+\[
+  S:=\int_0^1d_{U,2}(x)^{3/2}\dd x,
+  \qquad
+  R:=\int_0^1d_{U,3}(x)^{4/3}\dd x.
+\]
+By Lemma~\ref{lem:marginal}, applied to $U^2$ with $q=3/2$ and to $U^3$ with
+$q=4/3$,
+\begin{equation}\label{eq:grid-marginals}
+  S\le\frac{B+A^{3/2}}2,
+  \qquad
+  R\le\frac{C+B^{4/3}}2.
+\end{equation}
+
+\begin{lemma}[The $3\times3$ grid]\label{lem:grid-corner}
+Every kernel $U$ satisfies $t(P_3\square P_3,U)\le S^{8/3}R$.
+\end{lemma}
+
+\begin{proof}
+Label the vertices of the $3\times3$ grid row by row as
+$a,b,c;\ d,e,f;\ g,h,i$.  Fix the variables of $b,d,e,f,h$ and integrate over
+the four corners.  For the corner $a$, the Cauchy--Schwarz inequality gives
+$\int U(a,b)U(a,d)\dd a\le d_{U,2}(b)^{1/2}d_{U,2}(d)^{1/2}$, and similarly
+for $c$, $g$, and $i$.  Each of $b,d,f,h$ lies next to two corners, so
+\[
+  t(P_3\square P_3,U)\le\int L(e)^4\dd e,
+  \qquad
+  L(e):=\int_0^1U(e,z)\,d_{U,2}(z)\dd z.
+\]
+By H\"older's inequality with exponents $3$ and $3/2$,
+$L(e)\le d_{U,3}(e)^{1/3}S^{2/3}$, and the claim follows.
+\end{proof}
+
+\begin{lemma}[Transfer operators]\label{lem:grid-transfer}
+Let $k\ge3$.  For $x=(x_1,\dots,x_k)$, put
+$\tau_k(x):=\prod_{i=1}^{k-1}U(x_i,x_{i+1})$ and let $T_k$ be the self-adjoint
+operator on $L^2([0,1]^k)$ with kernel
+$\sqrt{\tau_k(x)}\prod_{i=1}^kU(x_i,y_i)\sqrt{\tau_k(y)}$.  Then
+$\|T_k\|_\opn\le B^{2/3}C^{(2k-5)/4}R^{1/2}$, and for every $n\ge3$,
+\[
+  t(P_n\square P_k,U)\le\|T_k\|_\opn^{n-3}\,t(P_3\square P_k,U).
+\]
+\end{lemma}
+
+\begin{proof}
+As in the proof of Theorem~\ref{thm:ladders},
+$t(P_n\square P_k,U)=\langle\phi,T_k^{n-1}\phi\rangle$ and
+$t(P_3\square P_k,U)=\|T_k\phi\|_2^2$ with $\phi=\sqrt{\tau_k}$, which gives the
+second claim.  For the first, we bound
+\[
+  \|T_k\|_\HS^2=\int\prod_{i=1}^{k-1}U(x_i,x_{i+1})U(y_i,y_{i+1})
+  \prod_{i=1}^kU(x_i,y_i)^2\dd x\dd y.
+\]
+Integrating first over $(x_1,y_1)$ and applying Lemma~\ref{lem:finner} with
+exponents $3,3,3/2$ to $U(x_1,x_2)$, $U(y_1,y_2)$, and $U(x_1,y_1)^2$ gives the
+bound $B^{2/3}d_{U,3}(x_2)^{1/3}d_{U,3}(y_2)^{1/3}$; the same holds for
+$(x_k,y_k)$.  If $k=3$, the remaining integral is
+$\int U(x_2,y_2)^2d_{U,3}(x_2)^{2/3}d_{U,3}(y_2)^{2/3}\le C^{1/2}R$ by
+H\"older's inequality.  If $k\ge4$, we assign the exponent $4$ to the $2(k-3)$
+remaining factors $U(x_i,x_{i+1})$ and $U(y_i,y_{i+1})$ and to the four
+factors $d_{U,3}^{1/3}$, and the exponent $2$ to the $k-2$ remaining factors
+$U(x_i,y_i)^2$; the reciprocal exponents add to one at every variable, and
+Lemma~\ref{lem:finner} bounds the remaining integral by
+$C^{(k-3)/2}C^{(k-2)/2}R$.  In both cases
+$\|T_k\|_\HS^2\le B^{4/3}C^{(2k-5)/2}R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grids}]
+Since $P_3\square P_k=P_k\square P_3$, Lemmas~\ref{lem:grid-corner}
+and~\ref{lem:grid-transfer} (with width three) give
+$t(P_3\square P_k,U)\le S^{8/3}R\,(B^{2/3}C^{1/4}R^{1/2})^{k-3}$, and then,
+using Lemma~\ref{lem:grid-transfer} with width $k$
+and~\eqref{eq:grid-marginals},
+\begin{equation}\label{eq:grid-moment-bound}
+  t(P_n\square P_k,U)\le
+  B^{\frac{2(n+k-6)}3}C^{\frac{(k-3)+(2k-5)(n-3)}4}
+  \left(\frac{B+A^{3/2}}2\right)^{8/3}
+  \left(\frac{C+B^{4/3}}2\right)^{\frac{n+k-4}2}.
+\end{equation}
+By Lemma~\ref{lem:moment-log-convexity}, $A^{3/2}\le B$, $B^{4/3}\le C$, and
+$B^2\le AC$.  Lemma~\ref{lem:grid-scalar} in Appendix~\ref{app:families}
+shows that the right-hand side of~\eqref{eq:grid-moment-bound} is at most one
+whenever, in addition, $4A+2(n+k-4)B+(n-2)(k-2)C\le nk$.
+Lemma~\ref{lem:scaling} completes the proof.
+\end{proof}
+
+\subsection{Identifying vertices of regular graphs}
+
+\begin{defn}\label{def:identification}
+Let $d\ge2$ and let $\Gamma$ be a finite connected multigraph without loops,
+with vertex set $\{1,\dots,s\}$ and $b\ge1$ edges.  For each $i$, let $B_i$ be a
+connected $d$-regular graph, and for each edge $e$ of $\Gamma$ incident to $i$,
+choose a vertex $a_{i,e}\in V(B_i)$, in such a way that for each $i$ the
+chosen vertices are distinct and form an independent set $S_i$ of $B_i$.  The
+graph obtained from the disjoint union of $B_1,\dots,B_s$ by identifying
+$a_{i,e}$ with $a_{j,e}$ for every edge $e=ij$ of $\Gamma$ is said to be
+obtained by \emph{identifying vertices along $\Gamma$}.
+\end{defn}
+
+Let $n_i:=|V(B_i)|$ and let $L:=\sum_in_i-2b$ be the number of vertices that
+are not identified; since each $S_i$ is a proper subset of $V(B_i)$, we have
+$L>0$.  The resulting graph $H$ has $L$ vertices of degree $d$ and $b$
+vertices of degree $2d$, so~\eqref{eq:degree-condition} holds, and its
+degree-moment inequality reads
+\begin{equation}\label{eq:identification-degree-moment}
+  t(H,U)=1
+  \quad\Longrightarrow\quad
+  LM_d(U)+bM_{2d}(U)\ge L+b.
+\end{equation}
+The simplest example is the one-point union of two connected $d$-regular
+graphs, for which $b=1$ and $L=n_1+n_2-2\ge2d$; for instance, two cycles
+sharing one vertex.
+
+\begin{theorem}\label{thm:identification}
+Let $H$ be obtained by identifying vertices along $\Gamma$ as in
+Definition~\ref{def:identification}.  If $L\ge(1+\sqrt5)b$, then $H$
+satisfies~\eqref{eq:identification-degree-moment}.
+\end{theorem}
+
+\begin{proof}
+Write $A:=M_d(U)$ and $C:=M_{2d}(U)$, and let $x_e$ denote the variable of the
+identified vertex corresponding to $e\in E(\Gamma)$.  Conditioning on these
+variables, $t(H,U)$ is the integral of
+$\prod_i\rho_{B_i,S_i}\bigl((x_e)_{e\ni i}\bigr)$ over $(x_e)_{e\in E(\Gamma)}$.
+Lemma~\ref{lem:rooted-regular} bounds the $i$th factor by
+$A^{n_i/2-|S_i|}\prod_{e\ni i}d_{U,d}(x_e)$.  Every $x_e$ appears in exactly two
+factors, and $\sum_i(n_i/2-|S_i|)=L/2-b$, so
+\[
+  t(H,U)\le A^{L/2-b}\left(\int_0^1d_{U,d}(x)^2\dd x\right)^b
+  \le A^{L/2-b}\left(\frac{C+A^2}2\right)^b,
+\]
+where the last step is Lemma~\ref{lem:marginal} with $q=2$.  By
+Lemma~\ref{lem:identification-scalar} in Appendix~\ref{app:families}, the
+right-hand side is at most one whenever $LA+bC\le L+b$ and $C\ge A^2$.  The
+latter holds by Lemma~\ref{lem:moment-log-convexity}, and
+Lemma~\ref{lem:scaling} completes the proof.
+\end{proof}
+
+For example, if $\Gamma$ is a cycle of length $s\ge3$ and every $B_i$ is a
+cycle of length at least six, with the two identified vertices of each
+$B_i$ nonadjacent, then $L\ge4s>(1+\sqrt5)b$, and the resulting ``necklace
+of cycles'' is covered by Theorem~\ref{thm:identification}.
+
+\subsection{Joining regular graphs by edges}
+
+\begin{defn}\label{def:edge-joining}
+Let $d$, $\Gamma$, $(B_i)$, and $(a_{i,e})$ be as in
+Definition~\ref{def:identification}.  The graph obtained from the disjoint
+union of $B_1,\dots,B_s$ by adding the edge $a_{i,e}a_{j,e}$ for every edge
+$e=ij$ of $\Gamma$ is said to be obtained by \emph{joining along $\Gamma$ by
+edges}.
+\end{defn}
+
+With $L:=\sum_in_i-2b>0$ as before, the resulting graph has $L$ vertices of
+degree $d$ and $2b$ vertices of degree $d+1$, so~\eqref{eq:degree-condition}
+holds, and its degree-moment inequality reads
+\begin{equation}\label{eq:edge-joining-degree-moment}
+  t(H,U)=1
+  \quad\Longrightarrow\quad
+  LM_d(U)+2bM_{d+1}(U)\ge L+2b.
+\end{equation}
+The simplest example is two connected $d$-regular graphs joined by a single
+edge, for which $b=1$ and $L=n_1+n_2-2\ge2d\ge3b$.
+
+\begin{theorem}\label{thm:edge-joining}
+Let $H$ be obtained by joining along $\Gamma$ by edges as in
+Definition~\ref{def:edge-joining}.  If $L\ge3b$, then $H$
+satisfies~\eqref{eq:edge-joining-degree-moment}.
+\end{theorem}
+
+\begin{proof}
+Write $A:=M_d(U)$ and $C:=M_{d+1}(U)$.  Conditioning on the variables of all
+the vertices $a_{i,e}$ and applying Lemma~\ref{lem:rooted-regular} to every
+$B_i$, we obtain
+\[
+  t(H,U)\le A^{L/2-b}\,Q^b,
+  \qquad
+  Q:=\int_{[0,1]^2}d_{U,d}(x)\,U(x,y)\,d_{U,d}(y)\dd x\dd y,
+\]
+since each added edge $a_{i,e}a_{j,e}$ contributes a factor
+$d_{U,d}(x_{i,e})U(x_{i,e},x_{j,e})d_{U,d}(x_{j,e})$.  H\"older's inequality with
+exponents $d+1$ for $U$ and $(d+1)/d$ for each $d_{U,d}$, followed by
+Lemma~\ref{lem:marginal} applied to $U^d$ with $q=(d+1)/d$, gives
+\[
+  Q\le C^{\frac1{d+1}}\left(\int_0^1d_{U,d}^{\frac{d+1}d}\right)^{\frac{2d}{d+1}}
+  \le C^{\frac1{d+1}}\left(\frac{C+A^{\frac{d+1}d}}2\right)^{\frac{2d}{d+1}}.
+\]
+By Lemma~\ref{lem:edge-joining-scalar} in Appendix~\ref{app:families}, the
+resulting bound on $t(H,U)$ is at most one whenever $LA+2bC\le L+2b$ and
+$C\ge A^{(d+1)/d}$.  The latter holds by Lemma~\ref{lem:moment-log-convexity},
+and Lemma~\ref{lem:scaling} completes the proof.
+\end{proof}
+
+\subsection{Joins of regular graphs}
+
+The \emph{join} $G_1+G_2$ of two graphs is obtained from their disjoint union by
+adding all edges between $V(G_1)$ and $V(G_2)$.  Let $G_1$ be a
+$\rho_1$-regular graph on $n_1$ vertices and $G_2$ a $\rho_2$-regular graph on
+$n_2$ vertices; neither needs to be connected.  In $H=G_1+G_2$, the vertices of
+$G_1$ have degree $\lambda_1:=\rho_1+n_2$ and those of $G_2$ have degree
+$\lambda_2:=n_1+\rho_2$.  We assume
+\begin{equation}\label{eq:join-balance}
+  1\le n_2\le\rho_1,
+  \qquad
+  \lambda_1\le\lambda_2\le2\lambda_1,
+\end{equation}
+so that~\eqref{eq:degree-condition} holds.  The degree-moment inequality for
+$H$ reads
+\begin{equation}\label{eq:join-degree-moment}
+  t(H,U)=1
+  \quad\Longrightarrow\quad
+  n_1M_{\lambda_1}(U)+n_2M_{\lambda_2}(U)\ge n_1+n_2.
+\end{equation}
+
+\begin{theorem}\label{thm:joins}
+Under~\eqref{eq:join-balance}, the join $G_1+G_2$ satisfies
+\eqref{eq:join-degree-moment}.
+\end{theorem}
+
+\begin{proof}
+Write $A:=M_{\lambda_1}(U)$, $C:=M_{\lambda_2}(U)$, and
+$q:=\lambda_2/\lambda_1\in[1,2]$.  Fix the variables
+$x=(x_a)_{a\in V(G_2)}$.  Each vertex of $G_1$ lies in $\rho_1$ edges of $G_1$
+and $n_2$ edges to $G_2$, and Lemma~\ref{lem:finner} with all exponents equal to
+$\lambda_1$ bounds the integral over the variables of $G_1$ by
+$A^{n_1\rho_1/(2\lambda_1)}\prod_ad_{U,\lambda_1}(x_a)^{n_1/\lambda_1}$.  In the
+remaining integral over $x$, each variable lies in $\rho_2$ edges of $G_2$, to
+which we assign the exponent $\lambda_2$, and in one factor
+$d_{U,\lambda_1}(x_a)^{n_1/\lambda_1}$, to which we assign $\lambda_2/n_1$.
+Lemma~\ref{lem:finner} gives
+\[
+  t(H,U)\le A^{\frac{n_1\rho_1}{2\lambda_1}}C^{\frac{n_2\rho_2}{2\lambda_2}}
+  \left(\int_0^1d_{U,\lambda_1}^{\,q}\right)^{\frac{n_1n_2}{\lambda_2}}
+  \le A^{\frac{n_1\rho_1}{2\lambda_1}}C^{\frac{n_2\rho_2}{2\lambda_2}}
+  \left(\frac{C+A^q}2\right)^{\frac{n_1n_2}{\lambda_2}},
+\]
+where the last step is Lemma~\ref{lem:marginal} applied to $U^{\lambda_1}$ if
+$q>1$, and an equality if $q=1$.  By Lemma~\ref{lem:join-scalar} in
+Appendix~\ref{app:families}, the right-hand side is at most one whenever
+$n_1A+n_2C\le n_1+n_2$ and $C\ge A^q$.  The latter holds by
+Lemma~\ref{lem:moment-log-convexity}, and Lemma~\ref{lem:scaling} completes
+the proof.
+\end{proof}
+
+\begin{expl}\label{expl:multipartite}
+Let $k_1\ge2$, $k_2\ge1$, and $s_1>s_2\ge1$ be integers with
+$k_2s_2\le(k_1-1)s_1$.  The complete multipartite graph with $k_1$ parts of size
+$s_1$ and $k_2$ parts of size $s_2$ is the join of the complete $k_1$-partite
+graph with parts of size $s_1$ ($\rho_1=(k_1-1)s_1$, $n_1=k_1s_1$) and the
+complete $k_2$-partite graph with parts of size $s_2$ ($\rho_2=(k_2-1)s_2$,
+$n_2=k_2s_2$).  With $N=k_1s_1+k_2s_2$, we have $\lambda_1=N-s_1<\lambda_2=N-s_2$
+and $2\lambda_1-\lambda_2=(k_1-2)s_1+(k_2+1)s_2\ge0$, so~\eqref{eq:join-balance}
+holds.  For instance, $K_{q,q,s}$ with $1\le s<q$ is covered by
+Theorem~\ref{thm:joins}.  The requirement $k_1\ge2$ is essential: the stars
+$K_{1,k}$ are complete multipartite graphs with two part sizes but do not
+satisfy the degree-moment inequality
+(Proposition~\ref{prop:stars-fail-degree-moment}).  Other examples of
+Theorem~\ref{thm:joins} include $K_{q,q}+\overline{K_c}$ and $K_{q,q}+K_c$ with
+$1\le c\le q$, and $C_g+\overline{K_2}$ with $4\le g\le8$.
+\end{expl}

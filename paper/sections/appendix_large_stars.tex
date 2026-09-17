@@ -1,0 +1,83 @@
+\section{Proof of Lemma~\ref{lem:large-star-expansion}}\label{app:large-stars}
+
+Fix $k\ge15$ and $h>0$, and use the notation
+of~\eqref{eq:large-star-parameters} and~\eqref{eq:large-star-graphon}.  All
+implicit constants in this appendix may depend on $k$ and $h$.  Put
+\[
+  \beta:=\frac{r^k-q^k}{kr^{k-1}},
+  \qquad
+  \varrho:=\Bigl(\frac qr\Bigr)^{k-1}=\omega^{k-1},
+  \qquad
+  \bar\delta:=r-q-\beta,
+  \qquad
+  \zeta:=r-q+\beta,
+  \qquad
+  \gamma:=(1-\varrho)(\bar u-q)-\frac{k-1}{2r}\beta^2.
+\]
+Since $r(\omega^k-1)=\omega^{k-1}-1$, we have $\beta=-(\omega^{k-1}-1)/k$, and
+$\bar\delta=C_k(q,r)/(kr^{k-1})=D_{K_{1,k},r}(q)>0$ by~\eqref{eq:star-DH}.
+
+\begin{lemma}\label{lem:large-star-eps}
+As $\eps\downarrow0$,
+\begin{align*}
+  d_B&=r+\beta\eps+\Bigl(\beta-\varrho(\bar u-q)-\frac{k-1}{2r}\beta^2\Bigr)\eps^2+O(\eps^3),\\
+  e(W_\eps)&=r-\bar\delta\eps+\gamma\eps^2+O(\eps^3),\\
+  z&=r+\zeta\eps+O(\eps^2),\\
+  I_r(W_\eps)&=2J_r(q)\eps+\Bigl(J_r(\bar u)-2J_r(q)+\frac{\zeta^2}{2r(1-r)}\Bigr)\eps^2+O(\eps^3).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Expanding gives
+$\frac{r^k-\eps d_A^k}{1-\eps}=r^k+(r^k-q^k)\eps
++\bigl(r^k-q^k-kq^{k-1}(\bar u-q)\bigr)\eps^2+O(\eps^3)$, and the Taylor expansion of
+$x\mapsto x^{1/k}$ at $r^k$ gives the expansion of $d_B$.  Averaging the two
+degree values, $e(W_\eps)=\eps d_A+(1-\eps)d_B$, gives the second expansion,
+and the third follows from the definition of $z$.  Finally,
+$I_r(W_\eps)=\eps^2J_r(\bar u)+2\eps(1-\eps)J_r(q)+(1-\eps)^2J_r(z)$, and
+$J_r(r)=J_r'(r)=0$ and $J_r''(r)=1/(r(1-r))$ give the last expansion.
+\end{proof}
+
+From~\eqref{eq:star-partner} we have $J_r(q)=(kq-(k-1))h$, and together with
+$\kappa^*_{K_{1,k}}(r)=2kh/(\omega^{k-1}-1)$ and the formula for $\beta$ this gives
+$\kappa^*_{K_{1,k}}(r)\,\bar\delta=2J_r(q)$; equivalently, $q$ attains the infimum
+in Proposition~\ref{prop:star-local}.  Hence the first-order terms cancel in
+\[
+  I_r(W_\eps)-\kappa^*_{K_{1,k}}(r)\bigl(r-e(W_\eps)\bigr)=K_k(h)\eps^2+O(\eps^3),
+\]
+with
+\[
+  K_k(h):=J_r(\bar u)-2J_r(q)+\frac{\zeta^2}{2r(1-r)}+\kappa^*_{K_{1,k}}(r)\,\gamma.
+\]
+This proves the first two statements of Lemma~\ref{lem:large-star-expansion}.
+
+\emph{The explicit form of $K_k$.}  Put $\Delta_h:=\omega^{k-1}-1$ and
+$Z_h:=1-r+r\omega^{2k}$, so that $\bar u=r\omega^{2k}/Z_h$ and $J_r(\bar u)=2kh\bar u-\log Z_h$.  Using
+$\zeta=r(1-\omega)-\Delta_h/k$ and $\gamma=(1-\omega^{k-1})(\bar u-q)-\frac{k-1}{2r}(\Delta_h/k)^2$,
+\begin{equation}\label{eq:Kk-explicit}
+\begin{aligned}
+  K_k(h)={}&2kh\bar u-\log Z_h-2\bigl(kq-(k-1)\bigr)h
+  +\frac{\bigl(r(1-\omega)-\Delta_h/k\bigr)^2}{2r(1-r)}\\
+  &+\frac{2kh}{\Delta_h}\left((1-\omega^{k-1})(\bar u-q)-\frac{k-1}{2r}\Bigl(\frac{\Delta_h}k\Bigr)^2\right).
+\end{aligned}
+\end{equation}
+Since $\Delta_h/h\to k-1$ and $r=r_k-\frac{k-1}{2k}h+O(h^2)$, all apparent
+singularities at $h=0$ are removable, and $K_k$ is analytic near $h=0$.
+
+\emph{Taylor coefficients.}  Substituting the expansions of $e^{ah}$ and
+$\log(1+x)$ into~\eqref{eq:Kk-explicit} shows that the coefficients of $h^j$
+vanish for $j\le3$.  Writing $[h^j]F$ for the coefficient of $h^j$ in the Taylor
+expansion of $F$, the contributions of the five terms
+of~\eqref{eq:Kk-explicit} to the coefficients of $h^4$ and $h^5$ are as follows.
+\[
+\renewcommand{\arraystretch}{2.1}
+\begin{array}{c|c|c}
+  F & [h^4]F & [h^5]F\\\hline
+  2kh\bar u & \dfrac{(k-5)(k-1)(4k-5)}4 & -\dfrac{(k-2)(k-1)(119k^2-1623k+1623)}{360}\\
+  -\log Z_h & -\dfrac{(k-1)(2k^2-13k+13)}{12} & \dfrac{(k-2)(k-1)(k^2-15k+15)}{24}\\
+  -2(kq-(k-1))h & \dfrac{(k-1)^2}{12} & -\dfrac{(k-2)(k-1)(k^2+3k-3)}{360}\\
+  \dfrac{\zeta^2}{2r(1-r)} & \dfrac{(k-1)(7k^2-10k+11)}{24} & \dfrac{(k-1)(k^3+6k^2-11k+8)}{48}\\
+  \kappa^*_{K_{1,k}}(r)\,\gamma & -\dfrac{(k-1)(7k^2-37k+37)}6 & \dfrac{(k-1)(7k^3-124k^2+324k-216)}{24}
+\end{array}
+\]
+Summing the columns gives~\eqref{eq:Kk-taylor}.

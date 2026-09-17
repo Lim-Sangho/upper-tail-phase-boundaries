@@ -1,0 +1,312 @@
+\section{Introduction}\label{sec:introduction}
+
+The Erd\H{o}s--R\'enyi graph $G(n,p)$ is the random graph on $n$ vertices in
+which each edge is present independently with probability $p$.  For a fixed
+graph $H$, let $X_H$ be the number of injective homomorphisms from $H$ to
+$G(n,p)$.  The \emph{upper-tail problem} asks two questions, formulated in this
+form by Chatterjee and Varadhan~\cite{ChatterjeeVaradhanLDP}: (1) how small is
+the probability that $X_H$ exceeds its mean by a constant factor, and (2) what
+does $G(n,p)$ typically look like conditioned on this rare event?  In the
+sparse regime $p=p(n)\to0$, the first question has been studied extensively,
+see for example
+\cite{Augeri2020,BasakBasu2023,BhattacharyaGangulyLubetzkyZhao,ChatterjeeMissingLog,
+ChatterjeeDemboNonlinear,CookDembo2020,DeMarcoKahnTriangles,Eldan2018,
+HarelMoussetSamotij2022,Janson2004uppertail,JansonRucinskiInfamous,KimVu2004,
+LubetzkyZhaoSparse,Sileikis2020Stars}, and the second question has been
+answered in suitable sparse regimes by Cook and
+Dembo~\cite{CookDembo2024Structure}.  In this paper we consider the dense
+regime, in which $p$ is a fixed constant.
+
+In the dense regime, it is convenient to measure $H$ in a graph $G$ on $n$
+vertices by the homomorphism density $t(H,G)=\hom(H,G)/n^{|V(H)|}$, which
+differs from $X_H/n^{|V(H)|}$ by $O_H(n^{-1})$ when $G=G(n,p)$.  For $0<p<r<1$,
+the upper-tail event is
+\[
+  \mathcal E_{H,p,r}:=\bigl\{t(H,G(n,p))\ge r^{|E(H)|}\bigr\};
+\]
+the threshold $r^{|E(H)|}$ is, to leading order, the typical value of
+$t(H,G(n,r))$.  A central role is played by the relative entropy
+\[
+  J_p(z)=z\log\frac zp+(1-z)\log\frac{1-z}{1-p},
+\]
+the large-deviation cost per edge of raising the edge density from $p$ to
+$z$.  One way to realize $\mathcal E_{H,p,r}$ is to raise the density of every
+edge to $r$, at cost $J_p(r)$ per edge.  When this is the most efficient way,
+the conditioned graph looks like $G(n,r)$, and $(p,r)$ is said to be in the
+\emph{replica-symmetric phase}.  Chatterjee and
+Varadhan~\cite{ChatterjeeVaradhanLDP} showed that this is not always the case:
+for some parameters, the conditioned graph has a nonhomogeneous structure, and
+$(p,r)$ is in the \emph{symmetry-breaking phase}.  They also identified a
+region of replica symmetry for triangles, and Chatterjee and
+Dey~\cite[Theorems~7 and~14]{ChatterjeeDey2010} proved that the
+large-deviation rate is that of the replica-symmetric strategy for all $p$
+above an explicit threshold depending on the number of edges of $H$.
+
+For regular graphs $H$, Lubetzky and Zhao~\cite{lubetzky2015large} determined
+the boundary between the two phases exactly.
+
+\begin{theorem}[Lubetzky--Zhao criterion, informal version~\cite{lubetzky2015large}]
+\label{thm:lz-informal}
+Let $H$ be a $d$-regular graph with $d\ge2$ and let $0<p<r<1$.  If the point
+$(r^d,J_p(r))$ lies on the convex minorant of the function
+$x\mapsto J_p(x^{1/d})$ on $[0,1]$, then the conditioned graph looks like
+$G(n,r)$.  Otherwise, $(p,r)$ is in the symmetry-breaking phase.
+\end{theorem}
+
+For nonregular graphs, the same argument shows that the conditioned graph looks
+like $G(n,r)$ whenever $(r^\Delta,J_p(r))$ lies on the convex minorant of
+$x\mapsto J_p(x^{1/\Delta})$, where $\Delta$ is the maximum degree of $H$, but
+this sufficient condition is not sharp.  Lubetzky and
+Zhao~\cite[Section~7]{lubetzky2015large} noted that the phase boundary for
+nonregular graphs remains unknown, and that at present there are no matching
+boundaries for the replica-symmetric phase.  The purpose of this paper is to
+study this phase boundary for general graphs $H$.
+
+\subsection{The variational problem and the phase boundary}
+
+The upper-tail probability is governed by a variational problem on graphons.
+A \emph{graphon} is a symmetric measurable function $W:[0,1]^2\to[0,1]$, and
+we write $\W_0$ for the space of graphons~\cite{LovaszGraphLimits}.  For a
+graphon $W$, the edge density, the homomorphism density of $H$, and the
+relative entropy with respect to $p$ are
+\[
+  e(W)=\int_{[0,1]^2}W,
+  \qquad
+  t(H,W)=\int_{[0,1]^{V(H)}}\prod_{ij\in E(H)}W(x_i,x_j)\prod_{i\in V(H)}\dd x_i,
+  \qquad
+  I_p(W)=\int_{[0,1]^2}J_p(W).
+\]
+The Chatterjee--Varadhan variational problem is
+\begin{equation}\label{eq:intro-variational-problem}
+  \Phi_H(p,r)=\inf\bigl\{I_p(W):W\in\W_0,\ t(H,W)\ge r^{|E(H)|}\bigr\}.
+\end{equation}
+Chatterjee and Varadhan~\cite{ChatterjeeVaradhanLDP} proved that
+\[
+  \lim_{n\to\infty}\frac1{\binom n2}\log\mathbb P(\mathcal E_{H,p,r})=-\Phi_H(p,r),
+\]
+and that, conditioned on $\mathcal E_{H,p,r}$, the graph $G(n,p)$ is close in
+cut distance to the set of minimizers of~\eqref{eq:intro-variational-problem}
+with probability tending to one exponentially fast.  The constant graphon
+$W\equiv r$ is always feasible and has cost $J_p(r)$, and the question is
+whether it is a minimizer.
+
+We parametrize probabilities by their log-odds $\lo(z)=\log\frac z{1-z}$.  A
+simple identity (Lemma~\ref{lem:change-of-reference}) shows that a feasible
+graphon $W$ costs less than $W\equiv r$ exactly when
+\[
+  I_r(W)<\bigl(\lo(r)-\lo(p)\bigr)\bigl(r-e(W)\bigr).
+\]
+In words, $W$ must lower the edge density, and the relative entropy of $W$
+with respect to the target density $r$ must be small compared with the
+resulting deficit $r-e(W)$.  Hence the answer is governed by the least
+cost per unit of edge-density deficit,
+\[
+  \kH(r)=\inf\left\{\frac{I_r(W)}{r-e(W)}:t(H,W)\ge r^{|E(H)|},\ e(W)<r\right\}.
+\]
+We define the \emph{phase boundary} $p=p_H(r)$ by
+$\lo(p_H(r))=\lo(r)-\kH(r)$.  By Proposition~\ref{prop:phase-characterization},
+$W\equiv r$ is the unique minimizer when $p>p_H(r)$, and it is not a minimizer
+when $p<p_H(r)$; we call these two regions the replica-symmetric and the
+symmetry-breaking phases.  On the boundary $p=p_H(r)$, the constant graphon is
+always a minimizer, but it need not be the only one.  For regular graphs it is
+the unique minimizer on the boundary (Proposition~\ref{prop:regular-degree-moment}),
+which is why the boundary points are counted in the replica-symmetric part of
+Theorem~\ref{thm:lz-informal}.  For every graph $H$ with a vertex of degree at
+least two, $0<p_H(r)<r$ (Lemma~\ref{lem:kappa-positive} and
+Theorem~\ref{thm:local-boundary}).  The difficulty is that $\kH(r)$ is an
+infimum over all graphons.
+
+\subsection{Main results}
+
+\paragraph{The local boundary.}  Our first result identifies the part of the
+phase boundary that can be seen from perturbations of the constant graphon.
+Take a set of vertices of small measure $\eps$, let its edge density to the
+remaining vertices be $u\ne r$, and adjust the edge density elsewhere so that
+the constraint $t(H,W)=r^{|E(H)|}$ holds exactly.  This gives a bipodal graphon
+whose edge density is $r-\eps D_{H,r}(u)+O(\eps^2)$ and whose cost is
+$I_r(W)=2\eps J_r(u)+O(\eps^2)$ (Lemma~\ref{lem:small-block-expansion}), where,
+for a graph $H$ with $m$ edges and degrees $(d_v)_{v\in V(H)}$,
+\[
+  D_{H,r}(u):=\frac1m\sum_{v\in V(H)}r^{1-d_v}
+  \bigl(u^{d_v}-r^{d_v}-d_vr^{d_v-1}(u-r)\bigr).
+\]
+The quotient $2J_r(u)/D_{H,r}(u)$ is therefore the cost per unit deficit of
+this perturbation.  We put
+\[
+  \kstar(r):=\inf_{u\in[0,1]\setminus\{r\}}\frac{2J_r(u)}{D_{H,r}(u)},
+\]
+a one-variable minimization that depends on $H$ only through its degree
+sequence, and we define the \emph{local boundary} $p=p^*_H(r)$ by
+$\lo(p^*_H(r))=\lo(r)-\kstar(r)$.  Since the perturbations above are feasible,
+$\kH(r)\le\kstar(r)$, that is, $p_H(r)\ge p^*_H(r)$.
+
+\begin{theorem}[Local boundary; Corollary~\ref{cor:local-optimality}
+and Theorem~\ref{thm:coexistence}]\label{thm:intro-local}
+Let $H$ be a graph with maximum degree at least two, and let $0<p<r<1$.
+\begin{enumerate}[label=(\alph*)]
+  \item If $p>p^*_H(r)$, there is $\eta>0$ such that every feasible $W$ with
+  $0<r-e(W)\le\eta$ satisfies $I_p(W)>J_p(r)$.  If $p<p_H^*(r)$, there are
+  feasible graphons with edge density arbitrarily close to $r$ and cost below
+  $J_p(r)$.  Thus the local boundary is exactly the threshold at which
+  graphons with edge density close to $r$ can beat the constant graphon.
+  \item If $p_H(r)>p^*_H(r)$, then at $p=p_H(r)$ the variational problem has a
+  minimizer with edge density strictly less than $r$, in addition to
+  $W\equiv r$.  Moreover, the minimizers for $p$ slightly below $p_H(r)$ have
+  edge densities bounded away from $r$.
+\end{enumerate}
+\end{theorem}
+
+Thus, whenever the two boundaries differ, the phase transition at $p_H(r)$ is
+discontinuous: the optimizers jump from the constant graphon to graphons at a
+definite distance from it.  Conversely, if $W\equiv r$ is the unique minimizer
+on the boundary, then $p_H(r)=p^*_H(r)$ and the optimizers converge to the
+constant graphon as $p\uparrow p_H(r)$
+(Corollary~\ref{cor:uniqueness-implies-equality}).  For regular graphs, the
+optimal value of $u$ in the definition of $\kstar(r)$ is the limiting
+cross-block density found by Kenyon, Radin, Ren, and
+Sadun~\cite{kenyon2014entropy} for entropy maximizers near the
+Erd\H{o}s--R\'enyi curve, which the companion paper~\cite{LimImKimNamYangBipodal}
+identified with the limiting cross-block density of the upper-tail optimizers
+near the phase boundary (Remark~\ref{rmk:krrs-limit}).
+
+\paragraph{A degree-moment inequality.}  Our second result gives a sufficient
+condition for the equality $p_H(r)=p^*_H(r)$ at every $r$.  A \emph{kernel} is
+a bounded symmetric measurable function $U:[0,1]^2\to[0,\infty)$, and
+$M_j(U)=\int U^j$ denotes its $j$th moment.  We say that $H$ satisfies the
+\emph{degree-moment inequality} if
+\[
+  t(H,U)=1\quad\Longrightarrow\quad
+  \frac1{|V(H)|}\sum_{v\in V(H)}M_{d_v}(U)\ge1
+\]
+for every kernel $U$; the average is over the vertices of $H$, and the order of
+each moment is the degree of the vertex.  For a $d$-regular graph this is the
+generalized H\"older inequality $t(H,U)\le M_d(U)^{|V(H)|/2}$.
+
+\begin{theorem}[Theorems~\ref{thm:degree-moment-equality}
+and~\ref{thm:degree-moment-uniqueness},
+Propositions~\ref{prop:regular-degree-moment}, \ref{prop:lz-agreement},
+and~\ref{prop:path-degree-moment}, and Theorem~\ref{thm:families}]
+\label{thm:intro-degree-moment}
+Let $H$ be a graph with maximum degree at least two that satisfies the
+degree-moment inequality.  Then $p_H(r)=p^*_H(r)$ for every $r\in(0,1)$.  If,
+in addition, the minimum and maximum degrees of $H$ satisfy
+$2\le\delta(H)\le\Delta(H)\le2\delta(H)$, then $W\equiv r$ is the unique
+minimizer on the phase boundary.  The degree-moment inequality holds for
+\begin{itemize}
+  \item regular graphs, in which case $p_H$ is the Lubetzky--Zhao boundary;
+  \item paths with at least four vertices;
+  \item Cartesian products $P_n\square F$ of a path with a regular graph, and
+  grid graphs $P_n\square P_k$ with $n,k\ge3$;
+  \item graphs obtained from several regular graphs of the same degree by
+  identifying pairs of vertices, or by joining pairs of vertices by edges,
+  under mild conditions (Definitions~\ref{def:identification}
+  and~\ref{def:edge-joining});
+  \item joins of two regular graphs whose orders and degrees satisfy the
+  inequalities~\eqref{eq:join-balance}, such as the complete tripartite graphs
+  $K_{q,q,s}$ with $1\le s<q$.
+\end{itemize}
+\end{theorem}
+
+\paragraph{Paths.}  For paths, the minimization defining $\kstar(r)$ can be
+carried out in closed form, and we obtain the phase boundary explicitly.
+
+\begin{theorem}[Theorem~\ref{thm:paths}]\label{thm:intro-paths}
+Let $P_k$ be the path with $k\ge3$ vertices.  For $r\ne1/2$,
+\[
+  \lo\bigl(p_{P_k}(r)\bigr)=\frac{k-2+2r}{(k-2)(1-2r)}\,\lo(r),
+\]
+and $\lo(p_{P_k}(1/2))=-2(k-1)/(k-2)$.  Moreover, $W\equiv r$ is the unique
+minimizer on the phase boundary.
+\end{theorem}
+
+If $C$ is a cycle, then $\lo(p_C(r))=\lo(r)/(1-2r)$ for $r\ne1/2$ and
+$\lo(p_C(1/2))=-2$.  Theorem~\ref{thm:intro-paths} shows that
+$p_{P_k}(r)<p_C(r)$ for every $k$ and $r$, and that $p_{P_k}(r)\to p_C(r)$ as
+$k\to\infty$.  The three-vertex path $P_3$ does not satisfy the degree-moment
+inequality and requires a separate argument.
+
+\paragraph{Stars.}  The stars $K_{1,k}$ show that the degree-moment inequality
+is not necessary for $p_H=p^*_H$, and that this equality can fail.
+
+\begin{theorem}[Theorem~\ref{thm:stars}]\label{thm:intro-stars}
+Let $H=K_{1,k}$ be the star with $k\ge2$ leaves.  Then $H$ does not satisfy the
+degree-moment inequality, and $\kstar(r)$ is given in closed form in terms of
+the solution $q\ne r$ of $q^{k-1}(1-q)=r^{k-1}(1-r)$.
+\begin{enumerate}[label=(\alph*)]
+  \item If $k\in\{2,3,4\}$, then $p_H(r)=p^*_H(r)$ for every $r\in(0,1)$, and
+  $W\equiv r$ is the unique minimizer on the phase boundary.
+  \item If $k\ge15$, there is $\eta_k>0$ such that $p_H(r)>p^*_H(r)$ for every
+  $r\in\bigl(\frac{k-1}k-\eta_k,\frac{k-1}k\bigr)$.  For each such $r$, the
+  constant graphon and a graphon with lower edge density are both minimizers on
+  the phase boundary.
+\end{enumerate}
+\end{theorem}
+
+We do not know what happens for $5\le k\le14$, or for $k\ge15$ away from
+$(k-1)/k$.  The density $(k-1)/k$ is where the two solutions of
+$q^{k-1}(1-q)=r^{k-1}(1-r)$ merge; it plays the same role as the exceptional
+density $(d-1)/d$ for $d$-regular graphs in~\cite{LimImKimNamYangBipodal}.  By
+the companion paper~\cite{LimImKimNamYangMultipodal}, every minimizer, in
+particular the nonconstant minimizer in part~(b), is multipodal, but we do not
+know whether it is bipodal.
+
+\subsection{Proof strategy}\label{sec:proof-strategy}
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \emph{Local boundary.}  The perturbations described above show that the
+least cost per unit deficit among feasible graphons with edge density close to
+$r$ is at most $\kstar(r)$.  For the converse, we consider feasible graphons $W$
+with $r-e(W)=a\downarrow0$ and $I_r(W)=O(a)$, so that $\|W-r\|_2^2=O(a)$.
+Expanding $t(H,W)$ around $r^{|E(H)|}$, the terms coming from edges and from
+stars in $H$ are of order $a$ and depend only on the degree function
+$d_W(x)=\int_0^1W(x,y)\dd y$, while all other terms are $o(a)$.  Feasibility
+therefore becomes, to first order, an inequality for
+$\int_0^1D_{H,r}(d_W(x))\dd x$.  On the other hand, an identity involving
+conditional mutual information shows that $I_r(W)$ is at least twice the
+relative entropy of the degree function, up to $O(a^2)$.  Combining these two
+facts with the pointwise inequality $2J_r\ge\kstar(r)D_{H,r}$ gives
+$I_r(W)\ge\kstar(r)a-o(a)$.  If $\kH(r)<\kstar(r)$, the infimum defining
+$\kH(r)$ can only be approached by graphons with edge density bounded away from
+$r$, and a compactness argument produces a second minimizer on the boundary.
+See Section~\ref{sec:local-boundary}.
+
+\item \emph{Degree-moment inequality.}  Under the degree-moment inequality,
+every feasible graphon satisfies an integral inequality that exactly
+compensates the first-order terms above.  Integrating the pointwise inequality
+$2J_r\ge\kstar(r)D_{H,r}$ at $u=W(x,y)$ then gives
+$I_r(W)\ge\kstar(r)(r-e(W))$ for all feasible graphons, not only nearly
+constant ones.  A nonconstant minimizer on the boundary would have to take
+values in the zero set of $J_r-\frac12\kstar(r)D_{H,r}$.  When
+$2\le\delta(H)\le\Delta(H)\le2\delta(H)$, a variance argument shows that this
+zero set consists of $r$ and at most one other point, which forces the
+minimizer to be constant.  See Section~\ref{sec:degree-moment}.
+
+\item \emph{Families of graphs.}  To verify the degree-moment inequality, we
+bound $t(H,U)$ above by a function of a few moments of $U$ and then prove an
+inequality between real numbers.  The upper bounds use the generalized
+H\"older inequality of Finner~\cite{Finner1992}, a convexity inequality for the
+degree functions of kernels, and, for products with paths and grid graphs,
+transfer operators.  For paths we use a spectral inequality for
+$\langle\mathbf 1,T^{k-1}\mathbf1\rangle$, where $T$ is the integral operator
+with kernel $U$.  See Sections~\ref{sec:paths} and~\ref{sec:families}.
+
+\item \emph{Stars.}  For a star, $t(K_{1,k},W)$ is the $k$th moment of the
+degree function.  The conditional mutual information identity splits $I_r(W)$
+into a part depending only on the law of the degree and a nonnegative
+remainder.  For $k=3,4$, we compute the minimal relative entropy of a random
+variable with prescribed mean and $k$th moment, which is attained by laws on
+two points, and we bound the remainder from below by the squared variance of
+the degree.  This reduces the problem to the convexity of an explicit function
+of one variable.  For $k\ge15$, we construct bipodal graphons with a vanishing
+block whose cost per unit deficit is smaller than $\kstar(r)$ at second order.
+See Section~\ref{sec:stars}.
+\end{enumerate}
+
+\paragraph{Organization.}
+Section~\ref{sec:preliminaries} collects preliminaries and characterizes the
+phase boundary.  Section~\ref{sec:local-boundary} proves
+Theorem~\ref{thm:intro-local}, and Section~\ref{sec:degree-moment} treats the
+degree-moment inequality and regular graphs.  Sections~\ref{sec:paths},
+\ref{sec:families}, and~\ref{sec:stars} study paths, further families of
+graphs, and stars, respectively.  Section~\ref{sec:conclusion} discusses open
+problems.  The longer computations are collected in the appendices.

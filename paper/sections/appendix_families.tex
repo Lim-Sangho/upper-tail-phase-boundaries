@@ -1,0 +1,359 @@
+\section{Scalar inequalities for Section~\ref{sec:families}}
+\label{app:families}
+
+This appendix proves the inequalities between real numbers used in
+Section~\ref{sec:families}.  Throughout, factors with exponent zero are
+interpreted as one.
+
+\subsection{Cartesian products with a path}
+
+\begin{lemma}\label{lem:ladder-base-scalar}
+Let $a\ge2$, and let $A,B\ge0$ satisfy $B\ge A^{(a+1)/a}$ and $2A+B\le3$.
+Then
+\[
+  A^{\frac{a-1}a}B^{\frac{a-1}{2(a+1)}}
+  \left(\frac{B+A^{\frac{a+1}a}}2\right)^{\frac2{a+1}}\le1.
+\]
+\end{lemma}
+
+\begin{proof}
+The claim is clear if $A=0$.  Otherwise put $x:=A^{1/a}$ and
+$y:=B/A^{(a+1)/a}\ge1$.  The left-hand side equals
+$x^{(3a+1)/2}\,y^{\frac{a-1}{2(a+1)}}\bigl(\frac{y+1}2\bigr)^{\frac2{a+1}}$,
+which is increasing in $y$, and the constraint reads $x^{a+1}y+2x^a\le3$.  In
+particular $x\le1$, and we may take $y=(3-2x^a)/x^{a+1}$.  Raising the
+resulting expression to the power $2(a+1)$, it remains to show that
+\[
+  F_a(x):=x^{2(a^2-1)}(3-2x^a)^{a-1}(3-2x^a+x^{a+1})^4\le16
+  \qquad(0\le x\le1).
+\]
+We have $F_a(1)=16$.  For $0<x<1$, logarithmic differentiation gives
+\[
+  \frac{F_a'(x)}{F_a(x)}
+  =\frac{2(a^2-1)}x-\frac{2a(a-1)x^{a-1}}{3-2x^a}
+  +\frac{4x^{a-1}\bigl((a+1)x-2a\bigr)}{3-2x^a+x^{a+1}}.
+\]
+On $[0,1]$ we have $3-2x^a\ge1$, $3-2x^a+x^{a+1}\ge2$ (the function
+$1-2x^a+x^{a+1}$ is decreasing and vanishes at $x=1$), and $(a+1)x-2a<0$.  Hence
+\[
+  \frac{F_a'(x)}{F_a(x)}
+  \ge\frac{2(a+1)}x\bigl((a-1)-ax^a+x^{a+1}\bigr)\ge0,
+\]
+where the bracket is nonnegative because it vanishes at $x=1$ and its
+derivative $x^{a-1}((a+1)x-a^2)$ is nonpositive on $[0,1]$.  Thus $F_a$ is
+nondecreasing and $F_a(x)\le F_a(1)=16$.
+\end{proof}
+
+\begin{lemma}\label{lem:ladder-transfer-scalar}
+Let $a\ge2$ and $n\ge3$, put $\alpha:=(n-3)/(3a+1)$, and let
+$G(y):=3y^{-\alpha a}-y^{1+\alpha}+(n-2)y-n$.  Then $G(y)\ge0$ for
+$1\le y\le n/(n-2)$.
+\end{lemma}
+
+\begin{proof}
+If $n=3$, then $G\equiv0$.  Let $n\ge4$.  We have $G(1)=0$ and
+$G'(1)=-3\alpha a-(1+\alpha)+(n-2)=0$, and
+\[
+  G''(y)=\alpha y^{-\alpha a-2}
+  \Bigl(3a(\alpha a+1)-(1+\alpha)y^{1+\alpha(a+1)}\Bigr).
+\]
+Since $(a+1)/(3a+1)\le3/7$ and $\log(n/(n-2))\le2/(n-2)$, for
+$1\le y\le n/(n-2)$ we have
+\[
+  \log y^{1+\alpha(a+1)}\le\left(1+\frac{3(n-3)}7\right)\frac2{n-2}
+  =\frac27\cdot\frac{3n-2}{n-2}\le\frac{10}7,
+\]
+so $y^{1+\alpha(a+1)}\le e^{10/7}<27/4$.  On the other hand,
+$3a(\alpha a+1)/(1+\alpha)=3a(an+1)/(n+3a-2)$ is increasing in each of
+$a\ge2$ and $n\ge4$, and equals $27/4$ at $a=2$, $n=4$.  Therefore
+$G''\ge0$ on $[1,n/(n-2)]$, and $G\ge G(1)+G'(1)(y-1)=0$ there.
+\end{proof}
+
+\subsection{Grid graphs}
+
+\begin{lemma}\label{lem:grid-scalar}
+Let $n,k\ge3$, and let $A,B,C\ge0$ satisfy $A^{3/2}\le B$, $B^{4/3}\le C$,
+$B^2\le AC$, and $4A+2(n+k-4)B+(n-2)(k-2)C\le nk$.  Then the right-hand side
+of~\eqref{eq:grid-moment-bound} is at most one.
+\end{lemma}
+
+\begin{proof}
+The claim is clear if $B=0$.  Put $A=x^2$, $B=y^3$, $C=z^4$, and
+\[
+  M:=n+k-4,
+  \qquad
+  D:=(n-2)(k-2),
+  \qquad
+  E:=(k-3)+(2k-5)(n-3),
+  \qquad
+  N:=nk.
+\]
+The hypotheses become $0\le x\le y\le z$, $y^3\le xz^2$, and
+\begin{equation}\label{eq:grid-constraint-xyz}
+  4x^2+2My^3+Dz^4\le N,
+\end{equation}
+and the right-hand side of~\eqref{eq:grid-moment-bound} becomes
+\[
+  F(x,y,z):=y^{2(n+k-6)}z^E\left(\frac{x^3+y^3}2\right)^{8/3}
+  \left(\frac{z^4+y^4}2\right)^{M/2}.
+\]
+Note that $E=2D-M$ and $N=D+2M+4$.  The function $F$ is increasing in $x$
+and in $z$.
+
+\emph{The case $x=y$.}  Since $z\ge y$, \eqref{eq:grid-constraint-xyz} gives
+$4y^2+2My^3+Dy^4\le N$, which forces $y\le1$.  Since $F$ is increasing in
+$z$, we may assume equality in~\eqref{eq:grid-constraint-xyz}, that is,
+$z^4=Z:=(N-4y^2-2My^3)/D$.  It remains to show that
+\[
+  q(y):=y^{2n+2k-4}Z^{E/4}\left(\frac{Z+y^4}2\right)^{M/2}\le1
+  \qquad(0\le y\le1).
+\]
+We have $q(1)=1$, and a direct computation gives
+\[
+  \frac{q'(y)}{q(y)}=\frac{(1-y)\,P(y)}
+  {2y\,(N-4y^2-2My^3)(N-4y^2-2My^3+Dy^4)},
+\]
+where, with $s:=n-3$ and $t:=k-3$, the polynomial $P$ has the expansion
+$P(y)=\sum_{j=0}^6b_j\binom6jy^j(1-y)^{6-j}$ in the Bernstein basis, with
+\begin{align*}
+ b_0&=4(s+3)^2(t+3)^2(s+t+4),\qquad
+ b_1=\tfrac{14}{3}(s+3)^2(t+3)^2(s+t+4),\\
+ b_2&=\tfrac4{15}(s+3)(t+3)
+ \bigl(21s^2t+63s^2+21st^2+208st+430s+63t^2+430t+720\bigr),\\
+ b_3&=\tfrac1{20}(s+3)(t+3)
+ \bigl(134s^2t+395s^2+134st^2+1298st+2594s+395t^2+2594t+4168\bigr),\\
+ b_4&=\tfrac4{15}\bigl(31s^3t^2+175s^3t+246s^3+31s^2t^3+464s^2t^2
+      +1866s^2t+2259s^2\\
+ &\qquad\quad+175st^3+1866st^2+6306st+6853s+246t^3+2259t^2+6853t+6866\bigr),\\
+ b_5&=\tfrac13\bigl(36s^3t^2+171s^3t+189s^3+36s^2t^3+470s^2t^2
+      +1627s^2t+1625s^2\\
+ &\qquad\quad+171st^3+1627st^2+4862st+4564s+189t^3+1625t^2+4564t+4164\bigr),\\
+ b_6&=2\bigl(14s^3t^2+52s^3t+29s^3+14s^2t^3+148s^2t^2
+      +379s^2t+194s^2\\
+ &\qquad\quad+52st^3+379st^2+796st+378s+29t^3+194t^2+378t+164\bigr).
+\end{align*}
+All coefficients are positive for $s,t\ge0$, and the denominator is positive
+for $0<y<1$.  Hence $q$ is increasing and $q\le q(1)=1$.
+
+\emph{The case $x<y$.}  Since $F$ is increasing in $x$, we may assume equality
+in~\eqref{eq:grid-constraint-xyz}.  Then $z\ge1$: otherwise $x<y\le z<1$ and
+the left-hand side of~\eqref{eq:grid-constraint-xyz} would be less than
+$4+2M+D=N$.  Fix $y$ and regard $x$ as a function of $z$ along the equality
+$4x^2+2My^3+Dz^4=N$, so that $\partial_zx=-Dz^3/(2x)$.  Then
+\[
+  z\,\partial_z\log F
+  =E+\frac{2Mz^4}{z^4+y^4}-\frac{4Dxz^4}{x^3+y^3}
+  =E+\frac{2M}{1+\varrho^4}-\frac{4D}{\varrho^2}\cdot\frac{a}{1+a^3}\,z^2,
+\]
+where $\varrho:=y/z\in(0,1]$ and $a:=x/y$.  Since $y^3\le xz^2$, we have
+$a\in[\varrho^2,1]$, and the function $a/(1+a^3)$ attains its minimum on this
+interval at an endpoint.  Using $z\ge1$, it follows that
+$\partial_z\log F\le0$ provided that
+\[
+  \frac{2D}{\varrho^2}\ge E+\frac{2M}{1+\varrho^4}
+  \qquad\text{and}\qquad
+  \frac{4D}{1+\varrho^6}\ge E+\frac{2M}{1+\varrho^4}.
+\]
+With $s=n-3$ and $t=k-3$, the differences of the two sides are
+\[
+  \frac{(1-\varrho^2)\bigl(2st(\varrho^4+1)+(s+t)(\varrho^4-\varrho^2+2)
+  +2(1-\varrho^2)\bigr)}{\varrho^2(1+\varrho^4)}
+\]
+and
+\[
+  \frac{(1-\varrho^2)\bigl((2st+s+t)(\varrho^8+\varrho^6+\varrho^2+1)
+  +4(st+s+t+1)\varrho^4\bigr)}{(1+\varrho^6)(1+\varrho^4)},
+\]
+both nonnegative.  Hence, for fixed $y$, $F$ does not increase as $z$ increases
+along the constraint surface.  Decreasing $z$, we eventually reach either the
+set $\{x=y\}$, which was treated above, or the set $\{y^3=xz^2\}$ (reaching
+$z=y$ forces $x=y$).  It remains to treat the set $\{y^3=xz^2\}$ within the
+constraint surface.
+
+\emph{The case $y^3=xz^2$.}  Put $\varrho:=y/z\in(0,1]$ and $w:=y/\varrho^4$, so
+that $x=\varrho^6w$, $y=\varrho^4w$, and $z=\varrho^3w$.  Equality
+in~\eqref{eq:grid-constraint-xyz} becomes
+\begin{equation}\label{eq:grid-rho-w}
+  \varrho^{12}Q(w)=N,
+  \qquad
+  Q(w):=w^2P_2(w),
+  \qquad
+  P_2(w):=4+2Mw+Dw^2.
+\end{equation}
+Since $Q$ is increasing with $Q(1)=N$ and $\varrho\le1$, we have $w\ge1$.
+With $K:=3E+14M+16$ and $L:=E+4M+4$, substitution gives
+\[
+  F=\varrho^Kw^L\left(\frac{1+\varrho^6}2\right)^{8/3}
+  \left(\frac{1+\varrho^4}2\right)^{M/2}.
+\]
+We show that $F$ is nondecreasing in $\varrho$ along~\eqref{eq:grid-rho-w}.
+Put $\Gamma(w):=8+6Mw+4Dw^2$, $\varphi(w):=wQ'(w)/Q(w)=\Gamma(w)/P_2(w)$, and
+$R:=\varrho^{-6}=\sqrt{Q(w)/N}\ge1$.  Implicit differentiation
+of~\eqref{eq:grid-rho-w} gives $\frac{\dd\log w}{\dd\log\varrho}=-12/\varphi(w)$, and
+therefore
+\[
+  \frac{\dd\log F}{\dd\log\varrho}
+  =H_0(w)+\frac{16}{1+R}+\frac{2M}{1+R^{2/3}}
+  \ge H_0(w)+\frac{2(M+8)}{1+R},
+  \qquad
+  H_0(w):=K-\frac{12L}{\varphi(w)}.
+\]
+Using $E=2D-M$, a direct computation gives
+\[
+  H_0(w)+(M+8)=(M+8)f(w),
+  \qquad
+  f(w):=\frac{6(w-1)A_2(w)}{(M+8)B_2(w)},
+\]
+where $A_2(w):=D(M+4)w+4\Lambda$, $B_2(w):=4+3Mw+2Dw^2=\Gamma(w)/2$, and
+$\Lambda:=M+D$.  Writing $\zeta:=(R-1)/(R+1)$, so that $2/(1+R)=1-\zeta$, the
+lower bound above equals $(M+8)(f(w)-\zeta)$.
+
+To show $f\ge\zeta$, note that $P_2(w)=(2+(n-2)w)(2+(k-2)w)$ and $P_2(1)=N$.
+With $v:=w-1$, the arithmetic--geometric mean inequality gives
+\[
+  \sqrt{P_2(w)/N}
+  =\sqrt{\Bigl(1+\tfrac{n-2}nv\Bigr)\Bigl(1+\tfrac{k-2}kv\Bigr)}
+  \le1+\frac\Lambda Nv,
+\]
+so $R\le\bar R:=w(1+\Lambda v/N)$ and
+$\zeta\le\bar\zeta:=(\bar R-1)/(\bar R+1)=v(N+\Lambda w)/(N(w+1)+\Lambda wv)$.
+For $v>0$, the inequality $f\ge\bar\zeta$ is equivalent to
+\[
+  \Xi:=6A_2(w)\bigl(N(w+1)+\Lambda wv\bigr)-(M+8)B_2(w)(N+\Lambda w)\ge0.
+\]
+With $\mathsf a:=n+k-6\ge0$ and $\mathsf b:=(n-3)(k-3)\ge0$, so that
+$M=\mathsf a+2$ and $D=\mathsf a+\mathsf b+1$, direct expansion gives
+$\Xi=\Xi_0+\Xi_1v+\Xi_2v^2+\Xi_3v^3$, where
+\begin{align*}
+  \Xi_0&=504+924\mathsf a+278\mathsf a^2+11\mathsf a^3
+    +(816+400\mathsf a+28\mathsf a^2)\mathsf b+(80+8\mathsf a)\mathsf b^2,\\
+  \Xi_1&=384+706\mathsf a+259\mathsf a^2+21\mathsf a^3
+    +(796+444\mathsf a+47\mathsf a^2)\mathsf b+(92+14\mathsf a)\mathsf b^2,\\
+  \Xi_2&=216+366\mathsf a+165\mathsf a^2+18\mathsf a^3
+    +(292+224\mathsf a+31\mathsf a^2)\mathsf b+(52+10\mathsf a)\mathsf b^2,\\
+  \Xi_3&=48+92\mathsf a+52\mathsf a^2+8\mathsf a^3
+    +(64+64\mathsf a+12\mathsf a^2)\mathsf b+(16+4\mathsf a)\mathsf b^2.
+\end{align*}
+All coefficients are positive, so $\Xi>0$ and $f\ge\bar\zeta\ge\zeta$.  Hence
+$F$ is nondecreasing in $\varrho$.  At $\varrho=1$, \eqref{eq:grid-rho-w}
+forces $w=1$ and $F=1$.  Therefore $F\le1$ on this set as well.
+\end{proof}
+
+\subsection{Identifications and edge joinings}
+
+\begin{lemma}\label{lem:identification-scalar}
+Let $b\ge1$ and $L\ge(1+\sqrt5)b$, and let $A,C\ge0$ satisfy $C\ge A^2$ and
+$LA+bC\le L+b$.  Then $A^{L/2-b}\bigl((C+A^2)/2\bigr)^b\le1$.
+\end{lemma}
+
+\begin{proof}
+From $C\ge A^2$ we get $bA^2+LA\le L+b$, that is,
+$(A-1)(b(A+1)+L)\le0$, so $A\le1$.  The left-hand side is increasing in $C$, so
+we may take $C=1+\varrho(1-A)$ with $\varrho:=L/b$.  The claim becomes
+$f(A)\le1$, where
+\[
+  f(A):=A^{(\varrho-2)/2}\,\frac{A^2-\varrho A+\varrho+1}2
+  \qquad(0\le A\le1).
+\]
+The quadratic factor is at least $2$ on $[0,1]$.  For $0<A<1$,
+\[
+  \frac{\dd}{\dd A}\log f(A)
+  =\frac{(\varrho+2)A^2-\varrho^2A+\varrho^2-\varrho-2}
+  {2A(A^2-\varrho A+\varrho+1)}.
+\]
+The numerator is a quadratic in $A$ that vanishes at $A=1$ and has its vertex
+at $\varrho^2/(2(\varrho+2))\ge1$, because $\varrho\ge1+\sqrt5$.  Hence it is
+nonnegative on $[0,1]$, $f$ is nondecreasing, and $f(A)\le f(1)=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:edge-joining-scalar}
+Let $d\ge2$, $b\ge1$, and $L\ge3b$, and let $A,C\ge0$ satisfy
+$C\ge A^{(d+1)/d}$ and $LA+2bC\le L+2b$.  Then
+\[
+  A^{L/2-b}\left[C^{\frac1{d+1}}
+  \left(\frac{C+A^{\frac{d+1}d}}2\right)^{\frac{2d}{d+1}}\right]^b\le1.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\beta:=L/(2b)\ge3/2$ and $p:=(d+1)/d$.  If $A>1$, then
+$C\ge A^p>1$ and $2\beta A+2C>2\beta+2$, contradicting the hypothesis; so
+$A\le1$.  The left-hand side is nondecreasing in $C$, so we may take
+$C=1+\beta(1-A)$, and after taking the $b$th root it suffices to show that
+\[
+  F(A):=A^{\beta-1}C^{1/(d+1)}\left(\frac{C+A^p}2\right)^{2d/(d+1)}\le1
+  \qquad(0\le A\le1).
+\]
+Since $F(1)=1$, it is enough to show that $F$ is nondecreasing.  With $q:=d+1$,
+a direct computation gives $qAC(C+A^p)\,(\log F)'(A)=\mathcal N(A)$, where
+\[
+  \mathcal N(A):=q(\beta-1)C^2+q(\beta+1)CA^p-\beta(2d+1)AC-\beta A^{p+1}.
+\]
+Put $X:=C-A=(\beta+1)(1-A)$ and $Y:=A-A^p\ge0$.  Expanding with $C=A+X$ and
+$A^p=A-Y$ gives
+\[
+  \mathcal N(A)=AX\bigl(\beta(d+2)-(d+1)\bigr)+X^2(\beta-1)(d+1)
+  -Y\bigl(A(d(\beta+1)+1)+X(\beta+1)(d+1)\bigr).
+\]
+With $x:=A^{1/d}$, we have $1-A=(1-x)(1+x+\dots+x^{d-1})\ge dx^d(1-x)=d(A-A^p)$,
+so $Y\le X/((\beta+1)d)$.  Therefore
+\[
+  \mathcal N(A)\ge AX\,\frac{\beta^2d(d+2)-(d+1)^2}{d(\beta+1)}
+  +X^2(d+1)\left(\beta-1-\frac1d\right)\ge0,
+\]
+because $\beta\ge3/2$ and $d\ge2$ give $\beta-1-1/d\ge0$ and
+$\beta^2d(d+2)-(d+1)^2\ge\frac94d(d+2)-(d+1)^2>0$.
+\end{proof}
+
+\subsection{Joins}
+
+\begin{lemma}\label{lem:join-scalar}
+Let ${\rho_1},{n_2},{\rho_2},{n_1}$ be integers with $1\le{n_2}\le{\rho_1}$ and
+$0\le{\rho_2}\le{n_2}-1$, put ${\lambda_1}:={\rho_1}+{n_2}$, ${\lambda_2}:={n_1}+{\rho_2}$, and
+$q:={\lambda_2}/{\lambda_1}$, and assume ${\lambda_1}\le{\lambda_2}\le2{\lambda_1}$.  If $A,C\ge0$ satisfy
+$C\ge A^q$ and ${n_1} A+{n_2} C\le{n_1}+{n_2}$, then
+\[
+  A^{\frac{{n_1}{\rho_1}}{2{\lambda_1}}}C^{\frac{{n_2}{\rho_2}}{2{\lambda_2}}}
+  \left(\frac{C+A^q}2\right)^{\frac{{n_2}{n_1}}{\lambda_2}}\le1.
+\]
+\end{lemma}
+
+\begin{proof}
+As before, the hypotheses imply $A\le1$, and the left-hand side is
+nondecreasing in $C$, so we may take $C=1+\frac{n_1}{n_2}(1-A)$.  Let $F(A)$
+denote the resulting left-hand side; since $F(1)=1$, it suffices to show that
+$F$ is nondecreasing on $(0,1)$.  Put $X:=C-A=\frac{{n_1}+{n_2}}{n_2}(1-A)$
+and $Y:=A-A^q$.  Since $1\le q\le2$, we have $0\le Y\le(q-1)(1-A)$, hence
+\begin{equation}\label{eq:join-YX}
+  Y\le\xi X,
+  \qquad
+  \xi:=\frac{{n_2}({\lambda_2}-{\lambda_1})}{{\lambda_1}({n_1}+{n_2})}
+  \le\frac{n_2}{2{\rho_1}+3{n_2}-{\rho_2}}.
+\end{equation}
+The last inequality holds because, after substituting ${n_1}={\lambda_2}-{\rho_2}$ and
+clearing denominators, the difference
+${\lambda_1}({n_1}+{n_2})-({\lambda_2}-{\lambda_1})(2{\rho_1}+3{n_2}-{\rho_2})$ is a decreasing
+affine function of ${\lambda_2}$ on $[{\lambda_1},2{\lambda_1}]$ that vanishes at ${\lambda_2}=2{\lambda_1}$.
+A direct computation gives
+\[
+  \frac{2{\lambda_1}{\lambda_2} AC(C+A^q)}{n_1}\,(\log F)'(A)
+  ={\rho_1}{\lambda_2} X^2+AXP-XYQ-AYR',
+\]
+where $P:=2{\rho_2}{\rho_1}+{\rho_2}{n_2}+{\rho_1}{n_1}$,
+$Q:={\rho_2}{\rho_1}+2{\rho_2}{n_2}+{\rho_1}{n_1}+2{n_1}{n_2}$, and
+$R':={\rho_2}{n_2}+{\rho_1}{n_1}+2{n_1}{n_2}$.  By~\eqref{eq:join-YX}, the
+right-hand side is at least $X^2({\rho_1}{\lambda_2}-\xi Q)+AX(P-\xi R')$, and it remains
+to check that
+\[
+  {\rho_1}{\lambda_2}(2{\rho_1}+3{n_2}-{\rho_2})-{n_2} Q\ge0,
+  \qquad
+  P(2{\rho_1}+3{n_2}-{\rho_2})-{n_2} R'\ge0.
+\]
+Both left-hand sides are affine in ${n_1}$ with the common coefficient
+$2{\rho_1}^2+2{\rho_1}{n_2}-{\rho_1}{\rho_2}-2{n_2}^2\ge2{\rho_1}^2+{\rho_1}{n_2}-2{n_2}^2\ge0$,
+so it suffices to check them at the smallest admissible value
+${n_1}={\rho_1}+{n_2}-{\rho_2}$ (which corresponds to ${\lambda_2}={\lambda_1}$).  There they
+equal $({\rho_1}+{n_2})J_1$ and $({\rho_1}+{n_2})J_2$, where
+$J_1:=2({\rho_1}^2-{n_2}^2)+{\rho_1}(2{n_2}-{\rho_2})\ge0$ and
+$J_2:=J_1+{\rho_2}(2{\rho_1}+4{n_2}-{\rho_2})\ge0$.
+\end{proof}
