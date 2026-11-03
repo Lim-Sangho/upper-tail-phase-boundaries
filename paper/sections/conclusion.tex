@@ -1,11 +1,11 @@
-\section{Concluding remarks}\label{sec:conclusion}
+\section{Open problems}\label{sec:conclusion}
 
 We studied the replica-symmetric phase boundary of the upper-tail variational
 problem for general graphs $H$.  The local boundary $p^*_H(r)$, which depends
 only on the degree sequence of $H$, always satisfies $p^*_H(r)\le p_H(r)$, and
 the two coincide for every $r$ whenever $H$ satisfies the degree-moment
 inequality.  This recovers the Lubetzky--Zhao boundary for regular graphs and
-gives the phase boundary for paths, grid graphs, and several other nonregular
+gives the phase boundary for paths, two-dimensional rectangular grids, and other nonregular
 families.  Stars show that the degree-moment inequality is not necessary, and
 that for stars with many leaves the two boundaries differ.  We conclude with
 several questions.
@@ -18,7 +18,8 @@ detect a gap for $k\le14$ near $(k-1)/k$, but this does not rule out a gap
 caused by graphons far from the constant graphon.  For $k\ge15$ and $r$ close
 to $(k-1)/k$, Theorem~\ref{thm:coexistence} shows that the optimizers jump at
 the phase boundary.  The nonconstant minimizer on the boundary is multipodal
-with ordered blocks by~\cite{LimImKimNamYangMultipodal}; it would be
+with ordered blocks by the separate companion result
+\cite[Theorem~1.1]{LimImKimNamYangMultipodal}; it would be
 interesting to determine its structure, and in particular whether it is
 bipodal.
 
@@ -31,19 +32,23 @@ such graphs; our proofs for grids and for the constructions of
 Section~\ref{sec:families} rely on explicit upper bounds for $t(H,U)$ that are
 specific to the structure of each family.
 
-\paragraph{Uniqueness on the boundary.}  Under the degree-moment inequality, we
-proved that $W\equiv r$ is the unique minimizer on the boundary only under the
-condition $2\le\delta(H)\le\Delta(H)\le2\delta(H)$; the lower bound $\delta(H)\ge2$
-excludes, for example, all graphs with vertices of degree one.  For paths,
-uniqueness follows from a separate quantitative argument.  We do not know
-whether uniqueness on the boundary holds for every graph satisfying the
-degree-moment inequality.
+\paragraph{Uniqueness on the boundary.}  Under the degree-moment inequality,
+Theorem~\ref{thm:degree-moment-uniqueness} gives uniqueness whenever
+$\Delta(H)\le2d_\sharp(H)$, with the wider range in
+Remark~\ref{rmk:wider-degree-range}.  Leaves are allowed because their
+contribution to the degree polynomial disappears after two derivatives.
+Thus the longer paths fall under the general uniqueness theorem.  We do not
+know whether uniqueness holds for every graph satisfying the degree-moment
+inequality, without any restriction on the degrees of its vertices of
+degree at least two.
 
 \paragraph{The symmetry-breaking phase.}  For $d$-regular graphs, the optimizers
 just inside the symmetry-breaking phase are bipodal and unique near every point
-$(p_H(r),r)$ of the boundary with $r\ne(d-1)/d$~\cite{LimImKimNamYangBipodal}.
-For general graphs, every optimizer is multipodal with ordered
-blocks~\cite{LimImKimNamYangMultipodal}.  When $p_H(r)=p^*_H(r)$ and the
+$(p_H(r),r)$ of the boundary with $r\ne(d-1)/d$
+\cite[Theorem~1.5]{LimImKimNamYangBipodal}.
+The manuscript in preparation~\cite[Theorem~1.1]{LimImKimNamYangMultipodal}
+shows that, for every graph with at least one edge and all $0<p<r<1$, every
+minimizer is multipodal with ordered blocks.  When $p_H(r)=p^*_H(r)$ and the
 constant graphon is the unique minimizer on the boundary,
 Corollary~\ref{cor:uniqueness-implies-equality} shows that the optimizers
 converge to the constant graphon as $p\uparrow p_H(r)$, and

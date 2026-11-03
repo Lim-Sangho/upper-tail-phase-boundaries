@@ -200,6 +200,8 @@ In the setting of Lemma~\ref{lem:mutual-information-identity},
 \end{lemma}
 
 \begin{proof}
+First assume that $\eps\le W\le1-\eps$ almost everywhere for some
+$\eps>0$, so all the densities used below are strictly positive.
 Let $Y:=d_W(Z_2)$, an independent copy of $X$.  Conditionally on $\xi=e$, the
 joint density of $(Z_1,Z_2)$ is $\mathbb P(\xi=e\mid Z_1,Z_2)/\mathbb P(\xi=e)$ and its
 marginals are $\mathbb P(\xi=e\mid Z_1)/\mathbb P(\xi=e)$ and
@@ -224,16 +226,56 @@ $\frac1{A_s+2}=\frac{m_s}{1+m_s}\ge m_s(1-m_s)=s(1-s)$.  Combining,
 \[
   I(Z_1;Z_2\mid \xi)\ge\frac89s(1-s)\,\EE T^2=\frac{8\Var(X)^2}{9s(1-s)}.
 \]
+
+For a general graphon, apply this bound to
+$W_\eps:=\eps+(1-2\eps)W$, $0<\eps<1/2$.  Its degree and mean are
+$X_\eps=\eps+(1-2\eps)X$ and $s_\eps=\eps+(1-2\eps)s$, and
+$\Var(X_\eps)=(1-2\eps)^2\Var(X)$.  By
+Lemma~\ref{lem:mutual-information-identity}, its conditional mutual
+information equals
+$I_r(W_\eps)-2\EE J_r(X_\eps)+J_r(s_\eps)$.
+The function $J_r$ is bounded and continuous on $[0,1]$, so dominated
+convergence sends this expression to
+$I_r(W)-2\EE J_r(X)+J_r(s)=I(Z_1;Z_2\mid\xi)$.
+Since $s\in(0,1)$, the variance bound also converges as $\eps\downarrow0$.
+This proves the claim even when $W$ takes the values zero or one.
 \end{proof}
 
 Third, we need the minimal value of $\EE J_r(X)$ over random variables
 $X\in[0,1]$ with prescribed mean $s$ and prescribed $k$th moment $r^k$.  This
-minimum is attained by a law supported on two points, and it can be computed
-from Lemma~\ref{lem:star-polynomial-bound} applied at a different reference
-density.  Combining the three ingredients reduces~\eqref{eq:star-strict} to the
-convexity of an explicit function of one variable.  The computations are
-specific to $k=3$ and $k=4$, and we give them in
-Appendix~\ref{app:stars}, where Proposition~\ref{prop:star-strict} is proved.
+minimum is attained by a law supported on at most two points, and it can be
+computed from Lemma~\ref{lem:star-polynomial-bound} applied at a different
+reference density.  Here is the resulting one-variable problem.  Write
+$\kappa_k:=\kappa^*_{K_{1,k}}(r)$ and, for $r^k\le s\le r$, define
+\[
+  \mathcal J_k(s):=\min\{\EE J_r(Y):0\le Y\le1,\ \EE Y=s,\ \EE Y^k=r^k\},
+  \qquad
+  S_k(s):=2\mathcal J_k(s)-J_r(s)-\kappa_k(r-s).
+\]
+Let $\alpha_k(s)\in[0,s]$ be the unique solution of
+\[
+  \sum_{j=1}^{k-1}\alpha_k(s)^j=\frac{s-r^k}{1-s},
+\]
+and put
+\[
+  \mathcal V_3(s):=\frac{(s-\alpha_3(s))^2(1-s)}{2s},
+  \qquad
+  \mathcal V_4(s):=\frac{8(s-\alpha_4(s))^2(1-s)}{9s}.
+\]
+The variance bound
+$\Var(X)\ge(s-\alpha_k(s))(1-s)$
+(Lemma~\ref{lem:star-variance}) and the preceding entropy bounds yield
+\[
+  I_r(W)-\kappa_k(r-s)\ge
+  S_k(s)+\mathcal V_k(s)=:F_k(s).
+\]
+The remaining task is to prove
+\[
+  F_k(r)=F_k'(r^-)=0,\qquad F_k''(s)>0\quad(r^k<s<r).
+\]
+Continuity at the endpoints then gives $F_k(s)>0$ for $r^k\le s<r$.
+Appendix~\ref{app:stars} proves these assertions and hence
+Proposition~\ref{prop:star-strict}.
 
 \subsection{Stars with many leaves}
 
@@ -252,6 +294,16 @@ One checks that $q^{k-1}(1-q)=r^{k-1}(1-r)$ and $r<r_k<q$, so $q=q_{k,r}$;
 moreover $\lo(q)-\lo(r)=kh$, $\lo(\bar u)-\lo(r)=2kh$, and
 $\kappa^*_{K_{1,k}}(r)=2kh/(\omega^{k-1}-1)$ by~\eqref{eq:star-kstar}.  As
 $h\downarrow0$, we have $r(h)=r_k-\frac{k-1}{2k}h+O_k(h^2)$.
+
+The choice of $\bar u$ minimizes the second-order cost within the
+perturbation family below.  If the density on the small block is a free
+variable $w$, the part of the $\eps^2$ coefficient that depends on $w$ is
+\[
+  J_r(w)-2kh\,w+\text{a term independent of }w;
+\]
+see Appendix~\ref{app:large-stars}.  Strict convexity makes the unique
+minimizer satisfy $J_r'(w)=2kh$, or
+$\lo(w)-\lo(r)=2kh$, which gives exactly $\bar u$.
 
 For $\eps\in(0,1)$, let $A\subseteq[0,1]$ have measure $\eps$, let
 $B:=[0,1]\setminus A$, and define
@@ -318,11 +370,11 @@ Theorem~\ref{thm:local-boundary}; the point is that, for fixed small $\eps$,
 the second-order term in $\eps$ is negative.  By
 Theorem~\ref{thm:coexistence}, however, the minimizers just inside the
 symmetry-breaking phase are not of this nearly constant form: their edge
-densities stay bounded away from $r$.  By the companion
-paper~\cite{LimImKimNamYangMultipodal}, these minimizers, as well as the
-nonconstant minimizer on the boundary, are multipodal with ordered blocks; the
-graphons $W_\eps$ themselves are ordered, since $\bar u>q>z$ for small $\eps$.
-We do not know whether the minimizers are bipodal.
+densities stay bounded away from $r$.  The separate companion manuscript
+in preparation~\cite[Theorem~1.1]{LimImKimNamYangMultipodal} applies to every
+graph with an edge and all $0<p<r<1$; for stars it implies that these
+minimizers, including the nonconstant boundary minimizer, are multipodal
+with ordered blocks.  We do not know whether the minimizers are bipodal.
 
 The gap occurs just below $r_k=(k-1)/k$, where the two solutions
 of~\eqref{eq:star-partner} merge.  For $d$-regular graphs, the analogous

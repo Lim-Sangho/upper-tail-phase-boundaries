@@ -1,6 +1,6 @@
-\section{Proof of Lemma~\ref{lem:large-star-expansion}}\label{app:large-stars}
+\section{The second-order expansion for large stars}\label{app:large-stars}
 
-Fix $k\ge15$ and $h>0$, and use the notation
+This appendix proves Lemma~\ref{lem:large-star-expansion}.  Fix $k\ge15$ and $h>0$, and use the notation
 of~\eqref{eq:large-star-parameters} and~\eqref{eq:large-star-graphon}.  All
 implicit constants in this appendix may depend on $k$ and $h$.  Put
 \[
@@ -61,8 +61,19 @@ $\zeta=r(1-\omega)-\Delta_h/k$ and $\gamma=(1-\omega^{k-1})(\bar u-q)-\frac{k-1}
   &+\frac{2kh}{\Delta_h}\left((1-\omega^{k-1})(\bar u-q)-\frac{k-1}{2r}\Bigl(\frac{\Delta_h}k\Bigr)^2\right).
 \end{aligned}
 \end{equation}
-Since $\Delta_h/h\to k-1$ and $r=r_k-\frac{k-1}{2k}h+O(h^2)$, all apparent
-singularities at $h=0$ are removable, and $K_k$ is analytic near $h=0$.
+The terms involving $\bar u$ and $q$ cancel before any Taylor expansion.
+Using $\Delta_h/r=e^{kh}-1$, we obtain the shorter identity
+\begin{equation}\label{eq:Kk-reduced}
+  K_k(h)=2(k-1)h-\log(1-r+re^{2kh})
+  +\frac{\zeta^2}{2r(1-r)}
+  -\frac{k-1}{k}h(e^{kh}-1).
+\end{equation}
+With a general value $w$ in place of $\bar u$ on the small block, the same
+computation shows that $w$ enters the coefficient of $\eps^2$ only through
+$J_r(w)-2kh\,w$; this is the fact used in Section~\ref{sec:stars} to choose
+$\bar u$.  Since $\Delta_h/h\to k-1$ and
+$r=r_k-\frac{k-1}{2k}h+O(h^2)$, all apparent singularities at $h=0$ are
+removable, and $K_k$ is analytic near $h=0$.
 
 \emph{Taylor coefficients.}  Substituting the expansions of $e^{ah}$ and
 $\log(1+x)$ into~\eqref{eq:Kk-explicit} shows that the coefficients of $h^j$
@@ -80,4 +91,6 @@ of~\eqref{eq:Kk-explicit} to the coefficients of $h^4$ and $h^5$ are as follows.
   \kappa^*_{K_{1,k}}(r)\,\gamma & -\dfrac{(k-1)(7k^2-37k+37)}6 & \dfrac{(k-1)(7k^3-124k^2+324k-216)}{24}
 \end{array}
 \]
-Summing the columns gives~\eqref{eq:Kk-taylor}.
+Summing the columns gives~\eqref{eq:Kk-taylor}.  Independently, the same
+coefficients follow by expanding the four terms in~\eqref{eq:Kk-reduced}.
+

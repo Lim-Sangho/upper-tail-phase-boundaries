@@ -210,7 +210,7 @@
 \newcommand{\Var}{\operatorname{Var}}
 \DeclareMathOperator{\arctanh}{arctanh}
 
-\title{The replica-symmetric phase boundary in the upper-tail variational problem for general graphs}
+\title{Local and global phase boundaries in the upper-tail variational problem}
 
 \date{}
 
@@ -234,49 +234,49 @@
 
 \maketitle
 \begin{abstract}
-Let $H$ be a fixed graph and let $t(H,\cdot)$ denote its homomorphism density.
-For fixed $0<p<r<1$, the upper-tail event $t(H,G(n,p))\ge r^{|E(H)|}$ in the
-dense Erd\H{o}s--R\'enyi random graph is described by the Chatterjee--Varadhan
-variational problem, whose parameter space splits into a replica-symmetric
-phase, where the conditioned graph looks like $G(n,r)$, and a
-symmetry-breaking phase.  Lubetzky and Zhao determined the boundary between the
-two phases when $H$ is regular; for nonregular graphs it has remained unknown.
-We study this phase boundary for general $H$.
-We first identify a local boundary, given by a one-variable minimization that
-depends only on the degree sequence of $H$, which marks exactly where graphons
-with edge density close to $r$ start to beat the constant graphon; it is
-approached by bipodal perturbations with a vanishing block.  The phase
-boundary always lies weakly on the replica-symmetric side of this local
-boundary, and whenever the two differ, the variational problem on the phase
-boundary has a nonconstant minimizer in addition to the constant graphon.
-We then introduce a degree-moment inequality under which the two boundaries
-coincide.  If, moreover, the minimum degree of $H$ is at least two and the
-maximum degree is at most twice the minimum degree, the constant graphon is the
-unique minimizer on the boundary.  We verify this
-inequality for regular graphs, recovering the Lubetzky--Zhao boundary, and for
-paths with at least four vertices, grid graphs, Cartesian products of paths
-with regular graphs, and several constructions built from regular graphs.  For
-paths we obtain the phase boundary in closed form.
-Stars do not satisfy the degree-moment inequality, but for stars with at most
-four leaves the phase boundary still coincides with the local boundary.  In
-contrast, for every star with $k\ge15$ leaves, the two boundaries differ at
-target densities slightly below $(k-1)/k$, so that the phase transition there
-is discontinuous.
+For a fixed graph $H$, we study the relation between local and global
+replica-symmetric phase boundaries in the dense upper-tail variational
+problem.  We identify the local boundary for every $H$ with a vertex of
+degree at least two and every target density $r\in(0,1)$: its entropy cost per
+unit of edge-density deficit is a one-variable minimum depending only on
+the degree sequence.  The global cost ratio is at most this local one.
+Whenever the inequality is strict, the constant graphon coexists with a
+nonconstant minimizer on the global boundary, and the edge densities of
+minimizers jump at the transition.
+A degree-moment inequality ensures equality of the two boundaries.
+Under this inequality, the constant minimizer is unique on the boundary if
+the degrees of the vertices of degree at least two vary by at most a factor
+of two; leaves are allowed.  We verify the inequality for regular graphs,
+recovering the Lubetzky--Zhao boundary, and for paths with at least four
+vertices, two-dimensional rectangular grids $P_n\square P_k$ with $n,k\ge3$,
+products $P_n\square F$ with $n\ge2$ and $F$ regular of positive degree, and
+further constructions from regular graphs.  We obtain the boundary of every
+path explicitly.
+Stars with at least two leaves fail the degree-moment inequality.
+Nevertheless, those with at most four leaves have equal local and global
+boundaries and a unique constant boundary minimizer.  For every star with
+$k\ge15$ leaves, the two boundaries differ at target densities slightly
+below $(k-1)/k$, forcing coexistence and a discontinuous transition in the
+edge densities of minimizers.
 \end{abstract}
 
 \input{sections/intro}
-\input{sections/preliminaries}
+\input{sections/graphons}
+\input{sections/cost_ratio}
 \input{sections/local_boundary}
 \input{sections/degree_moment}
 \input{sections/paths}
-\input{sections/products_and_joins}
 \input{sections/stars}
+\input{sections/products_and_joins}
 \input{sections/conclusion}
 
 \paragraph{AI disclosure.}
-\red{[To be written by the authors: describe the role of AI assistance in the
-results, proofs, and writing of this paper, in the same format as the
-companion paper.]}
+In revising this manuscript, OpenAI Codex assisted with reorganizing the
+exposition, drafting proof clarifications and the strengthened boundary
+uniqueness criterion for graphs with leaves, and preparing symbolic
+calculation code.
+% This paragraph records assistance in this revision.  Earlier AI use, if any,
+% should be added from the authors' actual records before submission.
 
 \paragraph{Acknowledgments.}
 % TODO: confirm that the grants below apply to this paper.
@@ -291,8 +291,8 @@ grant funded by the Korean Government (MSIT) (No.~RS-2023-00279680).
 \appendix
 
 \input{sections/appendix_paths}
-\input{sections/appendix_families}
 \input{sections/appendix_stars}
 \input{sections/appendix_large_stars}
+\input{sections/appendix_families}
 
 \end{document}

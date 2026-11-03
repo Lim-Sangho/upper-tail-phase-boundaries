@@ -319,14 +319,17 @@ theorem regular_degree_moment (H : SimpleGraph V) [DecidableRel H.Adj] {d : ℕ}
           (Set.Icc (0:ℝ) 1 \ {r})) ∧
         ∀ W : Graphon, IsMinimizer H (pH H r) r W → W.IsConst r := by
   have hΔeq := maxDegree_of_regular H hreg
-  have hδeq := minDegree_of_regular H hreg
   have hΔ : 2 ≤ H.maxDegree := hΔeq ▸ hd
   have hhand : (Fintype.card V : ℝ) * d = 2 * H.edgeFinset.card := by
     exact_mod_cast regular_handshake H hreg
   have hN : (0:ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
   have hd' : (0:ℝ) < d := by exact_mod_cast (by omega : 0 < d)
   have hdm : DegreeMomentInequality H := regular_degreeMomentInequality H hd hreg hne
-  have hdeg : DegreeCondition H := ⟨hδeq ▸ hd, by rw [hΔeq, hδeq]; omega⟩
+  have hsharp : dSharp H = d := by
+    have htwo : ∃ v, 2 ≤ H.degree v := ⟨hne.some, (hreg hne.some).symm ▸ hd⟩
+    obtain ⟨v, hv, -⟩ := exists_degree_eq_dSharp H htwo
+    rw [← hv, hreg v]
+  have hdeg : DegreeCondition H := ⟨hΔeq ▸ hd, by rw [hΔeq, hsharp]; omega⟩
   refine ⟨hdm, hdeg, fun r hr0 hr1 => ⟨(degree_moment_equality H hΔ hdm hr0 hr1).1, ?_,
     (degree_moment_uniqueness H hdm hdeg hr0 hr1).1⟩⟩
   -- `2J_r(u)/D_{H,r}(u) = d r^{d-1} J_r(u)/C_d(u,r)`

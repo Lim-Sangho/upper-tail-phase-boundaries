@@ -3,17 +3,19 @@ import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 
 /-!
-# The two lemmas of `sec:families` (`prop:products-and-joins`, Section 6.1)
+# The two lemmas at the start of `sec:families`
 
 * `Families.integral_degreeMoment_one_rpow_le` — **`lem:marginal`**: for a nonnegative kernel `U`
   and `1 < q ≤ 2`,
   `∫ d_{U,1}(x)^q dx ≤ (M_q(U) + M_1(U)^q)/2`.
-  The proof does not follow the paper.  Instead it uses the Bregman divergence
-  `Families.bregman q a b = a^q + (q-1) b^q - q a b^{q-1}` of `t ↦ t^q`, which is **jointly
-  convex** on `[0,∞)²` for `1 ≤ q ≤ 2` (`Families.convexOn_bregman`), proved from the Taylor
-  representation `R_q(a,b) = q(q-1) ∫₀¹ (1-s)(a-b)²((1-s)b+sa)^{q-2} ds`
-  (`Families.bregman_eq_integral`) together with the elementary supremum representation
-  `u²v^{-r} = sup_w (2uw - w² v^r)` of each integrand.  Jensen's inequality
+  As in the paper, the proof uses the tangent-line remainder
+  `C_q(a,b) = a^q - b^q - q b^{q-1}(a-b) = a^q + (q-1) b^q - q a b^{q-1}` of `t ↦ t^q`
+  (`Families.bregman q a b`, the Bregman divergence of `t ↦ t^q`), which is **jointly convex** on
+  `[0,∞)²` for `1 ≤ q ≤ 2` (`Families.convexOn_bregman`).  The paper checks the Hessian; here
+  convexity comes from the Taylor representation
+  `C_q(a,b) = q(q-1) ∫₀¹ (1-s)(a-b)²((1-s)b+sa)^{q-2} ds` (`Families.bregman_eq_integral`)
+  together with the elementary supremum representation `u²v^{-r} = sup_w (2uw - w² v^r)` of each
+  integrand, which avoids second derivatives on the boundary of `[0,∞)²`.  Jensen's inequality
   (`ConvexOn.map_integral_le`) applied in `x` to the pair `x ↦ (U(x,y), d_{U,1}(x))`, integrated
   in `y` and collapsed by the symmetry of `U`, gives
   `M_q(U) - ∫ d_{U,1}^q ≥ ∫ d_{U,1}^q - M_1(U)^q`, which is the claim.

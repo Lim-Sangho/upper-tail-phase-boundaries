@@ -141,13 +141,18 @@ equality $\int\piH(W)=\piH(r)$ forces $W=r$ almost everywhere, a
 contradiction.  The other case is identical.
 \end{proof}
 
-The zero set of $Z_{H,r}$ always contains $r$.  The next lemma shows that, when
-the degrees of $H$ vary by at most a factor of two, it contains at most one
-other point, so that Proposition~\ref{prop:one-sided-zeros} applies.
+The zero set of $Z_{H,r}$ always contains $r$.  Only vertices of degree at
+least two contribute to $\piH''$.  For a graph with $\Delta(H)\ge2$, define
+\[
+  d_\sharp(H):=\min\{d_v:d_v\ge2\}.
+\]
+The next lemma shows that, when these degrees vary by at most a factor of two,
+the zero set contains at most one other point, so that
+Proposition~\ref{prop:one-sided-zeros} applies.
 
 \begin{lemma}[At most two zeros]\label{lem:at-most-two-zeros}
-Let $H$ be a graph with $2\le\delta(H)\le\Delta(H)\le2\delta(H)$, let
-$r\in(0,1)$, and let $\kappa>0$.  If the function
+Let $H$ be a graph with $\Delta(H)\ge2$ and
+$\Delta(H)\le2d_\sharp(H)$, let $r\in(0,1)$, and let $\kappa>0$.  If the function
 $Z(u):=J_r(u)-\frac\kappa2\DHr(u)$ is nonnegative on $[0,1]$, then it has at
 most two zeros in $[0,1]$.
 \end{lemma}
@@ -161,11 +166,13 @@ with $\nu:=\kappa/\piH'(r)>0$.  Hence
 and $Z''(u)=0$ if and only if $\Psi(u)=1/\nu$, where
 $\Psi(u):=u(1-u)\piH''(u)$.  We first show that $\Psi$ is strictly increasing
 and then strictly decreasing on $(0,1)$.  Write
-$\piH(u)=\sum_{k=\delta}^{\Delta}a_ku^k$ with $\delta:=\delta(H)$,
-$\Delta:=\Delta(H)$, $a_k\ge0$, and $a_\delta,a_\Delta>0$.  Then
-$\Psi(u)=(1-u)P(u)$ with $P(u)=\sum_{j=\delta-1}^{\Delta-1}c_ju^j$ and
+$\piH(u)=a_1u+\sum_{k=d_\sharp}^{\Delta}a_ku^k$ with
+$d_\sharp:=d_\sharp(H)$, $\Delta:=\Delta(H)$, $a_k\ge0$, and
+$a_{d_\sharp},a_\Delta>0$.  The term $a_1u$ disappears on differentiating
+twice.  Thus
+$\Psi(u)=(1-u)P(u)$ with $P(u)=\sum_{j=d_\sharp-1}^{\Delta-1}c_ju^j$ and
 $c_j:=(j+1)ja_{j+1}\ge0$.  For $0<u<1$, consider the probability weights
-$\pi_j(u):=c_ju^j/P(u)$ on $\{\delta-1,\dots,\Delta-1\}$, and let
+$\pi_j(u):=c_ju^j/P(u)$ on $\{d_\sharp-1,\dots,\Delta-1\}$, and let
 $\bar\jmath(u)$ and $\sigma^2(u)$ be their mean and variance.  Put
 $x:=u/(1-u)$.  Logarithmic differentiation gives
 \[
@@ -174,16 +181,18 @@ $x:=u/(1-u)$.  Logarithmic differentiation gives
   f'(x)=\frac{\sigma^2(u)}{x(1+x)}-1,
 \]
 where we used $\frac{\dd}{\dd\log u}\bar\jmath=\sigma^2$ and
-$\frac{\dd\log u}{\dd x}=\frac1{x(1+x)}$.  If $x<\delta-1$, then
+$\frac{\dd\log u}{\dd x}=\frac1{x(1+x)}$.  If $x<d_\sharp-1$, then
 $f(x)>0$, and if $x>\Delta-1$, then $f(x)<0$.  If
-$\delta-1\le x\le\Delta-1$, then
+$d_\sharp-1\le x\le\Delta-1$, then
 \[
-  \sigma^2(u)\le\frac{(\Delta-\delta)^2}4\le\frac{\delta^2}4<\delta(\delta-1)
+  \sigma^2(u)\le\frac{(\Delta-d_\sharp)^2}4
+  \le\frac{d_\sharp^2}4<d_\sharp(d_\sharp-1)
   \le x(1+x),
 \]
 by the elementary bound on the variance of a distribution supported on an
-interval of length $\Delta-\delta$, the hypothesis $\Delta\le2\delta$, and
-$\delta\ge2$.  Hence $f$ is strictly decreasing on $[\delta-1,\Delta-1]$ and
+interval of length $\Delta-d_\sharp$, the hypothesis
+$\Delta\le2d_\sharp$, and $d_\sharp\ge2$.  Hence $f$ is strictly decreasing
+on $[d_\sharp-1,\Delta-1]$ and
 has exactly one zero on $(0,\infty)$, which proves the unimodality of $\Psi$.
 A horizontal line meets the graph of a strictly unimodal function at most
 twice, so $Z''$ has at most two zeros in $(0,1)$.
@@ -202,7 +211,7 @@ $Z''$ has at least four, a contradiction.
 \begin{theorem}[Uniqueness on the boundary]\label{thm:degree-moment-uniqueness}
 Let $H$ be a graph that satisfies the degree-moment inequality and
 \begin{equation}\label{eq:degree-condition}
-  2\le\delta(H)\le\Delta(H)\le2\delta(H).
+  \Delta(H)\ge2,\qquad \Delta(H)\le2d_\sharp(H).
 \end{equation}
 For every $r\in(0,1)$, the constant graphon $W\equiv r$ is the unique minimizer
 of~\eqref{eq:graphon-variational-problem} at $p=p_H(r)$.  Consequently, if
@@ -216,6 +225,19 @@ one-sided in the sense of Proposition~\ref{prop:one-sided-zeros}.  That
 proposition gives uniqueness, and
 Corollary~\ref{cor:uniqueness-implies-equality} gives the convergence.
 \end{proof}
+
+\begin{rmk}[A wider degree range]\label{rmk:wider-degree-range}
+The variance estimate in Lemma~\ref{lem:at-most-two-zeros} only requires
+\[
+  \bigl(\Delta(H)-d_\sharp(H)\bigr)^2
+  <4d_\sharp(H)\bigl(d_\sharp(H)-1\bigr).
+\]
+Thus this condition may replace $\Delta(H)\le2d_\sharp(H)$ in both the lemma
+and Theorem~\ref{thm:degree-moment-uniqueness}.  The factor-of-two condition is
+a convenient sufficient condition.  In particular, graphs whose vertices of
+degree at least two all have the same degree satisfy it, regardless of the
+number of leaves.
+\end{rmk}
 
 \subsection{Regular graphs and the Lubetzky--Zhao boundary}
 \label{sec:regular-graphs}

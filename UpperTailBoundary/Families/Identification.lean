@@ -353,7 +353,7 @@ theorem sum_moment_ident (hreg : ∀ i u, (B i).degree u = d)
       Fintype.card_fin, nsmul_eq_mul]
   rw [Fintype.sum_sum_type, e1, e2]
 
-/-- **`eq:degree-condition` for `def:identification`**: `δ = d ≥ 2` and `Δ = 2d`. -/
+/-- **`eq:degree-condition` for `def:identification`**: `d_♯ = d ≥ 2` and `Δ = 2d`. -/
 theorem degreeCondition_ident [Nonempty (IdentVtx att)] (hd : 2 ≤ d)
     (hreg : ∀ i u, (B i).degree u = d) (hinj : Function.Injective (attVertex att))
     (hloop : ∀ e, ep e 0 ≠ ep e 1)

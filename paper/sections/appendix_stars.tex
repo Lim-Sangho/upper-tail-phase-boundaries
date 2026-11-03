@@ -1,9 +1,21 @@
-\section{Proof of Proposition~\ref{prop:star-strict}}\label{app:stars}
+\section{Convexity estimates for stars with three and four leaves}\label{app:stars}
 
-Throughout this appendix, $k\in\{3,4\}$, $r\in(0,1)$, and
+This appendix proves Proposition~\ref{prop:star-strict}.  Throughout, $k\in\{3,4\}$, $r\in(0,1)$, and
 $\kappa_k:=\kappa^*_{K_{1,k}}(r)=2kr^{k-1}\lambda_{k,r}$.  We write
 $g(z):=z\log z+(1-z)\log(1-z)$, so that $g'=\lo$ and
 $J_r(z)=g(z)-g(r)-\lo(r)(z-r)$.
+
+\paragraph{Bernstein coefficients.}
+For a polynomial $P(v)=\sum_{i=0}^n c_iv^i$, its coefficients in the
+degree-$n$ Bernstein basis are
+\begin{equation}\label{eq:bernstein-conversion}
+  P(v)=\sum_{j=0}^n b_j\binom njv^j(1-v)^{n-j},
+  \qquad
+  b_j=\sum_{i=0}^j\frac{\binom ji}{\binom ni}c_i.
+\end{equation}
+This follows by expanding
+$v^i=\sum_{j=i}^n\binom ji\binom nj v^j(1-v)^{n-j}/\binom ni$.
+It is the conversion used below and in Appendix~\ref{app:families}.
 
 \subsection{Reduction to one variable}\label{app:stars-reduction}
 
@@ -51,8 +63,11 @@ where
   \mathcal V_4(s):=\frac{8(s-\alpha_4(s))^2(1-s)}{9s}.
 \]
 (For $k=3$ the weaker constant $1/2$ in place of $8/9$ suffices.)  Put
-$F_k:=S_k+\mathcal V_k$.  We will show that $F_k(r)=F_k'(r)=0$ and that $F_k''>0$ on
-$(r^k,r)$.  Then $F_k(s)>0$ for $r^k\le s<r$, and~\eqref{eq:star-reduction}
+$F_k:=S_k+\mathcal V_k$.  We will show that $F_k(r)=F_k'(r^-)=0$ and that $F_k''>0$ on
+$(r^k,r)$.  Then $F_k'$ is strictly increasing on $(r^k,r)$, and by the mean
+value theorem its limit at $r$ is the left derivative $F_k'(r^-)=0$.  Hence
+$F_k'<0$ on $(r^k,r)$, and since $F_k$ is continuous on $[r^k,r]$, we get
+$F_k(s)>F_k(r)=0$ for $r^k\le s<r$.  Therefore~\eqref{eq:star-reduction}
 proves~\eqref{eq:star-strict}.  At $s=r$, \eqref{eq:alpha-definition} gives
 $\alpha_k(r)=r$, so $\mathcal V_k(r)=\mathcal V_k'(r)=0$.  It remains to show
 $S_k(r)=S_k'(r)=0$, to compute $S_k''$, and to bound $\mathcal V_k''$ from below.
@@ -75,21 +90,62 @@ $\EE Y^k=r^k$ and $a\le r\le b$,
 \begin{equation}\label{eq:star-envelope-bound}
   \EE g(Y)\ge\mathsf A+\mathsf Bs+\Lambda_{a,b}r^k,
 \end{equation}
-with equality exactly for the law on $\{a,b\}$ with $k$th moment $r^k$.  We call
-the mean of that law $s(a,b)$.  As $(a,b)$ runs over the pairs described below,
-$s(a,b)$ runs over $[r^k,r]$, and~\eqref{eq:star-envelope-bound} shows that
-$s\mapsto\min\EE g(Y)$ is the upper envelope of a family of affine functions,
-touching each of them at one point.  Hence it is convex, and its derivative at
-$s=s(a,b)$ is the coefficient $\mathsf B=\mathsf B(a,b)$.  Since
+with equality exactly for the law on $\{a,b\}$ with $k$th moment $r^k$,
+provided its mean is $s$.  We denote that mean by $s(a,b)$.  The explicit
+parametrizations below give a continuous, strictly monotone parametrization
+of the means $r^k<s<r$.  Thus there is a unique contact pair $(a_s,b_s)$ at
+each such $s$, and this pair varies continuously with $s$.
+
+To justify differentiating the envelope, put
+\[
+  \mathcal G_k(s):=\min\{\EE g(Y):0\le Y\le1,\ \EE Y=s,\ \EE Y^k=r^k\}.
+\]
+The minimum exists by weak compactness of probability laws on $[0,1]$.
+For $r^k<s<r$, \eqref{eq:star-envelope-bound} supplies an affine supporting
+function with slope
+\[
+  B_s:=\mathsf B(a_s,b_s)
+  =\lo(a_s)-k a_s^{k-1}\Lambda_{a_s,b_s}.
+\]
+This slope is continuous in $s$, because the contact points are continuous
+and distinct in the interior.  Applying the supporting inequalities at $s$
+and at $s+h$ gives, for $h>0$ with $s+h<r$,
+\[
+  B_s\le\frac{\mathcal G_k(s+h)-\mathcal G_k(s)}h\le B_{s+h}.
+\]
+The analogous inequalities for $h<0$ and continuity of $B_s$ prove
+$\mathcal G_k'(s)=B_s$.  Since
 $\EE J_r(Y)=\EE g(Y)-g(r)-\lo(r)(s-r)$, we obtain
 \begin{equation}\label{eq:J-envelope-derivative}
-  \mathcal J_k'(s)=\mathsf B(a,b)-\lo(r)
-  \qquad\text{at }s=s(a,b).
+  \mathcal J_k'(s)=\mathsf B(a_s,b_s)-\lo(r)
+  \qquad(r^k<s<r).
 \end{equation}
-At $s=r$ the minimizing law is the point mass at $r$, so $\mathcal J_k(r)=0$.
-The corresponding pair is $\{a,b\}=\{r,q_{k,r}\}$, and then
-$\mathsf B=\lo(r)-k r^{k-1}\lambda_{k,r}=\lo(r)-\kappa_k/2$.  Hence
-$S_k(r)=0$ and $S_k'(r)=2(\mathsf B-\lo(r))+\kappa_k=0$.
+
+At $s=r$, the minimizing law is the point mass at $r$.  As $s\uparrow r$,
+the contact pair tends to $\{r,q_{k,r}\}$.  If $r\ne r_k$, the two tangent
+conditions give
+$B_s\to\lo(r)-kr^{k-1}\lambda_{k,r}=\lo(r)-\kappa_k/2$.
+If $r=r_k$, the contact points coalesce, and the divided difference satisfies
+\[
+  \Lambda_{a,b}=\frac{\log b-\log a}{b^{k-1}-a^{k-1}}
+  \longrightarrow\frac1{(k-1)r_k^{k-1}}.
+\]
+Hence the same limit of $B_s$ holds.  The supporting polynomial of
+Lemma~\ref{lem:star-polynomial-bound} at reference density $r$ supplies the
+limiting support at $s=r$ as well.  Squeezing the secant slopes between this
+slope and $B_s$ proves that \eqref{eq:J-envelope-derivative} extends to the
+\emph{left} derivative at $r$.  Consequently,
+\[
+  \mathcal J_k(r)=0,\qquad
+  S_k(r)=0,\qquad S_k'(r^-)=2(-\kappa_k/2)+\kappa_k=0.
+\]
+At the other endpoint $s=r^k$, the only admissible law is supported on
+$\{0,1\}$.  The optimizing two-point laws converge to it as $s\downarrow r^k$;
+as $s\uparrow r$ they converge to the point mass at $r$.
+Since $g$ and $J_r$ are continuous on $[0,1]$, the envelope is continuous at
+both endpoints.  This also establishes the continuity of $F_k$ used in
+Appendix~\ref{app:stars-reduction}.  All derivatives at $s=r$ in this appendix
+are understood from the left.
 
 \subsection{Three leaves}
 
@@ -256,7 +312,7 @@ Put $a_1:=\alpha'-1=\frac{(s-\alpha)\mathsf M(\alpha)+4\alpha^3}{(1-s)\mathsf M(
 and $a_2:=\alpha''\ge0$.
 
 \begin{lemma}\label{lem:K14-ratio}
-For $0\le\alpha\le s<1$,
+For $0<s<1$ and $0\le\alpha\le s$,
 \[
   \frac{a_2}{a_1}\le\frac{(1+s)(1+s^2)(3s^2+4s+3)}{s(1-s)(1+2s+3s^2)^2}.
 \]
@@ -305,17 +361,22 @@ $3/(s(1-s))$, and
 Lemma~\ref{lem:K14-ratio} therefore gives $\mathcal V_4''(s)\ge0$.
 
 \emph{The case $s\ge1/2$.}  Let $\mathfrak C(s,\alpha)$ denote the right-hand
-side of~\eqref{eq:K14-C-second-raw}.  A direct computation gives
+side of~\eqref{eq:K14-C-second-raw}, with $a_1,a_2$ replaced by their explicit
+expressions above.  Clear the positive denominator
+$9s^3(1-s)\mathsf M(\alpha)^3\mathsf M(s)^2$ and cancel the factor
+$16(s-\alpha)$.  This defines the polynomial
 \[
-  \mathfrak C(s,\alpha)-\mathfrak C(s,s)
-  =\frac{16(s-\alpha)\,\mathcal P(s,\alpha)}{9s^3(s-1)\mathsf M(\alpha)^3\mathsf M(s)^2},
+  \mathcal Q(s,\alpha):=
+  \frac{9s^3(1-s)\mathsf M(\alpha)^3\mathsf M(s)^2}{16(s-\alpha)}
+  \bigl(\mathfrak C(s,\alpha)-\mathfrak C(s,s)\bigr),
   \qquad
   \mathfrak C(s,s)=\frac{256s^5}{9(1-s)(1+2s+3s^2)^2},
 \]
-for an explicit polynomial $\mathcal P$.  With $x:=2s-1\in[0,1]$ and
-$v:=\alpha/s\in[0,1]$, it has the Bernstein expansion
+where the quotient extends polynomially to $\alpha=s$.  With
+$x:=2s-1\in[0,1]$ and $v:=\alpha/s\in[0,1]$, applying
+\eqref{eq:bernstein-conversion} in $v$ gives
 \[
-  -\mathcal P\Bigl(\frac{1+x}2,\frac{(1+x)v}2\Bigr)
+  \mathcal Q\Bigl(\frac{1+x}2,\frac{(1+x)v}2\Bigr)
   =\sum_{j=0}^7\Gamma_j(x)\binom7jv^j(1-v)^{7-j},
 \]
 where
@@ -343,9 +404,17 @@ Each $\Gamma_j$ is positive on $[0,1]$: in each bracket, the sum of the
 absolute values of the negative coefficients is smaller than one positive
 coefficient of lower degree (for instance $7<229$ in $\Gamma_0$ and
 $95+21<495$ in $\Gamma_1$), and $x^i\le x^j$ for $i\ge j$.  Hence
-$\mathcal P\le0$ and $\mathcal V_4''(s)=\mathfrak C(s,\alpha_4(s))\ge\mathfrak C(s,s)$.
+$\mathcal Q\ge0$ and $\mathcal V_4''(s)=\mathfrak C(s,\alpha_4(s))\ge\mathfrak C(s,s)$.
 Finally, $1+2s+3s^2\le6s$ for $s\ge1/2$ gives
 $\mathfrak C(s,s)\ge64s^3/(81(1-s))$.
+
+The restriction $s\ge1/2$ cannot be removed from the comparison
+$\mathfrak C(s,\alpha)\ge\mathfrak C(s,s)$, although the expansion above is a
+polynomial identity valid for all $x$ and $v$.  At $v=1$ it gives
+$\mathcal Q(s,s)=\Gamma_7(2s-1)$, and the last factor of $\Gamma_7$ equals $-32$ at
+$x=-1$.  Hence $\mathcal Q(s,s)<0$ for small $s>0$ (in fact for $0<s<0.16$), so
+$\mathfrak C(s,\alpha)<\mathfrak C(s,s)$ for $\alpha$ slightly below $s$.  This is
+why the case $s\le1/2$ is treated by the different argument above.
 \end{proof}
 
 \emph{The curvature of $S_4$.}  Put

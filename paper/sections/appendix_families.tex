@@ -1,9 +1,9 @@
-\section{Scalar inequalities for Section~\ref{sec:families}}
+\section{Polynomial inequalities for products, identifications, and joins}
 \label{app:families}
 
 This appendix proves the inequalities between real numbers used in
 Section~\ref{sec:families}.  Throughout, factors with exponent zero are
-interpreted as one.
+interpreted as one.  We use the Bernstein conversion~\eqref{eq:bernstein-conversion}.
 
 \subsection{Cartesian products with a path}
 
@@ -108,12 +108,17 @@ $z^4=Z:=(N-4y^2-2My^3)/D$.  It remains to show that
   q(y):=y^{2n+2k-4}Z^{E/4}\left(\frac{Z+y^4}2\right)^{M/2}\le1
   \qquad(0\le y\le1).
 \]
-We have $q(1)=1$, and a direct computation gives
+We have $q(1)=1$.  To compute its logarithmic derivative, put
+$A_y:=N-4y^2-2My^3$ and $B_y:=A_y+Dy^4$.  Then
 \[
-  \frac{q'(y)}{q(y)}=\frac{(1-y)\,P(y)}
-  {2y\,(N-4y^2-2My^3)(N-4y^2-2My^3+Dy^4)},
+  \frac{q'(y)}{q(y)}
+  =\frac{2n+2k-4}{y}+\frac E4\frac{A_y'}{A_y}
+   +\frac M2\frac{B_y'}{B_y}
+  =\frac{(1-y)P(y)}{2yA_yB_y}.
 \]
-where, with $s:=n-3$ and $t:=k-3$, the polynomial $P$ has the expansion
+Thus $P(y)$ is obtained by clearing the positive denominator $2yA_yB_y$
+for $0<y<1$ and canceling $1-y$.  Substitute $s:=n-3$, $t:=k-3$ and apply
+\eqref{eq:bernstein-conversion} with degree six.  The resulting expansion is
 $P(y)=\sum_{j=0}^6b_j\binom6jy^j(1-y)^{6-j}$ in the Bernstein basis, with
 \begin{align*}
  b_0&=4(s+3)^2(t+3)^2(s+t+4),\qquad

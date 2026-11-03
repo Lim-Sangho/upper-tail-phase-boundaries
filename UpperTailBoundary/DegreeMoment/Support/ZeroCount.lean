@@ -209,19 +209,21 @@ theorem boundaryZeroDeriv2_eq_zero_imp (H : SimpleGraph V) [DecidableRel H.Adj] 
   rw [hre, eq_div_iff (mul_ne_zero two_ne_zero hm'.ne')] at hz'
   linarith
 
-/-- A graph satisfying `eq:degree-condition` has a vertex. -/
-theorem DegreeCondition.nonempty {H : SimpleGraph V} [DecidableRel H.Adj]
-    (hdeg : DegreeCondition H) : Nonempty V := by
-  by_contra h
-  rw [not_nonempty_iff] at h
-  have := hdeg.1
-  simp [SimpleGraph.minDegree_of_subsingleton] at this
-
 /-- A graph satisfying `eq:degree-condition` has `Δ(H) ≥ 2`. -/
 theorem DegreeCondition.two_le_maxDegree {H : SimpleGraph V} [DecidableRel H.Adj]
-    (hdeg : DegreeCondition H) : 2 ≤ H.maxDegree := by
-  obtain ⟨v⟩ := hdeg.nonempty
-  exact hdeg.1.trans ((H.minDegree_le_degree v).trans (H.degree_le_maxDegree v))
+    (hdeg : DegreeCondition H) : 2 ≤ H.maxDegree :=
+  hdeg.1
+
+/-- A graph satisfying `eq:degree-condition` has a vertex of degree at least two. -/
+theorem DegreeCondition.exists_two_le_degree {H : SimpleGraph V}
+    [DecidableRel H.Adj] (hdeg : DegreeCondition H) : ∃ v, 2 ≤ H.degree v := by
+  obtain ⟨v, hv⟩ := exists_degree_eq_maxDegree H hdeg.1
+  exact ⟨v, hv ▸ hdeg.1⟩
+
+/-- A graph satisfying `eq:degree-condition` has a vertex. -/
+theorem DegreeCondition.nonempty {H : SimpleGraph V} [DecidableRel H.Adj]
+    (hdeg : DegreeCondition H) : Nonempty V :=
+  ⟨hdeg.exists_two_le_degree.choose⟩
 
 /-- A set of reals without three distinct elements is contained in a pair. -/
 theorem exists_subset_pair_of_no_three {S : Set ℝ}
@@ -253,7 +255,8 @@ theorem no_three_zeros [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
     False := by
   have hne := hdeg.nonempty
   have hm := one_le_card_edges_of_maxDegree H (by have := hdeg.two_le_maxDegree; omega)
-  obtain ⟨hδ, hΔδ⟩ := hdeg
+  have htwo := hdeg.exists_two_le_degree
+  obtain ⟨-, hΔδ⟩ := hdeg
   -- all three zeros are interior
   have hu₁0 : 0 < u₁ := lt_of_le_of_ne h₁.1 fun h => boundaryZeroFunction_zero_ne H hr0 hr1
     hnonneg (h ▸ hz₁)
@@ -305,21 +308,37 @@ theorem no_three_zeros [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
   have he₁ := boundaryZeroDeriv2_eq_zero_imp H hm hκ hη₁0' hη₁1 hη₁0
   have he₂ := boundaryZeroDeriv2_eq_zero_imp H hm hκ hη₂0' hη₂1 hη₂0
   have he₃ := boundaryZeroDeriv2_eq_zero_imp H hm hκ hη₃0' hη₃1 hη₃0
-  -- apply the unimodality lemma with `A = δ - 1` and `k_v = d_v - 1`
-  have hdeg2 : ∀ v, 2 ≤ H.degree v := fun v => hδ.trans (H.minDegree_le_degree v)
-  refine no_three_level_points (fun v => r ^ (1 - (H.degree v : ℤ)) * H.degree v *
-      ((H.degree v - 1 : ℕ) : ℝ)) (fun v => H.degree v - 1) (H.minDegree - 1)
-    (fun v => ?_) (by omega) (fun v => ?_) (fun v => ?_) hη₁0' (hη₁.2.trans hη₂.1)
+  -- vertices of degree at most one contribute nothing to `D_{H,r}''`; restrict to the others
+  let a : V → ℝ := fun v => r ^ (1 - (H.degree v : ℤ)) * H.degree v * ((H.degree v - 1 : ℕ) : ℝ)
+  let k : V → ℕ := fun v => H.degree v - 1
+  let ι := {v : V // 2 ≤ H.degree v}
+  have hsum : ∀ u : ℝ, weightedPowerSum a k 0 u =
+      weightedPowerSum (fun i : ι => a i.1) (fun i : ι => k i.1) 0 u := by
+    intro u
+    unfold weightedPowerSum
+    rw [← Finset.sum_filter_of_ne (p := fun v => 2 ≤ H.degree v) fun v _ hv => ?_]
+    · exact Finset.sum_subtype _ (fun v => by simp) (fun v => a v * (k v : ℝ) ^ 0 * u ^ k v)
+    · by_contra hlt
+      have h1 : H.degree v - 1 = 0 := by omega
+      simp [a, h1] at hv
+  have hne : Nonempty ι := ⟨⟨htwo.choose, htwo.choose_spec⟩⟩
+  obtain ⟨-, -, hsharp⟩ := exists_degree_eq_dSharp H htwo
+  rw [hsum] at he₁ he₂ he₃
+  refine no_three_level_points (fun i : ι => a i.1) (fun i : ι => k i.1) (dSharp H - 1)
+    (fun i => ?_) (by omega) (fun i => ?_) (fun i => ?_) hη₁0' (hη₁.2.trans hη₂.1)
     (hη₂.2.trans hη₃.1) hη₃1 (he₁.trans he₂.symm) (he₂.trans he₃.symm)
-  · have h2 := hdeg2 v
-    have hd : (0:ℝ) < H.degree v := by exact_mod_cast (by omega : 0 < H.degree v)
-    have hd1 : (0:ℝ) < ((H.degree v - 1 : ℕ) : ℝ) := by
-      exact_mod_cast (by omega : 0 < H.degree v - 1)
-    have hrz : 0 < r ^ (1 - (H.degree v : ℤ)) := zpow_pos hr0 _
+  · have h2 := i.2
+    have hd : (0:ℝ) < H.degree i.1 := by exact_mod_cast (by omega : 0 < H.degree i.1)
+    have hd1 : (0:ℝ) < ((H.degree i.1 - 1 : ℕ) : ℝ) := by
+      exact_mod_cast (by omega : 0 < H.degree i.1 - 1)
+    have hrz : 0 < r ^ (1 - (H.degree i.1 : ℤ)) := zpow_pos hr0 _
+    simp only [a]
     positivity
-  · have := H.minDegree_le_degree v
+  · have := dSharp_le_degree H i.2
+    simp only [k]
     omega
-  · have := H.degree_le_maxDegree v
+  · have := H.degree_le_maxDegree i.1
+    simp only [k]
     omega
 
 end UpperTailBoundary

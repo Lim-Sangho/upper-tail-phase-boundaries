@@ -1,4 +1,4 @@
-\section{Further families of graphs}\label{sec:families}
+\section{Products, identifications, and joins}\label{sec:families}
 
 In this section we verify the degree-moment inequality for several families
 of nonregular graphs whose degrees vary by at most a factor of two.  By
@@ -40,7 +40,7 @@ Lemma~\ref{lem:scaling}.  The second step is an inequality between real
 numbers; for the longer ones, we give the proofs in
 Appendix~\ref{app:families}.
 
-\subsection{Two lemmas}
+\subsection{Two bounds for kernels}
 
 For a kernel $U$ and $j\ge1$, we write
 \[
@@ -57,24 +57,39 @@ Let $U$ be a kernel and $1<q\le2$.  Then
 \end{lemma}
 
 \begin{proof}
-For nonnegative bounded functions $f$ on $[0,1]$, define
-$\mathcal E(f):=\int_0^1f^q-(\int_0^1f)^q$.  We claim that $\mathcal E$ is
-convex.  For $f$ bounded away from zero and bounded $h$, the second derivative
-of $t\mapsto\mathcal E(f+th)$ at $t=0$ is
+For $a,b\ge0$, let
 \[
-  q(q-1)\left(\int f^{q-2}h^2-\Bigl(\int f\Bigr)^{q-2}\Bigl(\int h\Bigr)^2\right),
+  C_q(a,b):=a^q-b^q-qb^{q-1}(a-b)
 \]
-which is nonnegative: by the Cauchy--Schwarz inequality,
-$(\int h)^2\le\int f^{q-2}h^2\cdot\int f^{2-q}$, and by Jensen's inequality for
-the concave function $t\mapsto t^{2-q}$, $\int f^{2-q}\le(\int f)^{2-q}$.  The
-general case follows by approximation.  Now let $U_x:=U(x,\cdot)$.  Since $U$
-is symmetric, the average $\int_0^1U_x\dd x$ is the function $d_{U,1}$, and
-Jensen's inequality for the convex functional $\mathcal E$ gives
-$\int_0^1\mathcal E(U_x)\dd x\ge\mathcal E(d_{U,1})$, that is,
+be the tangent-line remainder~\eqref{eq:tangent-remainder} with the real
+exponent $q$; it is continuous on $[0,\infty)^2$ because $q>1$.  We first show
+that $C_q$ is convex on $[0,\infty)^2$.  For $a,b>0$, its Hessian has the
+diagonal entry $\partial_a^2C_q(a,b)=q(q-1)a^{q-2}>0$ and the determinant
 \[
-  M_q(U)-\int_0^1d_{U,1}^q\ge\int_0^1d_{U,1}^q-M_1(U)^q.
+  q^2(q-1)^2b^{2q-4}\Bigl((q-1)\rho^{q-2}+(2-q)\rho^{q-1}-1\Bigr),
+  \qquad\rho:=a/b,
 \]
-This is the claim.
+which is nonnegative by the weighted arithmetic--geometric mean inequality
+with weights $q-1$ and $2-q$, since
+$(\rho^{q-2})^{q-1}(\rho^{q-1})^{2-q}=1$.  Hence $C_q$ is convex on
+$(0,\infty)^2$, and by continuity on $[0,\infty)^2$.
+
+Now write $m:=M_1(U)=\int_0^1d_{U,1}$, and fix $y\in[0,1]$.  Since $U$ is
+symmetric, $\int_0^1U(x,y)\dd x=d_{U,1}(y)$, so the bounded map
+$x\mapsto\bigl(U(x,y),d_{U,1}(x)\bigr)$ has mean $\bigl(d_{U,1}(y),m\bigr)$.
+Jensen's inequality for the convex function $C_q$ gives
+\[
+  \int_0^1C_q\bigl(U(x,y),d_{U,1}(x)\bigr)\dd x\ge C_q\bigl(d_{U,1}(y),m\bigr).
+\]
+We integrate over $y$.  On the left, the term
+$-q\,d_{U,1}(x)^{q-1}\bigl(U(x,y)-d_{U,1}(x)\bigr)$ integrates to zero because
+$\int_0^1U(x,y)\dd y=d_{U,1}(x)$, leaving $M_q(U)-\int_0^1d_{U,1}^q$.  On the
+right, the term $-qm^{q-1}\bigl(d_{U,1}(y)-m\bigr)$ integrates to zero, leaving
+$\int_0^1d_{U,1}^q-m^q$.  Therefore
+\[
+  M_q(U)-\int_0^1d_{U,1}^q\ge\int_0^1d_{U,1}^q-M_1(U)^q,
+\]
+which is the claim.
 \end{proof}
 
 The second lemma bounds the homomorphism density of a regular graph when the

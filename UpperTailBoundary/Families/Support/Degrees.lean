@@ -34,8 +34,11 @@ variable {V : Type*} [Fintype V]
 theorem degreeCondition_of_bounds (H : SimpleGraph V) [DecidableRel H.Adj] [Nonempty V]
     {d D : ℕ} (hd : 2 ≤ d) (hD : D ≤ 2 * d) (hlow : ∀ v, d ≤ H.degree v)
     (hhigh : ∀ v, H.degree v ≤ D) : DegreeCondition H := by
-  have hmin : d ≤ H.minDegree := SimpleGraph.le_minDegree_of_forall_le_degree H d hlow
   have hmax : H.maxDegree ≤ D := SimpleGraph.maxDegree_le_of_forall_degree_le H D hhigh
+  obtain ⟨v⟩ := ‹Nonempty V›
+  have hv : d ≤ H.maxDegree := (hlow v).trans (H.degree_le_maxDegree v)
+  have htwo : ∃ v, 2 ≤ H.degree v := ⟨v, hd.trans (hlow v)⟩
+  have hsharp : d ≤ dSharp H := le_dSharp H htwo fun w _ => hlow w
   exact ⟨by omega, by omega⟩
 
 end DegreeCondition

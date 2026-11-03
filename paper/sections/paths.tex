@@ -2,12 +2,12 @@
 
 Let $P_k$ denote the path with $k\ge3$ vertices and $k-1$ edges.  Its degree
 sequence consists of two vertices of degree one and $k-2$ vertices of degree
-two, so $\Delta(P_k)=2$ and $\delta(P_k)=1$.  Paths therefore do not
-satisfy~\eqref{eq:degree-condition}, and the first path $P_3=K_{1,2}$ does not
-satisfy the degree-moment inequality either (see
-Proposition~\ref{prop:stars-fail-degree-moment}).  Nevertheless, the phase
-boundary of every path can be found in closed form, and the constant graphon
-is always the unique minimizer on it.
+two, so $\Delta(P_k)=d_\sharp(P_k)=2$ and $\delta(P_k)=1$.  Thus paths
+satisfy~\eqref{eq:degree-condition}.  The first path $P_3=K_{1,2}$ fails the
+degree-moment inequality (Proposition~\ref{prop:stars-fail-degree-moment}) and
+requires a separate argument.  For every longer path, the general
+degree-moment principle gives equality of the boundaries and uniqueness.
+In all cases, the boundary can be found in closed form.
 
 \begin{theorem}[Phase boundary for paths]\label{thm:paths}
 Let $k\ge3$ and $r\in(0,1)$.  Then $\kappa_{P_k}(r)=\kappa^*_{P_k}(r)$, and the
@@ -101,7 +101,9 @@ statements follow from the strict inequality
   I_r(W)>\kappa^*_{P_k}(r)\bigl(r-e(W)\bigr)
   \qquad\text{for every feasible $W$ with $e(W)<r$.}
 \end{equation}
-We prove~\eqref{eq:path-strict-target} separately for $k=3$ and for $k\ge4$.
+We prove~\eqref{eq:path-strict-target} directly for $k=3$.  For $k\ge4$, we
+verify the degree-moment inequality and apply the general results of
+Section~\ref{sec:degree-moment}.
 
 \subsection{The path with three vertices}
 
@@ -173,7 +175,7 @@ where $T$ is the integral operator with kernel $U$, together with the following
 inequality, whose proof is given in Appendix~\ref{app:paths}.
 
 \begin{lemma}[Spectral inequality]\label{lem:spectral-path}
-Let $L\ge3$, let $T$ be a self-adjoint Hilbert--Schmidt operator on
+Let $L\ge3$ be an integer, let $T$ be a self-adjoint Hilbert--Schmidt operator on
 $L^2[0,1]$, and let $\phi$ be a unit vector.  Put
 $\mu_1:=\langle\phi,T\phi\rangle$ and $\mu_L:=\langle\phi,T^L\phi\rangle$.  If
 $\mu_1\ge0$ and $\mu_L>0$, then $\rho:=\mu_L^{1/L}$ satisfies
@@ -196,60 +198,26 @@ average of the moments in~\eqref{eq:degree-moment} is
 $\frac1k\bigl(2M_1(U)+(k-2)M_2(U)\bigr)$.
 \end{proof}
 
-The same spectral inequality also gives a quantitative lower bound on the
-distance from a feasible graphon to the constant graphon, which we use for
-uniqueness.
-
-\begin{lemma}[Quadratic deviation]\label{lem:path-L2}
-Let $k\ge4$ and $r\in(0,1)$, and let $W$ be a graphon with
-$t(P_k,W)\ge r^{k-1}$ and $s:=e(W)<r$.  Then
-\[
-  \int_{[0,1]^2}\bigl(W(x,y)-r\bigr)^2\dd x\dd y\ge\frac{2(k-1)r}{k-2}\,(r-s).
-\]
-\end{lemma}
-
-\begin{proof}
-Let $T$ be the integral operator with kernel $W$, let $\phi=\mathbf1$ and
-$L=k-1$, so that $\mu_1=s$ and $\rho=t(P_k,W)^{1/L}\ge r$.
-By~\eqref{eq:spectral-path},
-$\|T\|_\HS^2\ge\bigl((L+1)\rho^2-2s\rho\bigr)/(L-1)$.  The right-hand side is
-increasing in $\rho$ for $\rho\ge r>s$, so
-$\|T\|_\HS^2\ge\bigl((L+1)r^2-2sr\bigr)/(L-1)$.  Since
-$\int(W-r)^2=\|T\|_\HS^2-2rs+r^2$, this gives the claim.
-\end{proof}
-
-\begin{prop}\label{prop:long-path-strict}
-Inequality~\eqref{eq:path-strict-target} holds for $k\ge4$.
-\end{prop}
-
-\begin{proof}
-Let $W$ be feasible with $s:=e(W)<r$, and write $c_r:=\lo(r)/(2r-1)$, with
-$c_{1/2}:=2$.  Lemmas~\ref{lem:entropy-quadratic} and~\ref{lem:path-L2} give
-\[
-  I_r(W)\ge c_r\int_{[0,1]^2}(W-r)^2
-  \ge c_r\frac{2(k-1)r}{k-2}(r-s)=\kappa^*_{P_k}(r)(r-s).
-\]
-Suppose that equality holds.  Then equality holds in
-Lemma~\ref{lem:entropy-quadratic} almost everywhere.  If $r=1/2$, this forces
-$W\equiv1/2$, contradicting $s<r$.  If $r<1/2$, it forces
-$W\in\{r,1-r\}$ almost everywhere, so $W\ge r$ and $s\ge r$, a contradiction.
-If $r>1/2$, it forces $W\le r$ almost everywhere with $W<r$ on a set of
-positive measure, and then
-\[
-  t(P_k,W)\le r^{k-2}\int_{[0,1]^2}W(x_1,x_2)\dd x_1\dd x_2=r^{k-2}s<r^{k-1},
-\]
-contradicting feasibility.  Hence the inequality is strict.
-\end{proof}
-
 \begin{proof}[Proof of Theorem~\ref{thm:paths}]
-By Propositions~\ref{prop:P3-strict} and~\ref{prop:long-path-strict},
-inequality~\eqref{eq:path-strict-target} holds for every $k\ge3$.  It gives
-$\kappa_{P_k}(r)\ge\kappa^*_{P_k}(r)$, and together with
-Theorem~\ref{thm:local-boundary} this proves
-$\kappa_{P_k}(r)=\kappa^*_{P_k}(r)$.  Proposition~\ref{prop:path-local-boundary}
-gives~\eqref{eq:path-boundary}.  Finally, by
-Proposition~\ref{prop:phase-characterization}(c), a minimizer at
-$p=p_{P_k}(r)$ other than $W\equiv r$ would have $e(W)<r$ and
-$I_r(W)=\kappa_{P_k}(r)(r-e(W))$, which~\eqref{eq:path-strict-target}
-excludes.
+For $k=3$, Proposition~\ref{prop:P3-strict} and
+Theorem~\ref{thm:local-boundary} give
+$\kappa_{P_3}(r)=\kappa^*_{P_3}(r)$.  The strict inequality
+\eqref{eq:path-strict-target} excludes every nonconstant boundary minimizer
+by Proposition~\ref{prop:phase-characterization}(c).
+
+For $k\ge4$, Proposition~\ref{prop:path-degree-moment} and
+Theorem~\ref{thm:degree-moment-equality} give
+$\kappa_{P_k}(r)=\kappa^*_{P_k}(r)$.  Uniqueness follows from
+Theorem~\ref{thm:degree-moment-uniqueness}, since
+$d_\sharp(P_k)=\Delta(P_k)=2$.  More explicitly,
+\eqref{eq:path-DH} and Proposition~\ref{prop:path-local-boundary} give
+\[
+  Z_{P_k,r}(u)=J_r(u)-c_r(u-r)^2,
+  \qquad c_r:=\frac{\lo(r)}{2r-1},\quad c_{1/2}:=2.
+\]
+By Lemma~\ref{lem:entropy-quadratic}, its zero set is $\{r,1-r\}$ when
+$r\ne1/2$ and $\{r\}$ when $r=1/2$.  Thus
+Proposition~\ref{prop:one-sided-zeros} also gives uniqueness directly.
+Finally, Proposition~\ref{prop:path-local-boundary}
+gives~\eqref{eq:path-boundary} for every $k\ge3$.
 \end{proof}

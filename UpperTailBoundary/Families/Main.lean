@@ -83,7 +83,8 @@ theorem ladder_regular (hn : n = 2) (ha : 1 ≤ a) (hF : ∀ v, F.degree v = a -
   rw [hdeg, degree_pathGraph hn2 v.1, if_pos (by omega)]
   omega
 
-/-- **`eq:degree-condition` for `P_n □ F`**: `δ = a ≥ 2` and `Δ ≤ a + 1 ≤ 2a`. -/
+/-- **`eq:degree-condition` for `P_n □ F`**: every degree is `a` or `a + 1` with `a ≥ 2`, so
+`d_♯ = a` and `Δ ≤ a + 1 ≤ 2a`. -/
 theorem degreeCondition_ladder [Nonempty W] (hn : 2 ≤ n) (ha : 2 ≤ a)
     (hF : ∀ v, F.degree v = a - 1) : DegreeCondition (SimpleGraph.pathGraph n □ F) := by
   have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
@@ -115,7 +116,8 @@ theorem grid_degree_bounds (hn : 2 ≤ n) (hk : 2 ≤ k) (v : Fin n × Fin k) :
   rw [hdeg]
   omega
 
-/-- **`eq:degree-condition` for `P_n □ P_k`**: `δ = 2` and `Δ ≤ 4 = 2δ`. -/
+/-- **`eq:degree-condition` for `P_n □ P_k`**: every degree lies between `2` and `4`, so
+`Δ ≤ 4 = 2 d_♯`. -/
 theorem degreeCondition_grid (hn : 2 ≤ n) (hk : 2 ≤ k) :
     DegreeCondition (SimpleGraph.pathGraph n □ SimpleGraph.pathGraph k) := by
   have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
@@ -168,7 +170,7 @@ theorem degree_graphJoin_inr {ρ₂ : ℕ} (h₂ : ∀ v, G₂.degree v = ρ₂)
   rw [degree_inr_of_joinAdj (G₂ := G₂) (graphJoin_adj_inr_inr G₁ G₂)
     (graphJoin_adj_inr_inl G₁ G₂) b, h₂]
 
-/-- **`eq:degree-condition` for a join** under `eq:join-balance`: `δ = λ₁ ≥ 2` and
+/-- **`eq:degree-condition` for a join** under `eq:join-balance`: `d_♯ = λ₁ ≥ 2` and
 `Δ = λ₂ ≤ 2λ₁`. -/
 theorem degreeCondition_join {ρ₁ ρ₂ : ℕ} (h₁ : ∀ v, G₁.degree v = ρ₁) (h₂ : ∀ v, G₂.degree v = ρ₂)
     (hn₂ : 1 ≤ Fintype.card V₂) (hn₂ρ : Fintype.card V₂ ≤ ρ₁)

@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Bounded measurable functions and resampling coordinates of `Measure.pi`
 
-The homomorphism densities of `sec:derivatives` and `sec:rooted-densities` are integrals over
+The homomorphism densities used in `sec:local-boundary` and their derivatives are integrals over
 `[0,1]^{V(H)}` against `π = Measure.pi (fun _ => unitμ)`.  Almost every identity between them is
 an instance of the *resampling identity*: replacing one or two coordinates of `ξ ∼ π` by fresh
 independent uniform variables does not change the distribution.

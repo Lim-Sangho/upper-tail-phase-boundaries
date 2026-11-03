@@ -1,78 +1,9 @@
-\section{Preliminaries}\label{sec:preliminaries}
+\section{Cost ratios and the two phases}\label{sec:phase-boundary}
 
-This section collects the notation and the elementary facts used throughout
-the paper.  We first recall the graphon framework and the variational problem.
-We then characterize the phase boundary through a single quantity, the least
-relative-entropy cost per unit of edge-density deficit, and show that this
-quantity is always positive.  Finally, we record three analytic inequalities:
-the generalized H\"older inequality of Finner, the log-convexity of moments,
-and a lower bound for the relative entropy of a graphon in terms of its degree
-function.
-
-\subsection{Graphs, graphons, and kernels}\label{sec:graphons}
-
-Throughout, $H$ is a finite simple graph with vertex set $V(H)$ and edge set
-$E(H)$, and we write
-\[
-  N:=|V(H)|,
-  \qquad
-  m:=|E(H)|\ge1,
-  \qquad
-  d_v:=\deg_H(v)\quad(v\in V(H)).
-\]
-Isolated vertices do not change homomorphism densities, so we assume that $H$
-has none.  We write $\Delta(H)$ and $\delta(H)$ for the maximum and minimum
-degrees of $H$.  Since $\sum_{v}d_v=2m$, a graph with $\Delta(H)=1$ is a
-perfect matching; such graphs play no role in what follows, and most results
-assume $\Delta(H)\ge2$.
-
-A \emph{graphon} is a symmetric measurable function $W:[0,1]^2\to[0,1]$, and
-$\W_0$ denotes the space of graphons.  We identify graphons that agree almost
-everywhere.  For a graphon $W$, the \emph{degree function} is
-\[
-  d_W(x):=\int_0^1W(x,y)\dd y\qquad(x\in[0,1]),
-\]
-and the edge density and homomorphism density of $H$ are
-\begin{equation}\label{eq:graphon-quantities}
-  e(W)=\int_{[0,1]^2}W(x,y)\dd x\dd y=\int_0^1d_W(x)\dd x,
-  \qquad
-  t(H,W)=\int_{[0,1]^{V(H)}}\prod_{ij\in E(H)}W(x_i,x_j)
-  \prod_{i\in V(H)}\dd x_i.
-\end{equation}
-We write $W\equiv z$ for the constant graphon with value $z$; thus
-$e(W)=z$ and $t(H,W)=z^m$.
-
-We use the cut distance $\delta_\cut$ and the quotient space
-$\widetilde\W_0$ obtained by identifying graphons at cut distance zero (that
-is, weakly isomorphic graphons)~\cite{LovaszGraphLimits}.  A minimizer is
-\emph{unique up to relabeling} if it is unique as an element of
-$\widetilde\W_0$.  We need only the following standard facts: the space $(\widetilde\W_0,\delta_\cut)$ is
-compact; the maps $W\mapsto e(W)$ and $W\mapsto t(H,W)$ are continuous with
-respect to $\delta_\cut$; and the relative entropy $I_p$ defined below is
-lower semicontinuous with respect to $\delta_\cut$~\cite{ChatterjeeVaradhanLDP}.
-A graphon $W$ is \emph{bipodal} if there is a measurable set $A\subseteq[0,1]$
-such that $W$ is almost everywhere constant on each of
-$A\times A$, $(A\times A^c)\cup(A^c\times A)$, and $A^c\times A^c$.  The sets
-$A$ and $A^c$ are the two \emph{blocks} of $W$.
-
-Several arguments are most naturally phrased for functions that are not
-bounded by one.  A \emph{kernel} is a bounded symmetric measurable function
-$U:[0,1]^2\to[0,\infty)$.  The homomorphism density $t(H,U)$ is defined by the
-same integral as in~\eqref{eq:graphon-quantities}, and it is homogeneous of
-degree $m$: $t(H,cU)=c^mt(H,U)$ for $c\ge0$.  For $j\ge0$, the $j$th moment
-of a kernel is
-\[
-  M_j(U):=\int_{[0,1]^2}U(x,y)^j\dd x\dd y,
-  \qquad
-  M_0(U):=1.
-\]
-When we regard a kernel $U$ as an integral operator, we write
-$(Tf)(x)=\int_0^1U(x,y)f(y)\dd y$ on $L^2[0,1]$.  This operator is
-self-adjoint and Hilbert--Schmidt, with $\|T\|_\HS^2=M_2(U)$ and operator norm
-$\|T\|_\opn\le\|T\|_\HS$.
-
-\subsection{The variational problem and the phase boundary}
-\label{sec:phase-boundary}
+This section reduces the question of whether the constant graphon is optimal
+to a single number, the least relative-entropy cost per unit of edge-density
+deficit.  We show that this number determines both phases, that it is always
+positive, and that minimizers behave continuously along the phase boundary.
 
 For $0<p<1$ and $z\in[0,1]$, let
 \[
@@ -81,13 +12,12 @@ For $0<p<1$ and $z\in[0,1]$, let
   I_p(W)=\int_{[0,1]^2}J_p(W(x,y))\dd x\dd y,
 \]
 with the convention $0\log0=0$.  The function $J_p$ is strictly convex,
-nonnegative, and vanishes only at $z=p$.  For $0<p<r<1$, the
-Chatterjee--Varadhan variational problem is
+nonnegative, and vanishes only at $z=p$.  For $0<p<r<1$ we study the Chatterjee--Varadhan variational problem
 \begin{equation}\label{eq:graphon-variational-problem}
   \Phi_H(p,r)=\inf\bigl\{I_p(W):W\in\W_0,\ t(H,W)\ge r^m\bigr\},
 \end{equation}
-and $\W_H(p,r)$ denotes its set of minimizers.  A graphon is \emph{feasible}
-if $t(H,W)\ge r^m$.  The constant graphon $W\equiv r$ is feasible, and the
+whose set of minimizers we denote by $\W_H(p,r)$.  A graphon $W$ with
+$t(H,W)\ge r^m$ is called \emph{feasible}.  The constant graphon $W\equiv r$ is feasible, and the
 compactness and continuity facts above show that $\W_H(p,r)$ is
 nonempty~\cite[Theorem~2.7]{lubetzky2015large}.
 
@@ -216,7 +146,7 @@ feasible graphon has $e(W)<r$.  Now let $\Delta\ge2$.  Taylor's theorem
 gives $C_\Delta(u,r)\le\frac12\Delta(\Delta-1)(u-r)^2$, while
 $J_r''(z)=1/(z(1-z))\ge4$ gives $J_r(u)\ge2(u-r)^2$.  Hence
 $J_r(u)\ge\frac4{\Delta(\Delta-1)}C_\Delta(u,r)$ for every $u\in[0,1]$.  By
-the generalized H\"older inequality~\eqref{eq:finner-regular-bound} below,
+the generalized H\"older inequality~\eqref{eq:finner-regular-bound},
 every feasible graphon satisfies $M_\Delta(W)\ge t(H,W)^{\Delta/m}\ge r^\Delta$.
 Integrating the pointwise bound at $u=W(x,y)$ therefore gives, whenever
 $e(W)<r$,
@@ -270,97 +200,3 @@ $\Phi_H(p_j,r)\le\Phi_H(p,r)+\eta_j$.  Lower semicontinuity of $I_p$ gives
 \]
 Since $W$ is feasible, equality holds and $W$ is a minimizer.
 \end{proof}
-
-\subsection{Three analytic inequalities}\label{sec:analytic-inequalities}
-
-The first inequality is the product-space form of the generalized H\"older
-inequality due to Finner~\cite{Finner1992}.
-
-\begin{lemma}[Generalized H\"older inequality]\label{lem:finner}
-Let $(\Omega_i,\mu_i)_{i\in I}$ be finitely many probability spaces.  For each
-$\alpha$ in a finite index set $A$, let $S_\alpha\subseteq I$, let $f_\alpha\ge0$
-be measurable on $\prod_{i\in S_\alpha}\Omega_i$, and let
-$p_\alpha\in[1,\infty]$.  If $\sum_{\alpha:\,i\in S_\alpha}1/p_\alpha\le1$ for
-every $i\in I$, then
-\begin{equation}\label{eq:finner}
-  \int_{\prod_{i\in I}\Omega_i}\prod_{\alpha\in A}f_\alpha
-  \le\prod_{\alpha\in A}\|f_\alpha\|_{p_\alpha}.
-\end{equation}
-\end{lemma}
-
-For a graph $H$ and a kernel $U$, assigning the exponent $\Delta(H)$ to every
-edge factor satisfies the hypothesis of Lemma~\ref{lem:finner}, because every
-vertex lies in at most $\Delta(H)$ edges.  Hence
-\begin{equation}\label{eq:finner-regular-bound}
-  t(H,U)\le M_{\Delta(H)}(U)^{m/\Delta(H)}.
-\end{equation}
-When $H$ is $d$-regular, this is the inequality
-$t(H,U)\le M_d(U)^{N/2}$ used by Lubetzky and Zhao~\cite{lubetzky2015large}.
-
-The second inequality compares moments of different orders.
-
-\begin{lemma}[Log-convexity of moments]\label{lem:moment-log-convexity}
-Let $U$ be a kernel and $0\le a<b<c$.  Then
-\[
-  M_b(U)\le M_a(U)^{\frac{c-b}{c-a}}M_c(U)^{\frac{b-a}{c-a}}.
-\]
-In particular, $M_c(U)^{1/c}\ge M_b(U)^{1/b}$ whenever $0<b<c$.
-\end{lemma}
-
-\begin{proof}
-Write $b=(1-\vartheta)a+\vartheta c$ with $\vartheta=(b-a)/(c-a)$ and apply
-H\"older's inequality to $U^b=(U^a)^{1-\vartheta}(U^c)^\vartheta$ with exponents
-$1/(1-\vartheta)$ and $1/\vartheta$.  The second statement is the case $a=0$.
-\end{proof}
-
-The third inequality bounds the relative entropy of a graphon from below by
-the relative entropy of its degree function.  It follows from an exact
-identity involving conditional mutual information, which we also use for
-stars in Section~\ref{sec:stars}.  Mutual information is measured in natural
-units.
-
-\begin{lemma}[Relative entropy and the degree function]
-\label{lem:mutual-information-identity}
-Let $W$ be a graphon with $s:=e(W)\in(0,1)$, and let $r\in(0,1)$.  Let $Z_1$
-and $Z_2$ be independent uniform random variables on $[0,1]$, and, conditionally
-on $(Z_1,Z_2)$, let $\xi$ be a Bernoulli random variable with mean $W(Z_1,Z_2)$.  Put
-$X:=d_W(Z_1)$.  Then
-\begin{equation}\label{eq:mutual-information-identity}
-  I_r(W)=2\,\EE J_r(X)-J_r(s)+I(Z_1;Z_2\mid \xi),
-\end{equation}
-where $I(Z_1;Z_2\mid \xi)\ge0$ is the conditional mutual information of $Z_1$ and $Z_2$
-given $\xi$.  In particular,
-\begin{equation}\label{eq:degree-function-bound}
-  I_r(W)\ge2\int_0^1J_r\bigl(d_W(x)\bigr)\dd x-J_r\bigl(e(W)\bigr).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-We have $\mathbb P(\xi=1)=s$, $\mathbb P(\xi=1\mid Z_1,Z_2)=W(Z_1,Z_2)$, and
-$\mathbb P(\xi=1\mid Z_1)=d_W(Z_1)=X$; by symmetry,
-$\mathbb P(\xi=1\mid Z_2)=d_W(Z_2)$, which has the same law as $X$.  Since the
-relative entropy of the Bernoulli law with mean $a$ with respect to the
-Bernoulli law with mean $s$ is $J_s(a)$, the mutual informations are
-\[
-  I(\xi;Z_1,Z_2)=\EE J_s\bigl(W(Z_1,Z_2)\bigr),
-  \qquad
-  I(\xi;Z_1)=I(\xi;Z_2)=\EE J_s(X).
-\]
-The chain rule and the independence of $Z_1$ and $Z_2$ give
-\[
-  I(\xi;Z_1,Z_2)=I(\xi;Z_1)+I(\xi;Z_2\mid Z_1)
-  =I(\xi;Z_1)+I(\xi,Z_1;Z_2)
-  =I(\xi;Z_1)+I(\xi;Z_2)+I(Z_1;Z_2\mid \xi).
-\]
-Finally, \eqref{eq:pointwise-change-of-reference} with $(p,r)$ replaced by
-$(r,s)$ gives $J_r(z)=J_s(z)+J_r(s)+(\lo(s)-\lo(r))(z-s)$.  Since both
-$W(Z_1,Z_2)$ and $X$ have mean $s$, we obtain
-$\EE J_r(W(Z_1,Z_2))=\EE J_s(W(Z_1,Z_2))+J_r(s)$ and
-$\EE J_r(X)=\EE J_s(X)+J_r(s)$.  Substituting these relations into the chain
-rule identity proves~\eqref{eq:mutual-information-identity}, and
-\eqref{eq:degree-function-bound} follows because conditional mutual
-information is nonnegative.
-\end{proof}
-
-When $e(W)\in\{0,1\}$, the graphon $W$ is almost everywhere constant, and
-\eqref{eq:degree-function-bound} holds trivially with equality.

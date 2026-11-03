@@ -12,7 +12,8 @@ import UpperTailBoundary.Paths.Support.Spectral
 `P_k` is `SimpleGraph.pathGraph k`.  This file states `thm:paths` and the lemmas of
 `sec:paths` and of the appendix on paths: `lem:entropy-quadratic`, `prop:path-local-boundary`,
 `prop:P3-strict`, `lem:spectral-path` (in kernel form), `prop:path-degree-moment`,
-`lem:path-L2`, `prop:long-path-strict`, `lem:finite-path` and `lem:two-point`.
+`lem:finite-path` and `lem:two-point`.  Paths satisfy `eq:degree-condition`
+(`degreeCondition_pathGraph`), so for `k ≥ 4` the theorem follows from `sec:degree-moment`.
 -/
 
 namespace UpperTailBoundary
@@ -446,151 +447,34 @@ theorem path_degree_moment {k : ℕ} (hk : 4 ≤ k) [DecidableRel (SimpleGraph.p
   rw [hcard, hsum, one_div, inv_mul_eq_div, le_div_iff₀ hpos, one_mul]
   exact h
 
-/-- **`lem:path-L2`.**  For `k ≥ 4`, a graphon with `t(P_k,W) ≥ r^{k-1}` and `s = e(W) < r`
-satisfies `∫∫ (W - r)² ≥ (2(k-1)r/(k-2))(r - s)`. -/
-theorem path_L2 {k : ℕ} (hk : 4 ≤ k) [DecidableRel (SimpleGraph.pathGraph k).Adj] {r : ℝ}
-    (hr0 : 0 < r) (hr1 : r < 1) {W : Graphon} (hW : Feasible (SimpleGraph.pathGraph k) r W)
-    (hs : W.edgeDensity < r) :
-    2 * (k - 1) * r / (k - 2) * (r - W.edgeDensity) ≤ ∫ z, (W.toFun z.1 z.2 - r) ^ 2 ∂gμ := by
-  obtain ⟨L, rfl⟩ : ∃ L, k = L + 1 := ⟨k - 1, by omega⟩
-  have hL : 3 ≤ L := by omega
-  have hLR : (3:ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
-  have hs0 : 0 ≤ W.edgeDensity := edgeDensity_nonneg W
-  -- the feasibility hypothesis in the form `r^L ≤ t(P_{L+1},W)`
-  have hcard : (SimpleGraph.pathGraph (L + 1)).edgeFinset.card = L := by
-    simpa using Paths.card_edgeFinset_pathGraph (k := L + 1) (by omega)
-  have hfeas : r ^ L ≤ W.tDensity (SimpleGraph.pathGraph (L + 1)) := by
-    have := hW; unfold Feasible at this; rwa [hcard] at this
-  have htpos : 0 < W.tDensity (SimpleGraph.pathGraph (L + 1)) :=
-    lt_of_lt_of_le (pow_pos hr0 L) hfeas
-  -- `ρ = t^{1/L} ≥ r`
-  obtain ⟨ρ, hρdef⟩ : ∃ ρ : ℝ,
-      ρ = W.tDensity (SimpleGraph.pathGraph (L + 1)) ^ (1 / (L : ℝ)) := ⟨_, rfl⟩
-  have hLne : (L : ℝ) ≠ 0 := by positivity
-  have hrρ : r ≤ ρ := by
-    have h1 : (r ^ L : ℝ) ^ (1 / (L : ℝ)) = r := by
-      rw [← Real.rpow_natCast r L, ← Real.rpow_mul hr0.le]
-      rw [mul_one_div, div_self hLne, Real.rpow_one]
-    rw [hρdef, ← h1]
-    exact Real.rpow_le_rpow (by positivity) hfeas (by positivity)
-  -- the spectral inequality for the kernel of `W`
-  have hM1 : (Kernel.ofGraphon W).moment 1 = W.edgeDensity := moment_one_eq _
-  have htU : (Kernel.ofGraphon W).tDensity (SimpleGraph.pathGraph (L + 1))
-      = W.tDensity (SimpleGraph.pathGraph (L + 1)) := Kernel.tDensity_ofGraphon W _
-  have hspec := spectral_path_one (Kernel.ofGraphon W) hL (by rw [hM1]; exact hs0)
-    (by rw [htU]; exact htpos)
-  rw [htU, hM1, ← hρdef, moment_two_eq] at hspec
-  simp only [Kernel.ofGraphon_apply] at hspec
-  -- `∫ (W-r)² = M₂ - 2 r e(W) + r²`
-  have hW2 : Integrable (fun z : ℝ × ℝ => W.toFun z.1 z.2 ^ 2) gμ :=
-    W.integrable_comp (g := fun t => t ^ 2) (by fun_prop) (by fun_prop)
-  have hint : ∫ z, (W.toFun z.1 z.2 - r) ^ 2 ∂gμ
-      = (∫ z, W.toFun z.1 z.2 ^ 2 ∂gμ) - 2 * r * W.edgeDensity + r ^ 2 := by
-    have hpt : ∀ z : ℝ × ℝ, (W.toFun z.1 z.2 - r) ^ 2
-        = W.toFun z.1 z.2 ^ 2 - 2 * r * W.toFun z.1 z.2 + r ^ 2 := fun z => by ring
-    have e1 : ∫ z, (W.toFun z.1 z.2 ^ 2 - 2 * r * W.toFun z.1 z.2 + r ^ 2) ∂gμ
-        = (∫ z, (W.toFun z.1 z.2 ^ 2 - 2 * r * W.toFun z.1 z.2) ∂gμ)
-          + ∫ _z : ℝ × ℝ, r ^ 2 ∂gμ :=
-      integral_add (hW2.sub (W.integrable_self.const_mul (2 * r))) (integrable_const _)
-    have e2 : ∫ z, (W.toFun z.1 z.2 ^ 2 - 2 * r * W.toFun z.1 z.2) ∂gμ
-        = (∫ z, W.toFun z.1 z.2 ^ 2 ∂gμ) - ∫ z, 2 * r * W.toFun z.1 z.2 ∂gμ :=
-      integral_sub hW2 (W.integrable_self.const_mul (2 * r))
-    have e3 : ∫ z, 2 * r * W.toFun z.1 z.2 ∂gμ = 2 * r * W.edgeDensity :=
-      integral_const_mul _ _
-    rw [integral_congr_ae (Filter.Eventually.of_forall hpt), e1, e2, e3]
-    simp
-  -- the right-hand side of the spectral inequality is increasing in `ρ` for `ρ ≥ r > e(W)`
-  have hfac : (0:ℝ) ≤ (ρ - r) * (((L : ℝ) + 1) * (ρ + r) - 2 * W.edgeDensity) := by
-    refine mul_nonneg (by linarith) ?_
-    nlinarith
-  have hmono : ((L : ℝ) + 1) * r ^ 2 - 2 * W.edgeDensity * r
-      ≤ ((L : ℝ) + 1) * ρ ^ 2 - 2 * W.edgeDensity * ρ := by nlinarith [hfac]
-  have hQ : 2 * (L : ℝ) * r * (r - W.edgeDensity)
-      ≤ ((L : ℝ) - 1) * ∫ z, (W.toFun z.1 z.2 - r) ^ 2 ∂gμ := by
-    rw [hint]; nlinarith [hspec, hmono]
-  push_cast
-  rw [show (2:ℝ) * ((L : ℝ) + 1 - 1) * r = 2 * (L : ℝ) * r by ring,
-    show ((L : ℝ) + 1 - 2) = (L : ℝ) - 1 by ring, div_mul_eq_mul_div,
-    div_le_iff₀ (by linarith : (0:ℝ) < (L : ℝ) - 1)]
-  linarith
+/-- Paths with at least three vertices satisfy `eq:degree-condition`:
+`Δ(P_k) = d_♯(P_k) = 2`, while the two endpoints have degree one. -/
+theorem degreeCondition_pathGraph {k : ℕ} (hk : 3 ≤ k)
+    [DecidableRel (SimpleGraph.pathGraph k).Adj] : DegreeCondition (SimpleGraph.pathGraph k) := by
+  have hΔ := Paths.maxDegree_pathGraph hk
+  have hmid : (SimpleGraph.pathGraph k).degree ⟨1, by omega⟩ = 2 := by
+    rw [Paths.degree_pathGraph (by omega)]
+    show (if (1:ℕ) = 0 ∨ 1 = k - 1 then 1 else 2) = 2
+    rw [if_neg (by omega)]
+  have h1 : dSharp (SimpleGraph.pathGraph k) ≤ 2 := by
+    have := dSharp_le_degree (SimpleGraph.pathGraph k) (v := ⟨1, by omega⟩) (by rw [hmid])
+    rwa [hmid] at this
+  have h2 : 2 ≤ dSharp (SimpleGraph.pathGraph k) :=
+    le_dSharp _ ⟨⟨1, by omega⟩, by rw [hmid]⟩ fun _ hv => hv
+  exact ⟨hΔ.ge, by omega⟩
 
-/-- **`prop:long-path-strict`.**  `eq:path-strict-target` holds for `P_k` with `k ≥ 4`. -/
-theorem long_path_strict {k : ℕ} (hk : 4 ≤ k) [DecidableRel (SimpleGraph.pathGraph k).Adj]
-    {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
-    StrictTarget (SimpleGraph.pathGraph k) r := by
-  obtain ⟨L, rfl⟩ : ∃ L, k = L + 1 := ⟨k - 1, by omega⟩
-  intro W hW hs
-  have hk3 : 3 ≤ L + 1 := by omega
-  have hc : 0 < Paths.quadCoeff r := Paths.quadCoeff_pos hr0 hr1
-  have hκ := kappaStar_pathGraph_eq hk3 hr0 hr1
-  have hL2 := path_L2 hk hr0 hr1 hW hs
-  have hIp : W.Ip r = ∫ z, Jp r (W.toFun z.1 z.2) ∂gμ := rfl
-  -- integrability of the two integrands
-  have hJ : Integrable (fun z : ℝ × ℝ => Jp r (W.toFun z.1 z.2)) gμ :=
-    W.integrable_comp (measurable_Jp r) (continuousOn_Jp_Icc hr0 hr1)
-  have hQ : Integrable
-      (fun z : ℝ × ℝ => Paths.quadCoeff r * (W.toFun z.1 z.2 - r) ^ 2) gμ :=
-    (W.integrable_comp (g := fun t => (t - r) ^ 2) (by fun_prop) (by fun_prop)).const_mul _
-  have hnn : ∀ z : ℝ × ℝ,
-      0 ≤ Jp r (W.toFun z.1 z.2) - Paths.quadCoeff r * (W.toFun z.1 z.2 - r) ^ 2 :=
-    fun z => sub_nonneg.mpr (Paths.quad_le_Jp hr0 hr1 (W.mem_Icc z.1 z.2))
-  have hsplit : ∫ z, (Jp r (W.toFun z.1 z.2)
-        - Paths.quadCoeff r * (W.toFun z.1 z.2 - r) ^ 2) ∂gμ
-      = W.Ip r - Paths.quadCoeff r * ∫ z, (W.toFun z.1 z.2 - r) ^ 2 ∂gμ := by
-    rw [integral_sub hJ hQ, integral_const_mul, hIp]
-  have hΔ : 0 ≤ W.Ip r - Paths.quadCoeff r * ∫ z, (W.toFun z.1 z.2 - r) ^ 2 ∂gμ := by
-    rw [← hsplit]; exact integral_nonneg hnn
-  rcases hΔ.lt_or_eq with hpos | hzero
-  · -- the pointwise inequality is strict on a set of positive measure
-    rw [hκ]
-    calc 2 * ((L + 1 : ℕ) - 1 : ℝ) * r / (((L + 1 : ℕ) : ℝ) - 2) * Paths.quadCoeff r
-          * (r - W.edgeDensity)
-        = Paths.quadCoeff r *
-            (2 * (((L + 1 : ℕ) : ℝ) - 1) * r / (((L + 1 : ℕ) : ℝ) - 2) * (r - W.edgeDensity)) := by
-          ring
-      _ ≤ Paths.quadCoeff r * ∫ z, (W.toFun z.1 z.2 - r) ^ 2 ∂gμ :=
-          mul_le_mul_of_nonneg_left hL2 hc.le
-      _ < W.Ip r := by linarith
-  · -- equality forces `W ∈ {r, 1-r}` almost everywhere, which is impossible
-    exfalso
-    have hint0 : ∫ z, (Jp r (W.toFun z.1 z.2)
-        - Paths.quadCoeff r * (W.toFun z.1 z.2 - r) ^ 2) ∂gμ = 0 := by
-      rw [hsplit]; linarith
-    have hae := (integral_eq_zero_iff_of_nonneg hnn (hJ.sub hQ)).mp hint0
-    have hval : ∀ᵐ z ∂gμ, W.toFun z.1 z.2 = r ∨ W.toFun z.1 z.2 = 1 - r := by
-      filter_upwards [hae] with z hz
-      have heq : Jp r (W.toFun z.1 z.2) = Paths.quadCoeff r * (W.toFun z.1 z.2 - r) ^ 2 := by
-        simp only [Pi.zero_apply] at hz; linarith
-      exact (Paths.Jp_eq_quad_iff hr0 hr1 (W.mem_Icc z.1 z.2)).mp heq
-    rcases le_or_gt r (1 / 2) with hhalf | hhalf
-    · -- `W ≥ r` almost everywhere, contradicting `e(W) < r`
-      have hge : (fun _ : ℝ × ℝ => r) ≤ᵐ[gμ] fun z => W.toFun z.1 z.2 := by
-        filter_upwards [hval] with z hz
-        rcases hz with h | h
-        · exact h.ge
-        · rw [h]; linarith
-      have hconst : ∫ _z : ℝ × ℝ, r ∂gμ = r := by simp
-      have hmono := integral_mono_ae (integrable_const r) W.integrable_self hge
-      rw [hconst] at hmono
-      exact absurd hs (not_lt.mpr hmono)
-    · -- `W ≤ r` almost everywhere, contradicting feasibility
-      have hle : ∀ᵐ z ∂gμ, W.toFun z.1 z.2 ≤ r := by
-        filter_upwards [hval] with z hz
-        rcases hz with h | h
-        · exact h.le
-        · rw [h]; linarith
-      have hL1 : 1 ≤ L := by omega
-      have hb := Paths.tDensity_pathGraph_le_of_le W hr0.le hL1 hle
-      have hcard : (SimpleGraph.pathGraph (L + 1)).edgeFinset.card = L := by
-        simpa using Paths.card_edgeFinset_pathGraph (k := L + 1) (by omega)
-      have hfeas : r ^ L ≤ W.tDensity (SimpleGraph.pathGraph (L + 1)) := by
-        have h := hW; unfold Feasible at h; rwa [hcard] at h
-      have hpow : r ^ (L - 1) * r = r ^ L := by
-        rw [← pow_succ]; congr 1; omega
-      have h1 : r ^ (L - 1) * W.edgeDensity < r ^ (L - 1) * r :=
-        mul_lt_mul_of_pos_left hs (pow_pos hr0 (L - 1))
-      rw [hpow] at h1
-      linarith
+/-- For paths, `Z_{P_k,r}(u) = J_r(u) - c_r (u-r)²` with `c_r = ℓ(r)/(2r-1)` (`c_{1/2} = 2`), by
+`eq:path-DH` and `prop:path-local-boundary`. -/
+theorem boundaryZeroFunction_pathGraph {k : ℕ} (hk : 3 ≤ k)
+    [DecidableRel (SimpleGraph.pathGraph k).Adj] {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) (u : ℝ) :
+    boundaryZeroFunction (SimpleGraph.pathGraph k) r (kappaStar (SimpleGraph.pathGraph k) r) u
+      = Jp r u - Paths.quadCoeff r * (u - r) ^ 2 := by
+  have hk3 : (3:ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  have h1 : (k : ℝ) - 1 ≠ 0 := by linarith
+  have h2 : (k : ℝ) - 2 ≠ 0 := by linarith
+  unfold boundaryZeroFunction
+  rw [kappaStar_pathGraph_eq hk hr0 hr1, Paths.DHr_pathGraph hk hr0]
+  field_simp
 
 /-- **`thm:paths`.**  For `k ≥ 3` and `r ∈ (0,1)`, `κ_{P_k}(r) = κ*_{P_k}(r)`,
 `ℓ(p_{P_k}(r)) = ((k-2+2r)/((k-2)(1-2r))) ℓ(r)` for `r ≠ 1/2`,
@@ -604,27 +488,29 @@ theorem paths {k : ℕ} (hk : 3 ≤ k) [DecidableRel (SimpleGraph.pathGraph k).A
       ∀ W : Graphon, IsMinimizer (SimpleGraph.pathGraph k) (pH (SimpleGraph.pathGraph k) r) r W →
         W.IsConst r := by
   have hk3 : (3:ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
-  -- `eq:path-strict-target` for every `k ≥ 3`
-  have hstrict : StrictTarget (SimpleGraph.pathGraph k) r := by
-    rcases eq_or_lt_of_le hk with h3 | h4
-    · subst h3; exact P3_strict hr0 hr1
-    · exact long_path_strict (by omega) hr0 hr1
   have hΔ : 2 ≤ (SimpleGraph.pathGraph k).maxDegree := (Paths.maxDegree_pathGraph hk).ge
   have hm : 1 ≤ (SimpleGraph.pathGraph k).edgeFinset.card := by
     rw [Paths.card_edgeFinset_pathGraph (by omega)]; omega
   have hκ0 : 0 < kappaStar (SimpleGraph.pathGraph k) r :=
     (kappaStar_pos (SimpleGraph.pathGraph k) hΔ hr0 hr1).2.1
-  -- `κ_H(r) ≥ κ*_H(r)` from the strict target, and `≤` from `thm:local-boundary`
-  have hge : ENNReal.ofReal (kappaStar (SimpleGraph.pathGraph k) r)
-      ≤ kappaH (SimpleGraph.pathGraph k) r := by
-    unfold kappaH
-    refine le_iInf₂ fun W hW => ENNReal.ofReal_le_ofReal ?_
-    obtain ⟨hWf, hWe⟩ := hW
-    rw [le_div_iff₀ (by linarith)]
-    exact (hstrict W hWf hWe).le
-  have hle := (local_boundary (SimpleGraph.pathGraph k) hΔ hr0 hr1).2.1
+  -- `P_3` fails the degree-moment inequality and is treated through `eq:path-strict-target`
+  have hstrict3 : k = 3 → StrictTarget (SimpleGraph.pathGraph k) r := fun h3 => by
+    subst h3; exact P3_strict hr0 hr1
+  -- `κ_H(r) = κ*_H(r)`: `prop:P3-strict` for `k = 3`, and `prop:path-degree-moment` with
+  -- `thm:degree-moment-equality` for `k ≥ 4`
   have hkeq : kappaH (SimpleGraph.pathGraph k) r
-      = ENNReal.ofReal (kappaStar (SimpleGraph.pathGraph k) r) := le_antisymm hle hge
+      = ENNReal.ofReal (kappaStar (SimpleGraph.pathGraph k) r) := by
+    rcases eq_or_lt_of_le hk with h3 | h4
+    · have hstrict := hstrict3 h3.symm
+      have hge : ENNReal.ofReal (kappaStar (SimpleGraph.pathGraph k) r)
+          ≤ kappaH (SimpleGraph.pathGraph k) r := by
+        unfold kappaH
+        refine le_iInf₂ fun W hW => ENNReal.ofReal_le_ofReal ?_
+        obtain ⟨hWf, hWe⟩ := hW
+        rw [le_div_iff₀ (by linarith)]
+        exact (hstrict W hWf hWe).le
+      exact le_antisymm (local_boundary (SimpleGraph.pathGraph k) hΔ hr0 hr1).2.1 hge
+    · exact (degree_moment_equality _ hΔ (path_degree_moment (k := k) (by omega)).2 hr0 hr1).1
   -- the phase boundary on the log-odds scale
   have hpHval : pH (SimpleGraph.pathGraph k) r
       = sigmoid (logOdds r - kappaStar (SimpleGraph.pathGraph k) r) := by
@@ -646,23 +532,46 @@ theorem paths {k : ℕ} (hk : 3 ≤ k) [DecidableRel (SimpleGraph.pathGraph k).A
     unfold logOdds
     norm_num
   · -- uniqueness of the minimizer at `p = p_H(r)`
-    intro W hWmin
-    by_contra hWc
-    have hpH_lt : pH (SimpleGraph.pathGraph k) r < r :=
-      ((kappa_positive (SimpleGraph.pathGraph k) hm hr0 hr1).2 hΔ).2
-    have hpH_pos : 0 < pH (SimpleGraph.pathGraph k) r := by
-      rw [hpHval]; exact (sigmoid_mem_Ioo _).1
-    obtain ⟨-, hc⟩ :=
-      (phase_characterization (SimpleGraph.pathGraph k) hm hpH_pos hpH_lt hr1).2.2 rfl
-    obtain ⟨he, hratio⟩ := hc W hWmin hWc
-    have hre : 0 < r - W.edgeDensity := by linarith
-    have hratio' : W.Ip r / (r - W.edgeDensity) = kappaStar (SimpleGraph.pathGraph k) r := by
-      rw [hkeq] at hratio
-      exact (ENNReal.ofReal_eq_ofReal_iff (div_nonneg (Ip_nonneg W hr0 hr1) hre.le)
-        hκ0.le).mp hratio
-    have hIp : W.Ip r = kappaStar (SimpleGraph.pathGraph k) r * (r - W.edgeDensity) := by
-      rw [← hratio', div_mul_cancel₀ _ hre.ne']
-    exact absurd hIp (hstrict W hWmin.1 he).ne'
+    rcases eq_or_lt_of_le hk with h3 | h4
+    · -- `k = 3`: `eq:path-strict-target` and `prop:phase-characterization`(c)
+      have hstrict := hstrict3 h3.symm
+      intro W hWmin
+      by_contra hWc
+      have hpH_lt : pH (SimpleGraph.pathGraph k) r < r :=
+        ((kappa_positive (SimpleGraph.pathGraph k) hm hr0 hr1).2 hΔ).2
+      have hpH_pos : 0 < pH (SimpleGraph.pathGraph k) r := by
+        rw [hpHval]; exact (sigmoid_mem_Ioo _).1
+      obtain ⟨-, hc⟩ :=
+        (phase_characterization (SimpleGraph.pathGraph k) hm hpH_pos hpH_lt hr1).2.2 rfl
+      obtain ⟨he, hratio⟩ := hc W hWmin hWc
+      have hre : 0 < r - W.edgeDensity := by linarith
+      have hratio' : W.Ip r / (r - W.edgeDensity) = kappaStar (SimpleGraph.pathGraph k) r := by
+        rw [hkeq] at hratio
+        exact (ENNReal.ofReal_eq_ofReal_iff (div_nonneg (Ip_nonneg W hr0 hr1) hre.le)
+          hκ0.le).mp hratio
+      have hIp : W.Ip r = kappaStar (SimpleGraph.pathGraph k) r * (r - W.edgeDensity) := by
+        rw [← hratio', div_mul_cancel₀ _ hre.ne']
+      exact absurd hIp (hstrict W hWmin.1 he).ne'
+    · -- `k ≥ 4`: the zero set of `Z_{P_k,r}` is `{r, 1-r}` by `lem:entropy-quadratic`, so
+      -- `prop:one-sided-zeros` applies
+      have hzero : ∀ u ∈ Set.Icc (0:ℝ) 1, u ≠ r →
+          boundaryZeroFunction (SimpleGraph.pathGraph k) r
+            (kappaStar (SimpleGraph.pathGraph k) r) u = 0 → u = 1 - r := by
+        intro u hu hur hz
+        rw [boundaryZeroFunction_pathGraph hk hr0 hr1] at hz
+        rcases (Paths.Jp_eq_quad_iff hr0 hr1 hu).mp (by linarith) with h | h
+        · exact absurd h hur
+        · exact h
+      refine one_sided_zeros _ hΔ (path_degree_moment (k := k) (by omega)).2 hr0 hr1 ?_
+      rcases le_or_gt r (1 / 2) with hr | hr
+      · refine Or.inr fun u hu hur hz => ?_
+        have hu1 := hzero u hu hur hz
+        have : r ≠ 1 / 2 := fun h => hur (by rw [hu1, h]; norm_num)
+        rw [hu1]
+        exact lt_of_le_of_ne (by linarith) fun h => this (by linarith)
+      · refine Or.inl fun u hu hur hz => ?_
+        rw [hzero u hu hur hz]
+        linarith
 
 /-- **`lem:finite-path`.**  Let `L ≥ 3` and `aᵢ ≥ 0` with `∑aᵢ ≤ 1`, `∑aᵢxᵢ ≥ 0`,
 `∑aᵢxᵢ^L = 1`.  Then `(L-1)∑xᵢ² + 2∑aᵢxᵢ ≥ L + 1`. -/

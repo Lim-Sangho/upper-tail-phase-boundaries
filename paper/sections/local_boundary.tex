@@ -1,7 +1,7 @@
 \section{The local boundary}\label{sec:local-boundary}
 
 In this section we determine, for every graph $H$ with $\Delta(H)\ge2$, the
-largest value of $p$ at which the constant graphon can be improved by feasible
+supremum of the values of $p$ at which the constant graphon can be improved by feasible
 graphons whose edge density is arbitrarily close to $r$.  The answer is
 explicit and depends on $H$ only through its degree sequence.  We then show
 that a discrepancy between this local boundary and the phase boundary forces a
@@ -87,8 +87,8 @@ $\eps>0$ and
 
 \begin{proof}
 For $A\subseteq V(H)$, let $c_H(A)$ be the number of edges of $H$ with exactly
-one endpoint in $A$.  Splitting the integral defining $t(H,W^{(u)}_{\eps,s})$
-according to the set $A$ of vertices whose variables lie in $S_\eps$ gives
+one endpoint in $A$.  Decomposing the domain of integration of $t(H,W^{(u)}_{\eps,s})$ according
+to the set $A$ of vertices $v$ with $x_v\in S_\eps$, we obtain
 \[
   F(\eps,s):=t\bigl(H,W^{(u)}_{\eps,s}\bigr)
   =\sum_{A\subseteq V(H)}\eps^{|A|}(1-\eps)^{N-|A|}u^{c_H(A)}s^{m-c_H(A)}.
@@ -140,7 +140,7 @@ in the notation of~\cite{kenyon2014entropy,LimImKimNamYangBipodal}, where the
 entropy density is $S_0(z)=-\frac12(z\log z+(1-z)\log(1-z))$, the numerator
 $-J_\eps(z)$ equals $2\bigl(S_0(z)-S_0(\eps)-S_0'(\eps)(z-\eps)\bigr)$.  Hence
 $\zeta_d(r)$ is exactly the minimizer of $2J_r(u)/\DHr(u)$.  The companion
-paper~\cite{LimImKimNamYangBipodal} showed that, near the phase boundary and
+paper~\cite[Theorem~1.5]{LimImKimNamYangBipodal} showed that, near the phase boundary and
 away from $r=(d-1)/d$, the upper-tail optimizers are such entropy maximizers,
 with edge density slightly below $r$ and $H$-density $r^m$, and that their
 cross-block density tends to $\zeta_d(r)$ at the boundary.  Thus, for regular
@@ -214,6 +214,60 @@ If $(\lambda_i)$ are the eigenvalues of $T_j$, then
 $t_{K_3}(|U_j|)=\sum_i\lambda_i^3\le\|T_j\|_\opn\sum_i\lambda_i^2\le\|U_j\|_2^3$.
 By~\eqref{eq:L2-smallness}, both bounds are $O(a_j^{3/2})=o(a_j)$.
 \end{proof}
+
+\subsection{Relative entropy and the degree function}
+
+The lower bound in Theorem~\ref{thm:local-boundary} compares the relative
+entropy of a graphon with that of its degree function.  It follows from an exact
+identity involving conditional mutual information, which we also use for
+stars in Section~\ref{sec:stars}.  Mutual information is measured in natural
+units.
+
+\begin{lemma}[Relative entropy and the degree function]
+\label{lem:mutual-information-identity}
+Let $W$ be a graphon with $s:=e(W)\in(0,1)$, and let $r\in(0,1)$.  Let $Z_1$
+and $Z_2$ be independent uniform random variables on $[0,1]$, and, conditionally
+on $(Z_1,Z_2)$, let $\xi$ be a Bernoulli random variable with mean $W(Z_1,Z_2)$.  Put
+$X:=d_W(Z_1)$.  Then
+\begin{equation}\label{eq:mutual-information-identity}
+  I_r(W)=2\,\EE J_r(X)-J_r(s)+I(Z_1;Z_2\mid \xi),
+\end{equation}
+where $I(Z_1;Z_2\mid \xi)\ge0$ is the conditional mutual information of $Z_1$ and $Z_2$
+given $\xi$.  In particular,
+\begin{equation}\label{eq:degree-function-bound}
+  I_r(W)\ge2\int_0^1J_r\bigl(d_W(x)\bigr)\dd x-J_r\bigl(e(W)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $\mathbb P(\xi=1)=s$, $\mathbb P(\xi=1\mid Z_1,Z_2)=W(Z_1,Z_2)$, and
+$\mathbb P(\xi=1\mid Z_1)=d_W(Z_1)=X$; by symmetry,
+$\mathbb P(\xi=1\mid Z_2)=d_W(Z_2)$, which has the same law as $X$.  Since the
+relative entropy of the Bernoulli law with mean $a$ with respect to the
+Bernoulli law with mean $s$ is $J_s(a)$, the mutual informations are
+\[
+  I(\xi;Z_1,Z_2)=\EE J_s\bigl(W(Z_1,Z_2)\bigr),
+  \qquad
+  I(\xi;Z_1)=I(\xi;Z_2)=\EE J_s(X).
+\]
+The chain rule and the independence of $Z_1$ and $Z_2$ give
+\[
+  I(\xi;Z_1,Z_2)=I(\xi;Z_1)+I(\xi;Z_2\mid Z_1)
+  =I(\xi;Z_1)+I(\xi,Z_1;Z_2)
+  =I(\xi;Z_1)+I(\xi;Z_2)+I(Z_1;Z_2\mid \xi).
+\]
+Finally, \eqref{eq:pointwise-change-of-reference} with $(p,r)$ replaced by
+$(r,s)$ gives $J_r(z)=J_s(z)+J_r(s)+(\lo(s)-\lo(r))(z-s)$.  Since both
+$W(Z_1,Z_2)$ and $X$ have mean $s$, we obtain
+$\EE J_r(W(Z_1,Z_2))=\EE J_s(W(Z_1,Z_2))+J_r(s)$ and
+$\EE J_r(X)=\EE J_s(X)+J_r(s)$.  Substituting these relations into the chain
+rule identity proves~\eqref{eq:mutual-information-identity}, and
+\eqref{eq:degree-function-bound} follows because conditional mutual
+information is nonnegative.
+\end{proof}
+
+When $e(W)\in\{0,1\}$, the graphon $W$ is almost everywhere constant, and
+\eqref{eq:degree-function-bound} holds trivially with equality.
 
 \subsection{Proof of Theorem~\ref{thm:local-boundary}}
 
@@ -352,6 +406,5 @@ Thus, when $\kH(r)=\kstar(r)$ and the constant graphon is the unique
 minimizer on the boundary, the symmetry-breaking optimizers approach the
 constant graphon continuously.  When $\kH(r)<\kstar(r)$, the optimizers just
 inside the symmetry-breaking phase stay a definite distance away from the
-constant graphon, and the transition is not detected by any family of
-graphons converging to $W\equiv r$.  Section~\ref{sec:stars} shows that both
+constant graphon.  Section~\ref{sec:stars} shows that both
 situations occur.
