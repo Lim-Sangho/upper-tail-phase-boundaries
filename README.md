@@ -9,14 +9,14 @@ Its LaTeX source is also included in this repository, as [paper/paper.tex](paper
 
 Each row identifies the main Lean declarations for a result in the paper. Paper
 citations and Lean declarations link directly to their source lines. Declaration
-names are relative to the namespace `UpperTailBoundary`.
+names are relative to the namespace `UpperTailPhaseBoundaries`.
 
 | Paper result | Lean declaration |
 |---|---|
-| [Theorem 1.2][thm:intro-local] — The local boundary | Local optimality of `W ≡ r` above `p*_H`: [local_optimality](UpperTailBoundary/LocalBoundary/Main.lean#L644); a second minimizer when the boundaries differ: [coexistence](UpperTailBoundary/LocalBoundary/Main.lean#L715) |
-| [Theorem 1.3][thm:intro-degree-moment] — The degree-moment inequality | `p_H = p*_H`: [degree_moment_equality](UpperTailBoundary/DegreeMoment/Main.lean#L105); uniqueness: [degree_moment_uniqueness](UpperTailBoundary/DegreeMoment/Main.lean#L246); the families: [regular_degree_moment](UpperTailBoundary/DegreeMoment/Main.lean#L313), [path_degree_moment](UpperTailBoundary/Paths/Main.lean#L417), [ladders](UpperTailBoundary/Families/Main.lean#L390), [grids](UpperTailBoundary/Families/Main.lean#L424), [identification](UpperTailBoundary/Families/Identification.lean#L538), [edgeJoining](UpperTailBoundary/Families/EdgeJoining.lean#L356), [joins](UpperTailBoundary/Families/Main.lean#L458) |
-| [Theorem 1.4][thm:intro-paths] — Paths | [paths](UpperTailBoundary/Paths/Main.lean#L482) |
-| [Theorem 1.5][thm:intro-stars] — Stars | [stars](UpperTailBoundary/Stars/Theorem.lean#L27) |
+| [Theorem 1.2][thm:intro-local] — The local boundary | Local optimality of `W ≡ r` above `p*_H`: [local_optimality](UpperTailPhaseBoundaries/LocalBoundary/Main.lean#L644); a second minimizer when the boundaries differ: [coexistence](UpperTailPhaseBoundaries/LocalBoundary/Main.lean#L715) |
+| [Theorem 1.3][thm:intro-degree-moment] — The degree-moment inequality | `p_H = p*_H`: [degree_moment_equality](UpperTailPhaseBoundaries/DegreeMoment/Main.lean#L105); uniqueness: [degree_moment_uniqueness](UpperTailPhaseBoundaries/DegreeMoment/Main.lean#L246); the families: [regular_degree_moment](UpperTailPhaseBoundaries/DegreeMoment/Main.lean#L313), [path_degree_moment](UpperTailPhaseBoundaries/Paths/Main.lean#L417), [ladders](UpperTailPhaseBoundaries/Families/Main.lean#L390), [grids](UpperTailPhaseBoundaries/Families/Main.lean#L424), [identification](UpperTailPhaseBoundaries/Families/Identification.lean#L538), [edgeJoining](UpperTailPhaseBoundaries/Families/EdgeJoining.lean#L356), [joins](UpperTailPhaseBoundaries/Families/Main.lean#L458) |
+| [Theorem 1.4][thm:intro-paths] — Paths | [paths](UpperTailPhaseBoundaries/Paths/Main.lean#L482) |
+| [Theorem 1.5][thm:intro-stars] — Stars | [stars](UpperTailPhaseBoundaries/Stars/Theorem.lean#L27) |
 
 ## Assumptions
 
@@ -56,9 +56,9 @@ After building, inspect a theorem's assumptions with `#print axioms`:
 
 ```sh
 lake env lean --stdin <<'EOF'
-import UpperTailBoundary
-#print axioms UpperTailBoundary.degree_moment_equality
-#print axioms UpperTailBoundary.paths
+import UpperTailPhaseBoundaries
+#print axioms UpperTailPhaseBoundaries.degree_moment_equality
+#print axioms UpperTailPhaseBoundaries.paths
 EOF
 ```
 
