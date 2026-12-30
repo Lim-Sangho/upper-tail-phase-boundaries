@@ -17,5 +17,6 @@ __pycache__
 *.synctex.gz
 *.bbl
 *.pdf
+!/paper/figures/*.pdf
 *.toc
 *.blg
